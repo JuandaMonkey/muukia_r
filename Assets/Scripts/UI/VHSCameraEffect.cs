@@ -80,6 +80,16 @@ namespace MUUKIA
         {
             if (glitchCoroutine != null) StopCoroutine(glitchCoroutine);
             glitchCoroutine = StartCoroutine(GlitchRoutine(intensity, duration));
+
+            if (CameraRecordingHUD.Instance != null)
+            {
+                CameraRecordingHUD.Instance.TriggerInterferenceFlash(duration);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         private IEnumerator GlitchRoutine(float intensity, float duration)

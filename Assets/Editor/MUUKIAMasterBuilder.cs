@@ -35,11 +35,42 @@ namespace MUUKIA.Editor
         [InitializeOnLoadMethod]
         private static void AutoBuildOnLoad()
         {
-            if (!File.Exists(PathMainMenu) || !File.Exists(PathCH01Casa) || !File.Exists(PathCH01Clinica) || !File.Exists(PathCH01Obregon) || !File.Exists(PathCH01Carretera) || !File.Exists(PathCH01Criptas))
+            bool missingScenes = !File.Exists(PathMainMenu) || !File.Exists(PathCH01Casa) || !File.Exists(PathCH01Clinica) || !File.Exists(PathCH01Obregon) || !File.Exists(PathCH01Carretera) || !File.Exists(PathCH01Criptas);
+            bool brokenScenes = !missingScenes && !SceneHasCamera(PathCH01Casa);
+
+            if (missingScenes || brokenScenes)
             {
-                Debug.Log("[MUUKIA MASTER] AutoBuildOnLoad: Reconstruyendo escenas y prefabs automáticamente...");
-                BuildEverything();
+                // Esperar a que el editor y el AssetDatabase terminen de cargar; construir dentro de
+                // InitializeOnLoad impedía cargar el prefab del jugador y dejaba escenas sin cámara.
+                EditorApplication.delayCall += () =>
+                {
+                    if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating)
+                    {
+                        return;
+                    }
+
+                    Debug.Log(brokenScenes
+                        ? "[MUUKIA MASTER] Escenas del Capítulo 1 sin cámara de jugador detectadas: reconstruyendo..."
+                        : "[MUUKIA MASTER] AutoBuildOnLoad: Reconstruyendo escenas y prefabs automáticamente...");
+                    BuildEverything();
+                };
             }
+        }
+
+        private static bool SceneHasCamera(string scenePath)
+        {
+            try
+            {
+                foreach (string line in File.ReadLines(scenePath))
+                {
+                    if (line.StartsWith("--- !u!20 ") || line.StartsWith("--- !u!1001 ")) return true;
+                }
+            }
+            catch (Exception)
+            {
+                return true;
+            }
+            return false;
         }
 
         [MenuItem("MUUKIA/Reconstruir Proyecto Completo (Prefabs + 6 Escenas + BuildSettings)")]
@@ -242,59 +273,7 @@ namespace MUUKIA.Editor
 
             // A) PREFAB JUGADOR: GUSTAVO MARTÍNEZ
             string playerPrefabPath = "Assets/Prefabs/Characters/Player_Gustavo.prefab";
-            GameObject playerGO = new GameObject("Player_Gustavo");
-            playerGO.tag = "Player";
-            CharacterController cc = playerGO.AddComponent<CharacterController>();
-            cc.height = 1.8f;
-            cc.radius = 0.35f;
-            cc.center = new Vector3(0, 0.9f, 0);
-
-            PlayerMovement pMove = playerGO.AddComponent<PlayerMovement>();
-            PlayerStamina pStamina = playerGO.AddComponent<PlayerStamina>();
-            PlayerCrouch pCrouch = playerGO.AddComponent<PlayerCrouch>();
-            PlayerHealth pHealth = playerGO.AddComponent<PlayerHealth>();
-            PlayerInteraction pInteract = playerGO.AddComponent<PlayerInteraction>();
-            PlayerPickup pPickup = playerGO.AddComponent<PlayerPickup>();
-            PlayerInventory pInv = playerGO.AddComponent<PlayerInventory>();
-            GustavoController gustavoCtrl = playerGO.AddComponent<GustavoController>();
-            PS2CharacterAnimator gusPS2Anim = playerGO.AddComponent<PS2CharacterAnimator>();
-
-            AudioSource breathAudio = playerGO.AddComponent<AudioSource>();
-            breathAudio.playOnAwake = false;
-
-            SerializedObject gusSO = new SerializedObject(gustavoCtrl);
-            gusSO.FindProperty("breathingAudioSource").objectReferenceValue = breathAudio;
-            gusSO.FindProperty("agitatedBreathingClip").objectReferenceValue = clipBreath;
-            gusSO.ApplyModifiedProperties();
-
-            // Cámara del Jugador
-            GameObject camGO = new GameObject("Main Camera");
-            camGO.tag = "MainCamera";
-            camGO.transform.SetParent(playerGO.transform);
-            camGO.transform.localPosition = new Vector3(0, 1.62f, 0);
-            UnityEngine.Camera playerCam = camGO.AddComponent<UnityEngine.Camera>();
-            playerCam.nearClipPlane = 0.1f;
-            playerCam.farClipPlane = 400f;
-            playerCam.fieldOfView = 60f;
-            camGO.AddComponent<AudioListener>();
-
-            PlayerLook pLook = playerGO.AddComponent<PlayerLook>();
-            SerializedObject lookSO = new SerializedObject(pLook);
-            lookSO.FindProperty("playerCamera").objectReferenceValue = camGO.transform;
-            lookSO.ApplyModifiedProperties();
-
-            VideoCameraRig camRig = playerGO.AddComponent<VideoCameraRig>();
-            SerializedObject camRigSO = new SerializedObject(camRig);
-            camRigSO.FindProperty("targetCamera").objectReferenceValue = playerCam;
-            camRigSO.ApplyModifiedProperties();
-
-            // Modelo visual de Gustavo
-            GameObject gusMesh = LoadModelInstance("Assets/Models/Characters/Gustavo.obj", playerGO.transform, matGustavo);
-            gusMesh.name = "Visual_Gustavo";
-            gusMesh.transform.localPosition = Vector3.zero;
-            Animator gusAnimator = gusMesh.AddComponent<Animator>();
-            gusAnimator.runtimeAnimatorController = acGustavo;
-
+            GameObject playerGO = CreatePlayerGameObject();
             SavePrefab(playerGO, playerPrefabPath);
             GameObject.DestroyImmediate(playerGO);
 
@@ -722,7 +701,7 @@ namespace MUUKIA.Editor
             // Escenario de la Casa
             GameObject house = LoadModelInstance("Assets/Models/Environments/MexicanHouse.obj", null, matEnv);
             house.name = "MexicanHouse";
-            AddBoxCollider(house, new Vector3(0, 2.2f, 0), new Vector3(8.5f, 4.5f, 9.5f));
+            AddMeshColliders(house);
 
             // Suelo firme con collider
             GameObject floor = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -780,7 +759,7 @@ namespace MUUKIA.Editor
             SpawnPoint sp = spawnGO.AddComponent<SpawnPoint>();
 
             // Jugador
-            GameObject player = LoadPrefabOrModel("Assets/Prefabs/Characters/Player_Gustavo.prefab", "Assets/Models/Characters/Gustavo.obj", "Player_Gustavo", matProps);
+            GameObject player = InstantiatePlayer();
             player.transform.position = spawnGO.transform.position;
             sp.Spawn(player.transform);
 
@@ -868,7 +847,7 @@ namespace MUUKIA.Editor
             SpawnPoint sp = spawnGO.AddComponent<SpawnPoint>();
 
             // Jugador
-            GameObject player = LoadPrefabOrModel("Assets/Prefabs/Characters/Player_Gustavo.prefab", "Assets/Models/Characters/Gustavo.obj", "Player_Gustavo", matProps);
+            GameObject player = InstantiatePlayer();
             player.transform.position = spawnGO.transform.position;
             sp.Spawn(player.transform);
 
@@ -956,7 +935,7 @@ namespace MUUKIA.Editor
             SpawnPoint sp = spawnGO.AddComponent<SpawnPoint>();
 
             // Jugador
-            GameObject player = LoadPrefabOrModel("Assets/Prefabs/Characters/Player_Gustavo.prefab", "Assets/Models/Characters/Gustavo.obj", "Player_Gustavo", matProps);
+            GameObject player = InstantiatePlayer();
             player.transform.position = spawnGO.transform.position;
             sp.Spawn(player.transform);
 
@@ -1023,7 +1002,7 @@ namespace MUUKIA.Editor
             SpawnPoint sp = spawnGO.AddComponent<SpawnPoint>();
 
             // Jugador
-            GameObject player = LoadPrefabOrModel("Assets/Prefabs/Characters/Player_Gustavo.prefab", "Assets/Models/Characters/Gustavo.obj", "Player_Gustavo", matProps);
+            GameObject player = InstantiatePlayer();
             player.transform.position = spawnGO.transform.position;
             sp.Spawn(player.transform);
 
@@ -1105,7 +1084,7 @@ namespace MUUKIA.Editor
             SpawnPoint sp = spawnGO.AddComponent<SpawnPoint>();
 
             // Jugador
-            GameObject player = LoadPrefabOrModel("Assets/Prefabs/Characters/Player_Gustavo.prefab", "Assets/Models/Characters/Gustavo.obj", "Player_Gustavo", matProps);
+            GameObject player = InstantiatePlayer();
             player.transform.position = spawnGO.transform.position;
             sp.Spawn(player.transform);
 
@@ -1186,28 +1165,39 @@ namespace MUUKIA.Editor
             vhsSO.FindProperty("staticHumClip").objectReferenceValue = clipVhsHum;
             vhsSO.ApplyModifiedProperties();
 
-            // 2. HUD de Videocámara
-            GameObject camHudGO = CreateUIPanel("Camera_Viewfinder_HUD", canvasGO.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.one);
+            // 2. HUD de Videocámara de Grabación (CameraRecordingHUD construye el visor completo en runtime)
+            GameObject camHudGO = CreateUIPanel("Camera_Viewfinder_HUD", canvasGO.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             CanvasGroup camHudGroup = camHudGO.AddComponent<CanvasGroup>();
             camHudGroup.alpha = 0f;
             camHudGroup.blocksRaycasts = false;
+            camHudGroup.interactable = false;
+            CameraRecordingHUD camRecordingHud = camHudGO.AddComponent<CameraRecordingHUD>();
 
-            GameObject recDot = CreateUIPanel("RecIndicator", camHudGO.transform, new Vector2(0.05f, 0.90f), new Vector2(0.05f, 0.90f), Vector2.zero, new Vector2(14, 14));
-            Image recImg = recDot.AddComponent<Image>();
-            recImg.color = Color.red;
+            SerializedObject camHudSO = new SerializedObject(camRecordingHud);
+            SerializedProperty vfGroupProp = camHudSO.FindProperty("viewfinderCanvasGroup");
+            if (vfGroupProp != null) vfGroupProp.objectReferenceValue = camHudGroup;
+            SerializedProperty vfRootProp = camHudSO.FindProperty("viewfinderRoot");
+            if (vfRootProp != null) vfRootProp.objectReferenceValue = camHudGO.GetComponent<RectTransform>();
+            camHudSO.ApplyModifiedProperties();
 
-            GameObject recText = CreateUIText("RecText", camHudGO.transform, new Vector2(0.08f, 0.88f), new Vector2(0.25f, 0.94f), "● REC  [BAT 85%]", 13, TextAnchor.MiddleLeft);
-            GameObject timecodeText = CreateUIText("Timecode", camHudGO.transform, new Vector2(0.68f, 0.88f), new Vector2(0.95f, 0.94f), "SP 00:14:28\n19 NOV 2002", 12, TextAnchor.MiddleRight);
-            GameObject zoomText = CreateUIText("ZoomText", camHudGO.transform, new Vector2(0.4f, 0.05f), new Vector2(0.6f, 0.10f), "1.0X ZOOM", 13, TextAnchor.MiddleCenter);
-
-            // 3. Player HUD (Retícula, estamina, interacción)
-            GameObject playerHudGO = CreateUIPanel("PlayerHUD_Container", canvasGO.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.one);
+            // 3. Player HUD (Retícula, barra de vida, estamina, interacción y conexión con videocámara)
+            GameObject playerHudGO = CreateUIPanel("PlayerHUD_Container", canvasGO.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             PlayerHUD playerHud = playerHudGO.AddComponent<PlayerHUD>();
             GameObject crosshair = CreateUIText("CrosshairDot", playerHudGO.transform, new Vector2(0.495f, 0.495f), new Vector2(0.505f, 0.505f), "·", 28, TextAnchor.MiddleCenter);
 
             GameObject promptGO = CreateUIText("InteractionPrompt", playerHudGO.transform, new Vector2(0.2f, 0.35f), new Vector2(0.8f, 0.42f), "", 14, TextAnchor.MiddleCenter);
+            CanvasGroup promptGroup = promptGO.AddComponent<CanvasGroup>();
+            promptGroup.alpha = 0f;
+            promptGroup.blocksRaycasts = false;
+            promptGroup.interactable = false;
+
             SerializedObject hudSO = new SerializedObject(playerHud);
-            hudSO.FindProperty("interactionPromptLegacy").objectReferenceValue = promptGO.GetComponent<Text>();
+            SerializedProperty promptGroupProp = hudSO.FindProperty("promptCanvasGroup");
+            if (promptGroupProp != null) promptGroupProp.objectReferenceValue = promptGroup;
+            SerializedProperty promptTextProp = hudSO.FindProperty("promptTextLegacy");
+            if (promptTextProp != null) promptTextProp.objectReferenceValue = promptGO.GetComponent<Text>();
+            SerializedProperty camHudRefProp = hudSO.FindProperty("cameraRecordingHUD");
+            if (camHudRefProp != null) camHudRefProp.objectReferenceValue = camRecordingHud;
             hudSO.ApplyModifiedProperties();
 
             // 4. Sistema de Diálogos
@@ -1291,10 +1281,10 @@ namespace MUUKIA.Editor
             if (playerRig != null)
             {
                 SerializedObject rigSO = new SerializedObject(playerRig);
-                rigSO.FindProperty("cameraHUDGroup").objectReferenceValue = camHudGroup;
-                rigSO.FindProperty("timecodeTextLegacy").objectReferenceValue = timecodeText.GetComponent<Text>();
-                rigSO.FindProperty("recIndicatorDot").objectReferenceValue = recImg;
-                rigSO.FindProperty("zoomLevelTextLegacy").objectReferenceValue = zoomText.GetComponent<Text>();
+                SerializedProperty recHudProp = rigSO.FindProperty("recordingHUD");
+                if (recHudProp != null) recHudProp.objectReferenceValue = camRecordingHud;
+                SerializedProperty camGroupProp = rigSO.FindProperty("cameraHUDGroup");
+                if (camGroupProp != null) camGroupProp.objectReferenceValue = camHudGroup;
                 rigSO.ApplyModifiedProperties();
             }
 
@@ -1482,6 +1472,119 @@ namespace MUUKIA.Editor
         #endregion
 
         #region Helpers de Geometría y UI
+
+        /// <summary>
+        /// Construye a Gustavo completo (controles, cámara, videocámara, audio y modelo visual).
+        /// Se usa para el prefab y como respaldo directo en escena si el prefab aún no puede cargarse.
+        /// </summary>
+        public static GameObject CreatePlayerGameObject()
+        {
+            Material matGustavo = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/M_Gustavo.mat");
+            AudioClip clipBreath = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/gustavo_breath.wav");
+            RuntimeAnimatorController acGustavo = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Animations/Controllers/AC_Gustavo.controller");
+
+            GameObject playerGO = new GameObject("Player_Gustavo");
+            playerGO.tag = "Player";
+            CharacterController cc = playerGO.AddComponent<CharacterController>();
+            cc.height = 1.8f;
+            cc.radius = 0.35f;
+            cc.center = new Vector3(0, 0.9f, 0);
+
+            // Cámara del Jugador (antes que los demás componentes para que sus Awake la encuentren)
+            GameObject camGO = new GameObject("Main Camera");
+            camGO.tag = "MainCamera";
+            camGO.transform.SetParent(playerGO.transform, false);
+            camGO.transform.localPosition = new Vector3(0, 1.62f, 0);
+            UnityEngine.Camera playerCam = camGO.AddComponent<UnityEngine.Camera>();
+            playerCam.nearClipPlane = 0.1f;
+            playerCam.farClipPlane = 400f;
+            playerCam.fieldOfView = 60f;
+            camGO.AddComponent<AudioListener>();
+
+            playerGO.AddComponent<PlayerStamina>();
+            playerGO.AddComponent<PlayerHealth>();
+            playerGO.AddComponent<PlayerCrouch>();
+            playerGO.AddComponent<PlayerMovement>();
+            playerGO.AddComponent<PlayerPickup>();
+            playerGO.AddComponent<PlayerInteraction>();
+            playerGO.AddComponent<PlayerInventory>();
+            GustavoController gustavoCtrl = playerGO.AddComponent<GustavoController>();
+
+            AudioSource breathAudio = playerGO.AddComponent<AudioSource>();
+            breathAudio.playOnAwake = false;
+
+            SerializedObject gusSO = new SerializedObject(gustavoCtrl);
+            gusSO.FindProperty("breathingAudioSource").objectReferenceValue = breathAudio;
+            gusSO.FindProperty("agitatedBreathingClip").objectReferenceValue = clipBreath;
+            gusSO.ApplyModifiedProperties();
+
+            PlayerLook pLook = playerGO.AddComponent<PlayerLook>();
+            SerializedObject lookSO = new SerializedObject(pLook);
+            lookSO.FindProperty("playerCamera").objectReferenceValue = camGO.transform;
+            lookSO.ApplyModifiedProperties();
+
+            VideoCameraRig camRig = playerGO.AddComponent<VideoCameraRig>();
+            SerializedObject camRigSO = new SerializedObject(camRig);
+            camRigSO.FindProperty("targetCamera").objectReferenceValue = playerCam;
+            camRigSO.ApplyModifiedProperties();
+
+            // Modelo visual de Gustavo (solo proyecta sombra para no tapar la vista en primera persona)
+            GameObject gusMesh = LoadModelInstance("Assets/Models/Characters/Gustavo.obj", playerGO.transform, matGustavo);
+            gusMesh.name = "Visual_Gustavo";
+            gusMesh.transform.localPosition = Vector3.zero;
+            foreach (Collider c in gusMesh.GetComponentsInChildren<Collider>())
+            {
+                UnityEngine.Object.DestroyImmediate(c);
+            }
+            foreach (Renderer r in gusMesh.GetComponentsInChildren<Renderer>())
+            {
+                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+            }
+            Animator gusAnimator = gusMesh.AddComponent<Animator>();
+            gusAnimator.runtimeAnimatorController = acGustavo;
+
+            return playerGO;
+        }
+
+        /// <summary>
+        /// Instancia al jugador desde el prefab; si el prefab no está disponible, lo construye directamente.
+        /// Nunca devuelve un cubo vacío sin cámara.
+        /// </summary>
+        private static GameObject InstantiatePlayer()
+        {
+            const string prefabPath = "Assets/Prefabs/Characters/Player_Gustavo.prefab";
+            AssetDatabase.ImportAsset(prefabPath, ImportAssetOptions.ForceSynchronousImport);
+            GameObject prefabAsset = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+
+            if (prefabAsset != null && prefabAsset.GetComponent<PlayerMovement>() != null)
+            {
+                GameObject inst = (GameObject)PrefabUtility.InstantiatePrefab(prefabAsset);
+                inst.name = "Player_Gustavo";
+                return inst;
+            }
+
+            Debug.LogWarning("[MUUKIA MASTER] Prefab Player_Gustavo no disponible: construyendo jugador directamente en la escena.");
+            return CreatePlayerGameObject();
+        }
+
+        /// <summary>
+        /// Sustituye el bloque sólido de un edificio por colisionadores de malla para que su interior sea transitable.
+        /// </summary>
+        private static void AddMeshColliders(GameObject target)
+        {
+            foreach (BoxCollider box in target.GetComponents<BoxCollider>())
+            {
+                UnityEngine.Object.DestroyImmediate(box);
+            }
+
+            foreach (MeshFilter mf in target.GetComponentsInChildren<MeshFilter>())
+            {
+                if (mf.sharedMesh == null) continue;
+                MeshCollider mc = mf.GetComponent<MeshCollider>();
+                if (mc == null) mc = mf.gameObject.AddComponent<MeshCollider>();
+                mc.sharedMesh = mf.sharedMesh;
+            }
+        }
 
         private static GameObject LoadPrefabOrModel(string prefabPath, string modelPath, string name, Material mat)
         {

@@ -7,13 +7,22 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scenes/MainMenu/MainMenu.unity
-    guid: 49662ae3d3bd2154b9c11ca8cfabbf3d
+    guid: 43a341d8a2b70ba45a35d74a4af21377
   - enabled: 1
-    path: Assets/Scenes/Chapter01_ElRegreso/Chapter01_ElRegreso.unity
-    guid: e1f2a3b4c5d6e7f8091a2b3c4d5e6f70
+    path: Assets/Scenes/Chapter_1/CH01_HermosilloCasa.unity
+    guid: f99024edb4cd8a54c93771fd98ed3d62
   - enabled: 1
-    path: Assets/Scenes/Map_001/map_001.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/Chapter_1/CH01_Clinica.unity
+    guid: c7b40df8e02456841a5eafc60588b2d4
+  - enabled: 1
+    path: Assets/Scenes/Chapter_1/CH01_Obregon.unity
+    guid: 39ad8f8505c2f8a4988df11227c086a7
+  - enabled: 1
+    path: Assets/Scenes/Chapter_1/CH01_Carretera.unity
+    guid: 89d1b89b4930b2e44890f397dac9a4ea
+  - enabled: 1
+    path: Assets/Scenes/Chapter_1/CH01_Criptas.unity
+    guid: 9686609606a63c141a140e3f1c71e76d
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
