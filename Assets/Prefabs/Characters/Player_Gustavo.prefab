@@ -352,6 +352,7 @@ MonoBehaviour:
   toggleKey: 99
   toggleRecordingKey: 114
   allowFreeToggle: 1
+  requireMotherGiftUnlock: 0
   recordingHUD: {fileID: 0}
   autoBuildRecordingHUD: 1
   cameraHUDGroup: {fileID: 0}
@@ -490,11 +491,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fe8ad2f16a16e234aaed8821c46fff4e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fe8ad2f16a16e234aaed8821c46fff4e, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fe8ad2f16a16e234aaed8821c46fff4e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -508,14 +509,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -7635826562936255635, guid: fe8ad2f16a16e234aaed8821c46fff4e, type: 3}
-      propertyPath: m_CastShadows
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -7635826562936255635, guid: fe8ad2f16a16e234aaed8821c46fff4e, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: b7835eb1188396e498794235fe3ab790, type: 2}
     - target: {fileID: 919132149155446097, guid: fe8ad2f16a16e234aaed8821c46fff4e, type: 3}
       propertyPath: m_Name
       value: Visual_Gustavo

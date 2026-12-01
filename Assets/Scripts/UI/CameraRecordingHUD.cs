@@ -353,7 +353,11 @@ namespace MUUKIA
             bool dialogueActive = DialogueManager.Instance != null && DialogueManager.Instance.IsDialogueActive;
             bool docReading = DocumentViewerUI.Instance != null && DocumentViewerUI.Instance.IsReading;
             bool paused = Time.timeScale == 0f;
-            bool rigAllowsToggle = linkedRig == null || linkedRig.AllowFreeToggle;
+            if (linkedRig == null)
+            {
+                linkedRig = FindAnyObjectByType<VideoCameraRig>();
+            }
+            bool rigAllowsToggle = linkedRig != null && linkedRig.AllowFreeToggle;
 
             bool shouldShow = showInactiveHint && !isVisible && !dialogueActive && !docReading && !paused && rigAllowsToggle;
             float targetHintAlpha = shouldShow ? 0.72f : 0f;

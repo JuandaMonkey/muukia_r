@@ -35,13 +35,17 @@ namespace MUUKIA.Editor
         [InitializeOnLoadMethod]
         private static void AutoBuildOnLoad()
         {
+            if (File.Exists("Assets/Scenes/Chapter1/Scenes/CH01_Prologo_Casa.unity"))
+            {
+                return;
+            }
+            bool needMainMenuRebuild = !File.Exists(PathMainMenu) || !File.ReadAllText(PathMainMenu).Contains("Hospital_Room_Architecture");
             bool missingScenes = !File.Exists(PathMainMenu) || !File.Exists(PathCH01Casa) || !File.Exists(PathCH01Clinica) || !File.Exists(PathCH01Obregon) || !File.Exists(PathCH01Carretera) || !File.Exists(PathCH01Criptas);
             bool brokenScenes = !missingScenes && !SceneHasCamera(PathCH01Casa);
 
-            if (missingScenes || brokenScenes)
+            if (needMainMenuRebuild || missingScenes || brokenScenes)
             {
-                // Esperar a que el editor y el AssetDatabase terminen de cargar; construir dentro de
-                // InitializeOnLoad impedía cargar el prefab del jugador y dejaba escenas sin cámara.
+                // Esperar a que el editor y el AssetDatabase terminen de cargar
                 EditorApplication.delayCall += () =>
                 {
                     if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating)
@@ -49,10 +53,9 @@ namespace MUUKIA.Editor
                         return;
                     }
 
-                    Debug.Log(brokenScenes
-                        ? "[MUUKIA MASTER] Escenas del Capítulo 1 sin cámara de jugador detectadas: reconstruyendo..."
-                        : "[MUUKIA MASTER] AutoBuildOnLoad: Reconstruyendo escenas y prefabs automáticamente...");
-                    BuildEverything();
+                    Debug.Log("[MUUKIA MASTER] AutoBuild: Reconstruyendo con modelos 3D y texturas profesionales...");
+                    MUUKIAMainMenuSceneBuilder.BuildMainMenuScene();
+                    ConfigureBuildSettings();
                 };
             }
         }
@@ -514,162 +517,7 @@ namespace MUUKIA.Editor
         /// </summary>
         public static void BuildMainMenuScene()
         {
-            Debug.Log("[MUUKIA MASTER] Construyendo Escena: MainMenu...");
-            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-
-            // Shaders / Materiales
-            Material matEnv = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/M_Environment.mat");
-            Material matProps = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/M_Props.mat");
-            Material matMuukia = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/M_Muukia.mat");
-            Material matSkybox = AssetDatabase.LoadAssetAtPath<Material>("Assets/Textures/Skybox/sky_001.mat");
-            Material matVhs = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/M_VHSTapePS2.mat");
-            AudioClip clipWind = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/desert_wind.wav");
-            AudioClip clipBlip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/dialogue_blip.wav");
-
-            // Configuración ambiental
-            RenderSettings.fog = true;
-            RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogDensity = 0.02f;
-            RenderSettings.fogColor = new Color(0.12f, 0.10f, 0.12f, 1f);
-            if (matSkybox != null) RenderSettings.skybox = matSkybox;
-
-            // Luz Lunar Sonora
-            GameObject moonGO = new GameObject("Sonora_Moonlight");
-            Light moon = moonGO.AddComponent<Light>();
-            moon.type = LightType.Directional;
-            moon.color = new Color(0.45f, 0.50f, 0.65f);
-            moon.intensity = 0.7f;
-            moonGO.transform.rotation = Quaternion.Euler(30f, -40f, 0);
-
-            // Terreno y Carretera
-            GameObject roadGO = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            roadGO.name = "DesertHighway_Road";
-            roadGO.transform.position = new Vector3(0, -0.1f, 30f);
-            roadGO.transform.localScale = new Vector3(12f, 0.2f, 100f);
-            if (matEnv != null) roadGO.GetComponent<Renderer>().sharedMaterial = matEnv;
-
-            GameObject desertL = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            desertL.name = "DesertDune_Left";
-            desertL.transform.position = new Vector3(-25f, -0.2f, 30f);
-            desertL.transform.localScale = new Vector3(40f, 0.2f, 100f);
-            if (matEnv != null) desertL.GetComponent<Renderer>().sharedMaterial = matEnv;
-
-            GameObject desertR = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            desertR.name = "DesertDune_Right";
-            desertR.transform.position = new Vector3(25f, -0.2f, 30f);
-            desertR.transform.localScale = new Vector3(40f, 0.2f, 100f);
-            if (matEnv != null) desertR.GetComponent<Renderer>().sharedMaterial = matEnv;
-
-            // Gasolinera en ruinas al lado de la carretera
-            GameObject gasStation = LoadModelInstance("Assets/Models/Environments/GasStation.obj", null, matEnv);
-            gasStation.name = "GasStation_Sonora";
-            gasStation.transform.position = new Vector3(15f, 0, 20f);
-            gasStation.transform.rotation = Quaternion.Euler(0, -25f, 0);
-
-            // Estatua monumental Danzante Yaqui en la distancia
-            GameObject danzante = LoadModelInstance("Assets/Models/Props/DanzanteMonument.obj", null, matProps);
-            danzante.name = "Monumental_Danzante";
-            danzante.transform.position = new Vector3(0, 0, 45f);
-            danzante.transform.localScale = new Vector3(1.3f, 1.3f, 1.3f);
-
-            // Silueta lejana de MUUKIA con ojos rojos en la niebla
-            GameObject muukiaSilhouette = LoadModelInstance("Assets/Models/Characters/MuukiaEntity.obj", null, matMuukia);
-            muukiaSilhouette.name = "Distant_Muukia_Silhouette";
-            muukiaSilhouette.transform.position = new Vector3(8f, 0, 55f);
-            muukiaSilhouette.transform.rotation = Quaternion.Euler(0, -30f, 0);
-            GameObject redEyes = new GameObject("Distant_RedEyes");
-            redEyes.transform.SetParent(muukiaSilhouette.transform);
-            redEyes.transform.localPosition = new Vector3(0, 1.95f, 0.3f);
-            Light rL = redEyes.AddComponent<Light>();
-            rL.type = LightType.Point;
-            rL.color = Color.red;
-            rL.range = 7f;
-            rL.intensity = 3.5f;
-
-            // Cámara del Menú Principal
-            GameObject menuCamGO = new GameObject("Main Camera");
-            menuCamGO.tag = "MainCamera";
-            menuCamGO.transform.position = new Vector3(0, 1.8f, -6f);
-            menuCamGO.transform.rotation = Quaternion.Euler(4f, 0, 0);
-            UnityEngine.Camera cam = menuCamGO.AddComponent<UnityEngine.Camera>();
-            cam.fieldOfView = 55f;
-            menuCamGO.AddComponent<AudioListener>();
-
-            // Audio ambiental del menú
-            AudioSource menuAudio = menuCamGO.AddComponent<AudioSource>();
-            menuAudio.clip = clipWind;
-            menuAudio.loop = true;
-            menuAudio.volume = 0.5f;
-            menuAudio.Play();
-
-            // Canvas del Menú
-            GameObject canvasGO = new GameObject("MainMenu_Canvas");
-            Canvas canvas = canvasGO.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            CanvasScaler scaler = canvasGO.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(640, 480);
-            canvasGO.AddComponent<GraphicRaycaster>();
-
-            // EventSystem
-            GameObject esGO = new GameObject("EventSystem");
-            esGO.AddComponent<UnityEngine.EventSystems.EventSystem>();
-            esGO.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
-
-            // VHS Overlay
-            GameObject vhsPanel = CreateUIPanel("VHS_Overlay", canvasGO.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.one);
-            Image vhsImg = vhsPanel.AddComponent<Image>();
-            if (matVhs != null) vhsImg.material = matVhs;
-            vhsImg.color = new Color(1, 1, 1, 0.4f);
-            vhsPanel.AddComponent<CanvasGroup>().blocksRaycasts = false;
-
-            // Título Principal "MUUKIA"
-            GameObject titleGO = CreateUIText("Title_MUUKIA", canvasGO.transform, new Vector2(0.1f, 0.70f), new Vector2(0.9f, 0.92f), "MUUKIA", 52, TextAnchor.MiddleCenter);
-            titleGO.GetComponent<Text>().color = new Color(0.95f, 0.2f, 0.2f);
-
-            GameObject subtitleGO = CreateUIText("Subtitle_MUUKIA", canvasGO.transform, new Vector2(0.1f, 0.65f), new Vector2(0.9f, 0.72f), "EL REGRESO · CAPÍTULO 1", 16, TextAnchor.MiddleCenter);
-            subtitleGO.GetComponent<Text>().color = new Color(0.85f, 0.85f, 0.85f, 0.8f);
-
-            // Contenedor de Botones
-            GameObject buttonsContainer = CreateUIPanel("ButtonsContainer", canvasGO.transform, new Vector2(0.32f, 0.20f), new Vector2(0.68f, 0.58f), Vector2.zero, Vector2.zero);
-
-            Button btnPlay = CreateMenuButton("Btn_JUGAR", buttonsContainer.transform, new Vector2(0, 0.68f), new Vector2(1, 0.95f), "JUGAR");
-            Button btnContinue = CreateMenuButton("Btn_CONTINUAR", buttonsContainer.transform, new Vector2(0, 0.36f), new Vector2(1, 0.63f), "CONTINUAR");
-            Button btnOptions = CreateMenuButton("Btn_OPCIONES", buttonsContainer.transform, new Vector2(0, 0.04f), new Vector2(1, 0.31f), "CONFIGURACIONES");
-            Button btnQuit = CreateMenuButton("Btn_SALIR", buttonsContainer.transform, new Vector2(0, -0.28f), new Vector2(1, -0.01f), "SALIR");
-
-            // Panel de Opciones (OptionsMenuController)
-            GameObject optionsPanel = CreateUIPanel("OptionsMenuPanel", canvasGO.transform, new Vector2(0.2f, 0.15f), new Vector2(0.8f, 0.85f), Vector2.zero, Vector2.zero);
-            Image optBg = optionsPanel.AddComponent<Image>();
-            optBg.color = new Color(0.06f, 0.06f, 0.08f, 0.95f);
-            OptionsMenuController optionsCtrl = optionsPanel.AddComponent<OptionsMenuController>();
-            CreateUIText("OptionsTitle", optionsPanel.transform, new Vector2(0.1f, 0.82f), new Vector2(0.9f, 0.96f), "CONFIGURACIÓN", 24, TextAnchor.MiddleCenter);
-
-            // Botón regresar en opciones
-            Button optBackBtn = CreateMenuButton("Btn_OptBack", optionsPanel.transform, new Vector2(0.3f, 0.05f), new Vector2(0.7f, 0.16f), "VOLVER");
-            optionsPanel.SetActive(false);
-
-            // MainMenuController
-            MainMenuController menuCtrl = canvasGO.AddComponent<MainMenuController>();
-            SerializedObject menuSO = new SerializedObject(menuCtrl);
-            menuSO.FindProperty("firstPlayableSceneName").stringValue = "CH01_HermosilloCasa";
-            menuSO.FindProperty("playButton").objectReferenceValue = btnPlay;
-            menuSO.FindProperty("continueButton").objectReferenceValue = btnContinue;
-            menuSO.FindProperty("optionsButton").objectReferenceValue = btnOptions;
-            menuSO.FindProperty("quitButton").objectReferenceValue = btnQuit;
-            menuSO.FindProperty("mainButtonsContainer").objectReferenceValue = buttonsContainer;
-            menuSO.FindProperty("optionsMenu").objectReferenceValue = optionsCtrl;
-            menuSO.FindProperty("ambientAudioSource").objectReferenceValue = menuAudio;
-            menuSO.FindProperty("menuMusicClip").objectReferenceValue = clipWind;
-            menuSO.FindProperty("buttonClickClip").objectReferenceValue = clipBlip;
-            menuSO.ApplyModifiedProperties();
-
-            // Transition Manager
-            GameObject transMgrGO = new GameObject("SceneTransitionManager");
-            transMgrGO.AddComponent<SceneTransitionManager>();
-
-            EditorSceneManager.SaveScene(scene, PathMainMenu);
-            Debug.Log($"[MUUKIA MASTER] Escena guardada: {PathMainMenu}");
+            MUUKIAMainMenuSceneBuilder.BuildMainMenuScene();
         }
 
         /// <summary>
@@ -1337,7 +1185,6 @@ namespace MUUKIA.Editor
             Debug.Log("[MUUKIA VALIDATOR] === INICIANDO AUDITORÍA COMPLETA DEL PROYECTO ===");
 
             int errorCount = 0;
-            int warningCount = 0;
 
             // 1. Validar Build Settings
             if (EditorBuildSettings.scenes.Length < 6)

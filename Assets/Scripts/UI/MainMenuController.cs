@@ -7,162 +7,370 @@ using TMPro;
 namespace MUUKIA
 {
     /// <summary>
-    /// Controlador principal del Menu de Inicio de MUUKIA.
-    /// Gestiona las transiciones a la primera escena jugable, panel de opciones,
-    /// estado de partidas guardadas y audio atmosferico con estetica retro PS2.
+    /// Controlador principal del Menu de Inicio de MUUKIA con estetica PS2 Horror.
+    /// Gestiona:
+    /// - CONTINUAR (cargar ultimo checkpoint, deshabilitado si no hay guardado)
+    /// - PARTIDA NUEVA (confirmacion para no sobreescribir accidentalmente, inicia prologo)
+    /// - CONFIGURACIÓN (abre panel de audio y sensibilidad del mouse)
+    /// - SALIR (confirmacion y cierre seguro en build y editor)
+    /// - Sonidos de seleccion, confirmacion y navegacion por mouse y teclado.
     /// </summary>
     public class MainMenuController : MonoBehaviour
     {
         [Header("Configuracion de Escena Jugable")]
-        [SerializeField] private string firstPlayableSceneName = "CH01_HermosilloCasa";
+        [SerializeField] private string firstPlayableSceneName = SceneTransitionManager.SCENE_PROLOGUE_CASA;
 
-        [Header("Botones Principales")]
-        [SerializeField] private Button playButton;
+        [Header("Botones Principales (Lado Izquierdo)")]
         [SerializeField] private Button continueButton;
+        [SerializeField] private Button playButton; // Partida Nueva
         [SerializeField] private Button optionsButton;
         [SerializeField] private Button quitButton;
 
-        [Header("Paneles de Interfaz")]
+        [Header("Contenedores de Interfaz")]
         [SerializeField] private GameObject mainButtonsContainer;
         [SerializeField] private OptionsMenuController optionsMenu;
+
+        [Header("Modales de Confirmacion")]
+        [SerializeField] private GameObject newGameConfirmModal;
+        [SerializeField] private Button confirmNewGameBtn;
+        [SerializeField] private Button cancelNewGameBtn;
+
+        [SerializeField] private GameObject quitConfirmModal;
+        [SerializeField] private Button confirmQuitBtn;
+        [SerializeField] private Button cancelQuitBtn;
 
         [Header("Textos Informativos")]
         [SerializeField] private TMP_Text statusMessageTMP;
         [SerializeField] private Text statusMessageLegacy;
 
-        [Header("Audio Ambiental")]
+        [Header("Audio")]
         [SerializeField] private AudioSource ambientAudioSource;
-        [SerializeField] private AudioClip menuMusicClip;
+        [SerializeField] private AudioSource uiAudioSource;
+        [SerializeField] private AudioClip buttonHoverClip;
         [SerializeField] private AudioClip buttonClickClip;
+        [SerializeField] private AudioClip confirmActionClip;
 
-        private const string SAVE_STAGE_KEY = "MUUKIA_SavedStage";
+        private bool isTransitioning = false;
 
         private void Start()
         {
-            // Asegurar que el tiempo este normal y el cursor visible para el menu
             Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
+            EnsureEventSystem();
             InitializeButtons();
             CheckSaveGame();
-            PlayMenuAmbience();
+            CloseAllModals();
+        }
+
+        private void Update()
+        {
+            if (isTransitioning) return;
+
+            // Tecla Escape para cancelar modales abiertos
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                if (newGameConfirmModal != null && newGameConfirmModal.activeSelf)
+                {
+                    OnCancelNewGame();
+                }
+                else if (quitConfirmModal != null && quitConfirmModal.activeSelf)
+                {
+                    OnCancelQuit();
+                }
+            }
+        }
+
+        private void EnsureEventSystem()
+        {
+            UnityEngine.EventSystems.EventSystem es = UnityEngine.EventSystems.EventSystem.current;
+            if (es == null) es = FindAnyObjectByType<UnityEngine.EventSystems.EventSystem>();
+            if (es == null)
+            {
+                GameObject esGO = new GameObject("EventSystem");
+                es = esGO.AddComponent<UnityEngine.EventSystems.EventSystem>();
+            }
+
+#if ENABLE_INPUT_SYSTEM
+            var standalone = es.GetComponent<UnityEngine.EventSystems.StandaloneInputModule>();
+            var inputSystemModule = es.GetComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
+            if (inputSystemModule == null)
+            {
+                if (standalone != null) Destroy(standalone);
+                es.gameObject.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
+            }
+#else
+            var standalone = es.GetComponent<UnityEngine.EventSystems.StandaloneInputModule>();
+            if (standalone == null)
+            {
+                es.gameObject.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
+            }
+#endif
+        }
+
+        private void EnsureButtonRaycastable(Button btn, UnityEngine.Events.UnityAction action)
+        {
+            if (btn == null) return;
+
+            // 1. Asegurar componente Image para recibir raycasts del cursor
+            Image img = btn.GetComponent<Image>();
+            if (img == null)
+            {
+                img = btn.gameObject.AddComponent<Image>();
+                img.color = Color.clear;
+            }
+            img.raycastTarget = true;
+
+            // 2. Vincular targetGraphic si estaba vacío
+            if (btn.targetGraphic == null)
+            {
+                btn.targetGraphic = img;
+            }
+
+            // 3. Desactivar raycastTarget en textos hijos para que los clics vayan directo al botón
+            Text[] childTexts = btn.GetComponentsInChildren<Text>(true);
+            foreach (Text t in childTexts)
+            {
+                t.raycastTarget = false;
+            }
+
+            TMP_Text[] childTMPTexts = btn.GetComponentsInChildren<TMP_Text>(true);
+            foreach (TMP_Text t in childTMPTexts)
+            {
+                t.raycastTarget = false;
+            }
+
+            // 4. Conectar listener de OnClick
+            if (action != null)
+            {
+                btn.onClick.RemoveAllListeners();
+                btn.onClick.AddListener(action);
+            }
+
+            // 5. Asegurar efectos visuales y sonido de hover
+            if (btn.GetComponent<MainMenuButtonVisuals>() == null)
+            {
+                btn.gameObject.AddComponent<MainMenuButtonVisuals>();
+            }
+            AddButtonHoverSound(btn);
         }
 
         private void InitializeButtons()
         {
-            if (playButton != null)
+            EnsureButtonRaycastable(continueButton, OnContinueClicked);
+            EnsureButtonRaycastable(playButton, OnPlayClicked);
+            EnsureButtonRaycastable(optionsButton, OnOptionsClicked);
+            EnsureButtonRaycastable(quitButton, OnQuitClicked);
+
+            // Modales
+            EnsureButtonRaycastable(confirmNewGameBtn, OnConfirmNewGame);
+            EnsureButtonRaycastable(cancelNewGameBtn, OnCancelNewGame);
+            EnsureButtonRaycastable(confirmQuitBtn, OnConfirmQuit);
+            EnsureButtonRaycastable(cancelQuitBtn, OnCancelQuit);
+
+            if (optionsMenu != null)
             {
-                playButton.onClick.AddListener(OnPlayClicked);
+                optionsMenu.OnBackRequested -= HandleOptionsBack;
+                optionsMenu.OnBackRequested += HandleOptionsBack;
             }
 
-            if (continueButton != null)
+            // Seleccionar por defecto el boton apropiado
+            if (continueButton != null && continueButton.interactable)
             {
-                continueButton.onClick.AddListener(OnContinueClicked);
+                continueButton.Select();
             }
-
-            if (optionsButton != null)
-            {
-                optionsButton.onClick.AddListener(OnOptionsClicked);
-            }
-
-            if (quitButton != null)
-            {
-                quitButton.onClick.AddListener(OnQuitClicked);
-            }
-
-            // Seleccionar por defecto el boton JUGAR para navegacion por teclado / gamepad
-            if (playButton != null)
+            else if (playButton != null)
             {
                 playButton.Select();
             }
         }
 
+        private void HandleOptionsBack()
+        {
+            CloseAllModals();
+            if (optionsButton != null)
+            {
+                optionsButton.Select();
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (optionsMenu != null)
+            {
+                optionsMenu.OnBackRequested -= HandleOptionsBack;
+            }
+        }
+
+        private void AddButtonHoverSound(Button btn)
+        {
+            if (btn == null) return;
+            UnityEngine.EventSystems.EventTrigger trigger = btn.gameObject.GetComponent<UnityEngine.EventSystems.EventTrigger>();
+            if (trigger == null) trigger = btn.gameObject.AddComponent<UnityEngine.EventSystems.EventTrigger>();
+
+            UnityEngine.EventSystems.EventTrigger.Entry entry = new UnityEngine.EventSystems.EventTrigger.Entry();
+            entry.eventID = UnityEngine.EventSystems.EventTriggerType.PointerEnter;
+            entry.callback.AddListener((data) => { PlayHoverSound(); });
+            trigger.triggers.Add(entry);
+        }
+
         private void CheckSaveGame()
         {
-            bool hasSave = PlayerPrefs.HasKey(SAVE_STAGE_KEY);
+            bool hasSave = SaveSystem.HasSave() || PlayerPrefs.HasKey("MUUKIA_SavedStage");
 
             if (continueButton != null)
             {
                 continueButton.interactable = hasSave;
 
-                // Si no hay partida guardada, atenuar ligeramente el texto
                 Text legacyText = continueButton.GetComponentInChildren<Text>();
-                if (legacyText != null && !hasSave)
+                if (legacyText != null)
                 {
                     Color c = legacyText.color;
-                    c.a = 0.35f;
+                    c.a = hasSave ? 1.0f : 0.30f;
                     legacyText.color = c;
                 }
 
                 TMP_Text tmpText = continueButton.GetComponentInChildren<TMP_Text>();
-                if (tmpText != null && !hasSave)
+                if (tmpText != null)
                 {
                     Color c = tmpText.color;
-                    c.a = 0.35f;
+                    c.a = hasSave ? 1.0f : 0.30f;
                     tmpText.color = c;
                 }
+
+                MainMenuButtonVisuals visuals = continueButton.GetComponent<MainMenuButtonVisuals>();
+                if (visuals != null) visuals.Refresh();
             }
         }
 
-        private void PlayMenuAmbience()
+        public void PlayHoverSound()
         {
-            if (ambientAudioSource != null && menuMusicClip != null)
+            if (uiAudioSource != null && buttonHoverClip != null)
             {
-                ambientAudioSource.clip = menuMusicClip;
-                ambientAudioSource.loop = true;
-                ambientAudioSource.volume = 0.5f;
-                ambientAudioSource.Play();
+                uiAudioSource.PlayOneShot(buttonHoverClip, 0.5f);
             }
         }
 
-        public void PlayButtonSound()
+        public void PlayClickSound()
         {
-            if (ambientAudioSource != null && buttonClickClip != null)
+            if (uiAudioSource != null && buttonClickClip != null)
             {
-                ambientAudioSource.PlayOneShot(buttonClickClip, 0.7f);
+                uiAudioSource.PlayOneShot(buttonClickClip, 0.7f);
             }
         }
 
-        public void OnPlayClicked()
+        public void PlayConfirmSound()
         {
-            PlayButtonSound();
-            ShowStatusMessage("Cargando Capítulo 1: El Regreso...");
-            StartCoroutine(LoadSceneRoutine(firstPlayableSceneName));
+            if (uiAudioSource != null && confirmActionClip != null)
+            {
+                uiAudioSource.PlayOneShot(confirmActionClip, 0.8f);
+            }
         }
+
+        #region BOTÓN CONTINUAR
 
         public void OnContinueClicked()
         {
-            PlayButtonSound();
-            if (PlayerPrefs.HasKey(SAVE_STAGE_KEY))
+            if (isTransitioning) return;
+            if (continueButton != null && !continueButton.interactable) return;
+            PlayClickSound();
+
+            if (SaveSystem.TryLoad(out SaveData data))
             {
-                string targetScene = PlayerPrefs.GetString("MUUKIA_SavedScene", firstPlayableSceneName);
-                ShowStatusMessage("Reanudando investigacion...");
-                StartCoroutine(LoadSceneRoutine(targetScene));
+                ShowStatusMessage($"Cargando {data.sectionTitle}...");
+                ExecuteLoadScene(data.sceneName);
+            }
+            else if (PlayerPrefs.HasKey("MUUKIA_SavedScene"))
+            {
+                string savedScene = PlayerPrefs.GetString("MUUKIA_SavedScene", firstPlayableSceneName);
+                ShowStatusMessage("Cargando partida guardada...");
+                ExecuteLoadScene(savedScene);
             }
             else
             {
-                ShowStatusMessage("No existe partida guardada.");
+                ShowStatusMessage("No se encontró partida guardada.");
             }
         }
 
+        #endregion
+
+        #region BOTÓN PARTIDA NUEVA
+
+        public void OnPlayClicked()
+        {
+            if (isTransitioning) return;
+            PlayClickSound();
+
+            bool hasSave = SaveSystem.HasSave() || PlayerPrefs.HasKey("MUUKIA_SavedStage");
+            if (hasSave && newGameConfirmModal != null)
+            {
+                // Mostrar confirmacion antes de sobrescribir progreso
+                newGameConfirmModal.SetActive(true);
+                if (cancelNewGameBtn != null) cancelNewGameBtn.Select();
+            }
+            else
+            {
+                OnConfirmNewGame();
+            }
+        }
+
+        public void OnConfirmNewGame()
+        {
+            PlayConfirmSound();
+            CloseAllModals();
+            SaveSystem.DeleteSave();
+            ShowStatusMessage("Iniciando Capítulo 1: Hermosillo...");
+            ExecuteLoadScene(firstPlayableSceneName);
+        }
+
+        public void OnCancelNewGame()
+        {
+            PlayClickSound();
+            CloseAllModals();
+            if (playButton != null) playButton.Select();
+        }
+
+        #endregion
+
+        #region BOTÓN CONFIGURACIÓN
+
         public void OnOptionsClicked()
         {
-            PlayButtonSound();
+            if (isTransitioning) return;
+            PlayClickSound();
+            CloseAllModals();
+
             if (optionsMenu != null)
             {
                 optionsMenu.OpenOptions(mainButtonsContainer);
             }
-            else
-            {
-                Debug.LogWarning("[MUUKIA MainMenu] OptionsMenuController no asignado.");
-            }
         }
+
+        #endregion
+
+        #region BOTÓN SALIR
 
         public void OnQuitClicked()
         {
-            PlayButtonSound();
-            Debug.Log("[MUUKIA] Salir del juego presionado.");
+            if (isTransitioning) return;
+            PlayClickSound();
+
+            if (quitConfirmModal != null)
+            {
+                quitConfirmModal.SetActive(true);
+                if (cancelQuitBtn != null) cancelQuitBtn.Select();
+            }
+            else
+            {
+                OnConfirmQuit();
+            }
+        }
+
+        public void OnConfirmQuit()
+        {
+            PlayConfirmSound();
+            Debug.Log("[MUUKIA MainMenu] Saliendo del juego.");
 
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
@@ -171,21 +379,65 @@ namespace MUUKIA
 #endif
         }
 
+        public void OnCancelQuit()
+        {
+            PlayClickSound();
+            CloseAllModals();
+            if (quitButton != null) quitButton.Select();
+        }
+
+        #endregion
+
+        private void CloseAllModals()
+        {
+            if (newGameConfirmModal != null) newGameConfirmModal.SetActive(false);
+            if (quitConfirmModal != null) quitConfirmModal.SetActive(false);
+        }
+
+        private void ExecuteLoadScene(string targetScene)
+        {
+            if (isTransitioning) return;
+            isTransitioning = true;
+
+            // Deshabilitar botones para evitar clics repetidos
+            SetButtonsInteractable(false);
+
+            StartCoroutine(LoadSceneRoutine(targetScene));
+        }
+
         private IEnumerator LoadSceneRoutine(string sceneName)
         {
-            // Deshabilitar botones para evitar dobles clics
-            if (playButton != null) playButton.interactable = false;
-            if (continueButton != null) continueButton.interactable = false;
-            if (optionsButton != null) optionsButton.interactable = false;
-            if (quitButton != null) quitButton.interactable = false;
+            yield return new WaitForSeconds(0.3f);
 
-            yield return new WaitForSeconds(0.4f);
+            if (SceneTransitionManager.Instance != null)
+            {
+                SceneTransitionManager.Instance.TransitionToScene(sceneName, 0.8f);
+                yield break;
+            }
 
             AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
+            if (asyncLoad == null)
+            {
+                Debug.LogError($"[MUUKIA MainMenu] No se pudo cargar la escena '{sceneName}'. Asegúrate de que esté en Build Settings.");
+                ShowStatusMessage("Error al cargar escena.");
+                SetButtonsInteractable(true);
+                isTransitioning = false;
+                yield break;
+            }
+
             while (!asyncLoad.isDone)
             {
                 yield return null;
             }
+        }
+
+        private void SetButtonsInteractable(bool state)
+        {
+            bool hasSave = SaveSystem.HasSave() || PlayerPrefs.HasKey("MUUKIA_SavedStage") || PlayerPrefs.HasKey("MUUKIA_SavedScene");
+            if (continueButton != null) continueButton.interactable = state && hasSave;
+            if (playButton != null) playButton.interactable = state;
+            if (optionsButton != null) optionsButton.interactable = state;
+            if (quitButton != null) quitButton.interactable = state;
         }
 
         private void ShowStatusMessage(string message)

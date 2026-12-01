@@ -1,0 +1,542 @@
+muukia/
+├── Assets/
+│   ├── Animations/
+│   │   ├── Clips/
+│   │   │   ├── CreepWalk.anim
+│   │   │   ├── Crouch.anim
+│   │   │   ├── Disappear.anim
+│   │   │   ├── Gesture.anim
+│   │   │   ├── GuardIdle.anim
+│   │   │   ├── Idle.anim
+│   │   │   ├── IdleSpooky.anim
+│   │   │   ├── Interact.anim
+│   │   │   ├── Lookout.anim
+│   │   │   ├── Run.anim
+│   │   │   ├── Sad.anim
+│   │   │   ├── Scared.anim
+│   │   │   ├── Seated.anim
+│   │   │   ├── Talk.anim
+│   │   │   ├── Twitch.anim
+│   │   │   └── Walk.anim
+│   │   └── Controllers/
+│   │       ├── AC_Gustavo.controller
+│   │       ├── AC_Mother.controller
+│   │       ├── AC_Muukia.controller
+│   │       ├── AC_Neighbor.controller
+│   │       └── AC_PoliceOfficer.controller
+│   ├── Art/
+│   │   ├── Docs/
+│   │   │   ├── ART_STYLE_GUIDE.md
+│   │   │   └── PHASE_C_HOUSE_KIT.md
+│   │   ├── Editor/
+│   │   │   └── HouseKitAndLookdevBuilder.cs
+│   │   ├── Scripts/
+│   │   │   ├── Decay/
+│   │   │   │   ├── DecayProfileSO.cs
+│   │   │   │   ├── DecayZone.cs
+│   │   │   │   └── GlobalDecayController.cs
+│   │   │   └── Unease/
+│   │   │       ├── OffscreenVisibilityUtility.cs
+│   │   │       ├── UneaseAnchor.cs
+│   │   │       ├── UneaseEventSO.cs
+│   │   │       └── UneaseManager.cs
+│   │   ├── Shaders/
+│   │   │   ├── HLSL/
+│   │   │   │   ├── DecayLitForwardPass.hlsl
+│   │   │   │   ├── DecayLitInput.hlsl
+│   │   │   │   └── DecaySurfaceCore.hlsl
+│   │   │   ├── MUUKIA_DecayLit.shader
+│   │   │   └── SG_DecaySurface_Blueprint.md
+│   │   └── Tests/
+│   │       └── Editor/
+│   │           └── UneaseManagerTests.cs
+│   ├── Audio/
+│   │   ├── car_brake.wav
+│   │   ├── car_engine.wav
+│   │   ├── crash_impact.wav
+│   │   ├── crypts_drone.wav
+│   │   ├── desert_wind.wav
+│   │   ├── dialogue_blip.wav
+│   │   ├── footstep_dirt.wav
+│   │   ├── generate_audio.ps1
+│   │   ├── gustavo_breath.wav
+│   │   ├── ramirez_voicenote.wav
+│   │   ├── sofia_whisper.wav
+│   │   ├── tenabaris_loop.wav
+│   │   ├── tenabaris_rattle.wav
+│   │   ├── urban_ambience.wav
+│   │   ├── vhs_glitch.wav
+│   │   └── vhs_static_hum.wav
+│   ├── Editor/
+│   │   ├── MUUKIAAssetCrafting.cs
+│   │   ├── MUUKIAChapter1Builder.cs
+│   │   ├── MUUKIAMainMenuSceneBuilder.cs
+│   │   ├── MUUKIAMainMenuValidator.cs
+│   │   └── MUUKIAMasterBuilder.cs
+│   ├── Fonts/
+│   │   ├── CrimsonText-OFL.txt
+│   │   └── CrimsonText-Regular.ttf
+│   ├── Materials/
+│   │   ├── generate_materials.ps1
+│   │   ├── M_Bandage.mat
+│   │   ├── M_CurtainFabric.mat
+│   │   ├── M_DustParticle.mat
+│   │   ├── M_Environment.mat
+│   │   ├── M_Gustavo.mat
+│   │   ├── M_HospitalBedFrame.mat
+│   │   ├── M_HospitalBlanket.mat
+│   │   ├── M_HospitalWall.mat
+│   │   ├── M_InteractableOutline.mat
+│   │   ├── M_MenuBlanket.mat
+│   │   ├── M_MenuCurtain.mat
+│   │   ├── M_MenuRoom.mat
+│   │   ├── M_MenuSunset.mat
+│   │   ├── M_Mother.mat
+│   │   ├── M_Muukia.mat
+│   │   ├── M_Neighbor.mat
+│   │   ├── M_PatientBandages.mat
+│   │   ├── M_Props.mat
+│   │   ├── M_VHSTapePS2.mat
+│   │   └── M_WoodFloorPlanks.mat
+│   ├── Models/
+│   │   ├── Characters/
+│   │   │   ├── Gustavo.obj
+│   │   │   ├── Mother.obj
+│   │   │   ├── MuukiaEntity.obj
+│   │   │   ├── Neighbor.obj
+│   │   │   └── PoliceOfficer.obj
+│   │   ├── Creatures/
+│   │   ├── Environment/
+│   │   ├── Environments/
+│   │   │   ├── CastilloMaderos.obj
+│   │   │   ├── ClinicFacade.obj
+│   │   │   ├── CollapsedCrypt.obj
+│   │   │   ├── GasStation.obj
+│   │   │   ├── Mausoleum.obj
+│   │   │   ├── MexicanHouse.obj
+│   │   │   ├── Obelisk.obj
+│   │   │   └── Room_HospitalClinic.obj
+│   │   ├── Props/
+│   │   │   ├── Bed_HospitalRetro.obj
+│   │   │   ├── Bedside_Table.obj
+│   │   │   ├── CarSedan.obj
+│   │   │   ├── Curtain_HospitalDraped.obj
+│   │   │   ├── DanzanteMonument.obj
+│   │   │   ├── IV_DripStand.obj
+│   │   │   ├── Patient_GustavoBandaged.obj
+│   │   │   ├── PillsMedicine.obj
+│   │   │   ├── PolicePatrol.obj
+│   │   │   └── PoliceTape.obj
+│   │   ├── Bandage.obj
+│   │   ├── craft_humanoids.ps1
+│   │   └── generate_models.ps1
+│   ├── Prefabs/
+│   │   ├── Characters/
+│   │   │   ├── Entity_MUUKIA.prefab
+│   │   │   ├── NPC_Mother.prefab
+│   │   │   ├── NPC_Neighbor.prefab
+│   │   │   ├── NPC_PoliceOfficer.prefab
+│   │   │   └── Player_Gustavo.prefab
+│   │   ├── Enemies/
+│   │   ├── Environment/
+│   │   │   ├── CastilloMaderos.prefab
+│   │   │   ├── ClinicFacade.prefab
+│   │   │   ├── CollapsedCrypt.prefab
+│   │   │   ├── DanzanteMonument.prefab
+│   │   │   ├── GasStation.prefab
+│   │   │   ├── Mausoleum.prefab
+│   │   │   ├── MexicanHouse.prefab
+│   │   │   └── Obelisk.prefab
+│   │   ├── Interactables/
+│   │   │   ├── InteractiveDoor.prefab
+│   │   │   ├── Item_Bandage.prefab
+│   │   │   ├── Item_PillsMedicine.prefab
+│   │   │   ├── Prop_CarSedan.prefab
+│   │   │   ├── Prop_PolicePatrol.prefab
+│   │   │   └── Prop_PoliceTape.prefab
+│   │   ├── Objects/
+│   │   ├── Player/
+│   │   └── UI/
+│   ├── Resources/
+│   │   └── MUUKIA_AudioMixer.mixer
+│   ├── Scenes/
+│   │   ├── Chapter1/
+│   │   │   ├── Audio/
+│   │   │   │   ├── amb_morning_birds.wav
+│   │   │   │   ├── sfx_backpack_zip.wav
+│   │   │   │   ├── sfx_bus_crash_glass.wav
+│   │   │   │   ├── sfx_bus_engine_loop.wav
+│   │   │   │   ├── sfx_ear_ringing_tinnitus.wav
+│   │   │   │   ├── sfx_heartbeat_dread.wav
+│   │   │   │   ├── sfx_kids_laughter_chatter.wav
+│   │   │   │   ├── sfx_mirror_chime.wav
+│   │   │   │   └── sfx_tenabaris_omen.wav
+│   │   │   ├── Materials/
+│   │   │   │   ├── M_Alexito.mat
+│   │   │   │   ├── M_BackpackGustavo.mat
+│   │   │   │   ├── M_BrassGold.mat
+│   │   │   │   ├── M_BusBody.mat
+│   │   │   │   ├── M_BusDriver.mat
+│   │   │   │   ├── M_BusGlass.mat
+│   │   │   │   ├── M_BusInterior.mat
+│   │   │   │   ├── M_CactusFlora.mat
+│   │   │   │   ├── M_CapRed.mat
+│   │   │   │   ├── M_Carlitos.mat
+│   │   │   │   └── ... (+38 archivos .mat)
+│   │   │   ├── Models/
+│   │   │   │   ├── DanzanteYaqui_Eyes.asset
+│   │   │   │   ├── DanzanteYaqui_Statue.asset
+│   │   │   │   ├── GasStation_Sonora.asset
+│   │   │   │   ├── Part_ArmUpper.asset
+│   │   │   │   ├── Part_BackpackWear.asset
+│   │   │   │   ├── Part_Braids.asset
+│   │   │   │   ├── Part_Cap.asset
+│   │   │   │   ├── Part_ForearmHand.asset
+│   │   │   │   ├── Part_Glasses.asset
+│   │   │   │   ├── Part_HeadBase.asset
+│   │   │   │   └── ... (+41 archivos .asset)
+│   │   │   ├── Prefabs/
+│   │   │   │   ├── PF_Backpack.prefab
+│   │   │   │   ├── PF_BusDriver.prefab
+│   │   │   │   ├── PF_BusFriend_Alexito.prefab
+│   │   │   │   ├── PF_BusFriend_Carlitos.prefab
+│   │   │   │   ├── PF_BusFriend_Juanda.prefab
+│   │   │   │   ├── PF_BusFriend_Kike.prefab
+│   │   │   │   ├── PF_Camcorder.prefab
+│   │   │   │   ├── PF_DanzanteYaqui_Statue.prefab
+│   │   │   │   ├── PF_DesertBush.prefab
+│   │   │   │   ├── PF_DesertRock.prefab
+│   │   │   │   ├── PF_FenceSegment.prefab
+│   │   │   │   ├── PF_FuelDrum.prefab
+│   │   │   │   ├── PF_GasStation_Sonora.prefab
+│   │   │   │   ├── PF_Mama_Casa.prefab
+│   │   │   │   ├── PF_MesaHill.prefab
+│   │   │   │   ├── PF_MezquiteTree.prefab
+│   │   │   │   ├── PF_MountainRidge.prefab
+│   │   │   │   ├── PF_PocketMirror.prefab
+│   │   │   │   ├── PF_Sahuaro.prefab
+│   │   │   │   ├── PF_SchoolBus_Intact.prefab
+│   │   │   │   ├── PF_SchoolBus_Wrecked.prefab
+│   │   │   │   ├── PF_Sofi.prefab
+│   │   │   │   ├── PF_Sofi_Seated.prefab
+│   │   │   │   └── PF_UtilityPole.prefab
+│   │   │   ├── Scenes/
+│   │   │   │   ├── CH01_Prologo_Accidente.unity
+│   │   │   │   ├── CH01_Prologo_Autobus.unity
+│   │   │   │   └── CH01_Prologo_Casa.unity
+│   │   │   ├── Scripts/
+│   │   │   │   ├── Editor/
+│   │   │   │   │   ├── PrologueMediaCraft.cs
+│   │   │   │   │   ├── PrologueMeshCraft.cs
+│   │   │   │   │   ├── PrologueSceneBuilder.cs
+│   │   │   │   │   └── PrologueValidator.cs
+│   │   │   │   ├── PrologueAccidentWakeController.cs
+│   │   │   │   ├── PrologueBusController.cs
+│   │   │   │   ├── PrologueEndingController.cs
+│   │   │   │   ├── PrologueExplorationAndDanzanteController.cs
+│   │   │   │   ├── PrologueFirstPersonHand.cs
+│   │   │   │   ├── PrologueHouseController.cs
+│   │   │   │   ├── PrologueInteractableClue.cs
+│   │   │   │   ├── PrologueManager.cs
+│   │   │   │   └── PrologueObjectiveManager.cs
+│   │   │   └── Textures/
+│   │   │       ├── tex_bus_interior.png
+│   │   │       ├── tex_bus_yellow.png
+│   │   │       ├── tex_cactus_flora.png
+│   │   │       ├── tex_danzante_stone.png
+│   │   │       ├── tex_fabric_sofa.png
+│   │   │       ├── tex_family_photo.png
+│   │   │       ├── tex_floor_tile.png
+│   │   │       ├── tex_gas_station.png
+│   │   │       ├── tex_house_adobe.png
+│   │   │       ├── tex_kids_props.png
+│   │   │       ├── tex_rustic_wood.png
+│   │   │       ├── tex_smoke_puff.png
+│   │   │       ├── tex_sonora_road.png
+│   │   │       ├── tex_sonora_sand.png
+│   │   │       └── tex_talavera_tile.png
+│   │   └── MainMenu/
+│   │       └── MainMenu.unity
+│   ├── ScriptableObjects/
+│   │   ├── Dialogues/
+│   │   └── Items/
+│   ├── Scripts/
+│   │   ├── Enemies/
+│   │   │   ├── EnemyAI.cs
+│   │   │   ├── EnemyAttack.cs
+│   │   │   ├── EnemyDetection.cs
+│   │   │   └── MuukiaEntity.cs
+│   │   ├── Environment/
+│   │   │   ├── RetroFogController.cs
+│   │   │   └── SpawnPoint.cs
+│   │   ├── Interactions/
+│   │   │   ├── DialogueTrigger.cs
+│   │   │   ├── IInteractable.cs
+│   │   │   ├── InteractableOutline.cs
+│   │   │   ├── MotherNPC.cs
+│   │   │   ├── NeighborNPC.cs
+│   │   │   ├── SupernaturalTarget.cs
+│   │   │   └── TriggerZoneEvent.cs
+│   │   ├── Managers/
+│   │   │   ├── AudioChannel.cs
+│   │   │   ├── AudioSettingsService.cs
+│   │   │   ├── Chapter1GameDirector.cs
+│   │   │   ├── Chapter1SceneLoader.cs
+│   │   │   ├── DialogueData.cs
+│   │   │   ├── DialogueManager.cs
+│   │   │   ├── GameSession.cs
+│   │   │   ├── GameSettings.cs
+│   │   │   ├── SaveSystem.cs
+│   │   │   └── SceneTransitionManager.cs
+│   │   ├── Objects/
+│   │   │   ├── CarController.cs
+│   │   │   ├── DocumentItem.cs
+│   │   │   ├── InteractableObject.cs
+│   │   │   ├── InteractiveDoor.cs
+│   │   │   ├── InventoryItemPickup.cs
+│   │   │   └── PickupObject.cs
+│   │   ├── Player/
+│   │   │   ├── GustavoController.cs
+│   │   │   ├── PlayerCrouch.cs
+│   │   │   ├── PlayerHealth.cs
+│   │   │   ├── PlayerInteraction.cs
+│   │   │   ├── PlayerInventory.cs
+│   │   │   ├── PlayerLook.cs
+│   │   │   ├── PlayerMovement.cs
+│   │   │   ├── PlayerPickup.cs
+│   │   │   ├── PlayerRuntimeBootstrap.cs
+│   │   │   ├── PlayerStamina.cs
+│   │   │   ├── PS2CharacterAnimator.cs
+│   │   │   └── VideoCameraRig.cs
+│   │   └── UI/
+│   │       ├── CameraRecordingHUD.cs
+│   │       ├── DocumentViewerUI.cs
+│   │       ├── MainMenuButtonVisuals.cs
+│   │       ├── MainMenuCinematicCamera.cs
+│   │       ├── MainMenuController.cs
+│   │       ├── OptionsMenuController.cs
+│   │       ├── PauseMenuController.cs
+│   │       ├── PlayerHUD.cs
+│   │       └── VHSCameraEffect.cs
+│   ├── Settings/
+│   │   ├── Build Profiles/
+│   │   │   └── Windows.asset
+│   │   ├── DefaultVolumeProfile.asset
+│   │   ├── Mobile_Renderer.asset
+│   │   ├── Mobile_RPAsset.asset
+│   │   ├── PC_Renderer.asset
+│   │   ├── PC_RPAsset.asset
+│   │   ├── SampleSceneProfile.asset
+│   │   └── UniversalRenderPipelineGlobalSettings.asset
+│   ├── Shaders/
+│   │   ├── PS2Outline.shader
+│   │   └── VHSTapePS2.shader
+│   ├── Textures/
+│   │   ├── Grass/
+│   │   │   ├── grass_001.jpg
+│   │   │   └── grass_001.mat
+│   │   ├── Skybox/
+│   │   │   ├── sky_001.jpg
+│   │   │   └── sky_001.mat
+│   │   ├── UI/
+│   │   ├── bandage_001.tga
+│   │   ├── generate_textures.ps1
+│   │   ├── tex_bandage_wrap.png
+│   │   ├── tex_curtain_drape.png
+│   │   ├── tex_dust_particle.png
+│   │   ├── tex_environment.png
+│   │   ├── tex_gustavo.png
+│   │   ├── tex_hospital_blanket.png
+│   │   ├── tex_hospital_metal.png
+│   │   ├── tex_hospital_wall.png
+│   │   ├── tex_menu_room.png
+│   │   ├── tex_mother.png
+│   │   ├── tex_muukia.png
+│   │   ├── tex_neighbor.png
+│   │   ├── tex_props.png
+│   │   ├── tex_sunset_ps2.png
+│   │   └── tex_wood_floor.png
+│   ├── TutorialInfo/
+│   │   ├── Editor/
+│   │   │   └── ReadmeEditor.cs
+│   │   ├── Icons/
+│   │   │   └── URP.png
+│   │   ├── StyleSheets/
+│   │   │   ├── ReadmeEditor.uss
+│   │   │   ├── ReadmeEditorDark.uss
+│   │   │   └── ReadmeEditorLight.uss
+│   │   ├── Layout.wlt
+│   │   └── Readme.cs
+│   ├── InputSystem_Actions.inputactions
+│   └── Readme.asset
+├── Packages/
+│   └── manifest.json
+└── ProjectSettings/
+    └── ProjectVersion.txt
+
+====================================================================
+1. LISTA DE TODOS LOS SCRIPTS (.cs)
+====================================================================
+Assets/Art/Editor/HouseKitAndLookdevBuilder.cs
+Assets/Art/Scripts/Decay/DecayProfileSO.cs
+Assets/Art/Scripts/Decay/DecayZone.cs
+Assets/Art/Scripts/Decay/GlobalDecayController.cs
+Assets/Art/Scripts/Unease/OffscreenVisibilityUtility.cs
+Assets/Art/Scripts/Unease/UneaseAnchor.cs
+Assets/Art/Scripts/Unease/UneaseEventSO.cs
+Assets/Art/Scripts/Unease/UneaseManager.cs
+Assets/Art/Tests/Editor/UneaseManagerTests.cs
+Assets/Editor/MUUKIAAssetCrafting.cs
+Assets/Editor/MUUKIAChapter1Builder.cs
+Assets/Editor/MUUKIAMainMenuSceneBuilder.cs
+Assets/Editor/MUUKIAMainMenuValidator.cs
+Assets/Editor/MUUKIAMasterBuilder.cs
+Assets/Scenes/Chapter1/Scripts/Editor/PrologueMediaCraft.cs
+Assets/Scenes/Chapter1/Scripts/Editor/PrologueMeshCraft.cs
+Assets/Scenes/Chapter1/Scripts/Editor/PrologueSceneBuilder.cs
+Assets/Scenes/Chapter1/Scripts/Editor/PrologueValidator.cs
+Assets/Scenes/Chapter1/Scripts/PrologueAccidentWakeController.cs
+Assets/Scenes/Chapter1/Scripts/PrologueBusController.cs
+Assets/Scenes/Chapter1/Scripts/PrologueEndingController.cs
+Assets/Scenes/Chapter1/Scripts/PrologueExplorationAndDanzanteController.cs
+Assets/Scenes/Chapter1/Scripts/PrologueFirstPersonHand.cs
+Assets/Scenes/Chapter1/Scripts/PrologueHouseController.cs
+Assets/Scenes/Chapter1/Scripts/PrologueInteractableClue.cs
+Assets/Scenes/Chapter1/Scripts/PrologueManager.cs
+Assets/Scenes/Chapter1/Scripts/PrologueObjectiveManager.cs
+Assets/Scripts/Enemies/EnemyAI.cs
+Assets/Scripts/Enemies/EnemyAttack.cs
+Assets/Scripts/Enemies/EnemyDetection.cs
+Assets/Scripts/Enemies/MuukiaEntity.cs
+Assets/Scripts/Environment/RetroFogController.cs
+Assets/Scripts/Environment/SpawnPoint.cs
+Assets/Scripts/Interactions/DialogueTrigger.cs
+Assets/Scripts/Interactions/IInteractable.cs
+Assets/Scripts/Interactions/InteractableOutline.cs
+Assets/Scripts/Interactions/MotherNPC.cs
+Assets/Scripts/Interactions/NeighborNPC.cs
+Assets/Scripts/Interactions/SupernaturalTarget.cs
+Assets/Scripts/Interactions/TriggerZoneEvent.cs
+Assets/Scripts/Managers/AudioChannel.cs
+Assets/Scripts/Managers/AudioSettingsService.cs
+Assets/Scripts/Managers/Chapter1GameDirector.cs
+Assets/Scripts/Managers/Chapter1SceneLoader.cs
+Assets/Scripts/Managers/DialogueData.cs
+Assets/Scripts/Managers/DialogueManager.cs
+Assets/Scripts/Managers/GameSession.cs
+Assets/Scripts/Managers/GameSettings.cs
+Assets/Scripts/Managers/SaveSystem.cs
+Assets/Scripts/Managers/SceneTransitionManager.cs
+Assets/Scripts/Objects/CarController.cs
+Assets/Scripts/Objects/DocumentItem.cs
+Assets/Scripts/Objects/InteractableObject.cs
+Assets/Scripts/Objects/InteractiveDoor.cs
+Assets/Scripts/Objects/InventoryItemPickup.cs
+Assets/Scripts/Objects/PickupObject.cs
+Assets/Scripts/Player/GustavoController.cs
+Assets/Scripts/Player/PlayerCrouch.cs
+Assets/Scripts/Player/PlayerHealth.cs
+Assets/Scripts/Player/PlayerInteraction.cs
+Assets/Scripts/Player/PlayerInventory.cs
+Assets/Scripts/Player/PlayerLook.cs
+Assets/Scripts/Player/PlayerMovement.cs
+Assets/Scripts/Player/PlayerPickup.cs
+Assets/Scripts/Player/PlayerRuntimeBootstrap.cs
+Assets/Scripts/Player/PlayerStamina.cs
+Assets/Scripts/Player/PS2CharacterAnimator.cs
+Assets/Scripts/Player/VideoCameraRig.cs
+Assets/Scripts/UI/CameraRecordingHUD.cs
+Assets/Scripts/UI/DocumentViewerUI.cs
+Assets/Scripts/UI/MainMenuButtonVisuals.cs
+Assets/Scripts/UI/MainMenuCinematicCamera.cs
+Assets/Scripts/UI/MainMenuController.cs
+Assets/Scripts/UI/OptionsMenuController.cs
+Assets/Scripts/UI/PauseMenuController.cs
+Assets/Scripts/UI/PlayerHUD.cs
+Assets/Scripts/UI/VHSCameraEffect.cs
+Assets/TutorialInfo/Editor/ReadmeEditor.cs
+Assets/TutorialInfo/Readme.cs
+
+====================================================================
+2. LISTA DE TODOS LOS .asmdef
+====================================================================
+(Ninguno en Assets/)
+
+====================================================================
+3. LISTA DE ESCENAS (.unity) EN Assets/
+====================================================================
+Assets/Scenes/Chapter1/Scenes/CH01_Prologo_Accidente.unity
+Assets/Scenes/Chapter1/Scenes/CH01_Prologo_Autobus.unity
+Assets/Scenes/Chapter1/Scenes/CH01_Prologo_Casa.unity
+Assets/Scenes/MainMenu/MainMenu.unity
+
+====================================================================
+4. LISTA DE SHADERS (.shader, .shadergraph, .hlsl)
+====================================================================
+Assets/Art/Shaders/HLSL/DecayLitForwardPass.hlsl
+Assets/Art/Shaders/HLSL/DecayLitInput.hlsl
+Assets/Art/Shaders/HLSL/DecaySurfaceCore.hlsl
+Assets/Art/Shaders/MUUKIA_DecayLit.shader
+Assets/Shaders/PS2Outline.shader
+Assets/Shaders/VHSTapePS2.shader
+
+====================================================================
+5. CONTENIDO DE Packages/manifest.json Y ProjectSettings/ProjectVersion.txt
+====================================================================
+--- Packages/manifest.json ---
+{
+  "dependencies": {
+    "com.unity.ai.assistant": "2.21.0-pre.2",
+    "com.unity.ai.inference": "2.6.1",
+    "com.unity.ai.navigation": "2.0.14",
+    "com.unity.collab-proxy": "2.13.6",
+    "com.unity.ide.rider": "3.0.38",
+    "com.unity.ide.visualstudio": "2.0.26",
+    "com.unity.inputsystem": "1.20.0",
+    "com.unity.render-pipelines.universal": "17.6.0",
+    "com.unity.test-framework": "1.8.0",
+    "com.unity.timeline": "6.6.0",
+    "com.unity.ugui": "2.6.0",
+    "com.unity.visualscripting": "1.9.12",
+    "com.unity.modules.accessibility": "1.0.0",
+    "com.unity.modules.adaptiveperformance": "1.0.0",
+    "com.unity.modules.ai": "1.0.0",
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.assetbundle": "1.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.cloth": "1.0.0",
+    "com.unity.modules.director": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.particlesystem": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.physics2d": "1.0.0",
+    "com.unity.modules.physicscore2d": "1.0.0",
+    "com.unity.modules.screencapture": "1.0.0",
+    "com.unity.modules.terrain": "1.0.0",
+    "com.unity.modules.terrainphysics": "1.0.0",
+    "com.unity.modules.tetgen": "1.0.0",
+    "com.unity.modules.tilemap": "1.0.0",
+    "com.unity.modules.timelinefoundation": "1.0.0",
+    "com.unity.modules.ui": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.umbra": "1.0.0",
+    "com.unity.modules.unityanalytics": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0",
+    "com.unity.modules.unitywebrequestassetbundle": "1.0.0",
+    "com.unity.modules.unitywebrequestaudio": "1.0.0",
+    "com.unity.modules.unitywebrequesttexture": "1.0.0",
+    "com.unity.modules.unitywebrequestwww": "1.0.0",
+    "com.unity.modules.vectorgraphics": "1.0.0",
+    "com.unity.modules.vehicles": "1.0.0",
+    "com.unity.modules.video": "1.0.0",
+    "com.unity.modules.wind": "1.0.0",
+    "com.unity.modules.xr": "1.0.0"
+  }
+}
+
+--- ProjectSettings/ProjectVersion.txt ---
+m_EditorVersion: 6000.6.3f1
+m_EditorVersionWithRevision: 6000.6.3f1 (45d8eee7de74)

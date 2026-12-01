@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class PlayerLook : MonoBehaviour
@@ -12,6 +11,10 @@ public class PlayerLook : MonoBehaviour
     [SerializeField] private float maxVerticalAngle = 80f;
 
     private float xRotation = 0f;
+    private float yRotation = 0f;
+    private bool clampHorizontal = false;
+    private float minHorizontalAngle = -88f;
+    private float maxHorizontalAngle = 98f;
 
     void Awake()
     {
@@ -27,6 +30,18 @@ public class PlayerLook : MonoBehaviour
         SetCursorState(true);
     }
 
+    public void SetSeatedLookLimits(bool enableClamp, float minYaw = -88f, float maxYaw = 98f, float minPitch = -32f, float maxPitch = 40f)
+    {
+        clampHorizontal = enableClamp;
+        minHorizontalAngle = minYaw;
+        maxHorizontalAngle = maxYaw;
+        minVerticalAngle = minPitch;
+        maxVerticalAngle = maxPitch;
+        yRotation = Mathf.Clamp(0f, minHorizontalAngle, maxHorizontalAngle);
+        xRotation = Mathf.Clamp(xRotation, minVerticalAngle, maxVerticalAngle);
+        transform.localRotation = Quaternion.Euler(0f, yRotation, 0f);
+    }
+
     void Update()
     {
         if (Time.timeScale == 0f) return;
@@ -36,19 +51,12 @@ public class PlayerLook : MonoBehaviour
         if (Cursor.lockState != CursorLockMode.Locked)
             return;
 
-        float mouseX = Input.GetAxis("Mouse X") *
-                       sensitivity * Time.deltaTime;
+        float effectiveSens = sensitivity * MUUKIA.GameSettings.MouseSensitivity;
 
-        float mouseY = Input.GetAxis("Mouse Y") *
-                       sensitivity * Time.deltaTime;
+        float mouseX = Input.GetAxis("Mouse X") * effectiveSens * Time.deltaTime;
+        float mouseY = Input.GetAxis("Mouse Y") * effectiveSens * Time.deltaTime;
 
-        xRotation -= mouseY;
-
-        xRotation = Mathf.Clamp(
-            xRotation,
-            minVerticalAngle,
-            maxVerticalAngle
-        );
+        xRotation = Mathf.Clamp(xRotation - mouseY, minVerticalAngle, maxVerticalAngle);
 
         if (playerCamera == null)
         {
@@ -57,10 +65,17 @@ public class PlayerLook : MonoBehaviour
             else return;
         }
 
-        playerCamera.localRotation =
-            Quaternion.Euler(xRotation, 0f, 0f);
+        playerCamera.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
 
-        transform.Rotate(Vector3.up * mouseX);
+        if (clampHorizontal)
+        {
+            yRotation = Mathf.Clamp(yRotation + mouseX, minHorizontalAngle, maxHorizontalAngle);
+            transform.localRotation = Quaternion.Euler(0f, yRotation, 0f);
+        }
+        else
+        {
+            transform.Rotate(Vector3.up * mouseX);
+        }
     }
 
     public void SetCursorState(bool locked)

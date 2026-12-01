@@ -9,7 +9,7 @@ namespace MUUKIA
     /// Soporta apertura y cierre interactivo, estado de bloqueo con llave,
     /// y transición fluida a otras escenas para puertas de cambio de nivel.
     /// </summary>
-    public class InteractiveDoor : MonoBehaviour, IInteractable
+    public class InteractiveDoor : MonoBehaviour, IInteractable, IUneaseDoor
     {
         [Header("Comportamiento de Puerta")]
         [SerializeField] private bool isOpen = false;
@@ -79,6 +79,24 @@ namespace MUUKIA
         public void Unlock()
         {
             isLocked = false;
+        }
+
+        /// <summary>
+        /// Control directo desde eventos de ambiente / UneaseManager (ej. abrir puerta entreabierta).
+        /// </summary>
+        public void SetDoorState(bool open, float? overrideAngle = null, bool playAudio = true)
+        {
+            isOpen = open;
+            float angle = overrideAngle.HasValue ? overrideAngle.Value : openAngle;
+            targetRotation = isOpen ? closedRotation * Quaternion.Euler(0f, angle, 0f) : closedRotation;
+
+            if (playAudio)
+            {
+                PlayAudio(isOpen ? openClip : closeClip);
+            }
+
+            if (rotateCoroutine != null) StopCoroutine(rotateCoroutine);
+            rotateCoroutine = StartCoroutine(RotateDoorRoutine(targetRotation));
         }
 
         private IEnumerator RotateDoorRoutine(Quaternion target)

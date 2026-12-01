@@ -17,8 +17,11 @@ public class PlayerCrouch : MonoBehaviour
     private CharacterController controller;
     private float standingCameraHeight;
     private float crouchingCameraHeight;
+    private float currentDipOffset;
 
     public bool IsCrouching { get; private set; }
+    public float ExternalCameraDipOffset { get; set; }
+    public float StandingHeight => standingHeight;
 
     void Awake()
     {
@@ -93,9 +96,10 @@ public class PlayerCrouch : MonoBehaviour
             ? crouchingHeight
             : standingHeight;
 
-        float targetCameraHeight = IsCrouching
+        currentDipOffset = Mathf.Lerp(currentDipOffset, ExternalCameraDipOffset, transitionSpeed * Time.deltaTime);
+        float targetCameraHeight = (IsCrouching
             ? crouchingCameraHeight
-            : standingCameraHeight;
+            : standingCameraHeight) - currentDipOffset;
 
         controller.height = Mathf.Lerp(
             controller.height,

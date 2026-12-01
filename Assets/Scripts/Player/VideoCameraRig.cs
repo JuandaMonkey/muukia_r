@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using TMPro;
 
@@ -10,7 +11,7 @@ namespace MUUKIA
     /// Permite equipar la videocámara analógica, pausar/reanudar grabación, hacer zoom óptico,
     /// detectar presencias paranormales a través del visor y activar distorsiones VHS.
     /// </summary>
-    public class VideoCameraRig : MonoBehaviour
+    public class VideoCameraRig : MonoBehaviour, IVideoCameraStateProvider
     {
         public static VideoCameraRig Instance { get; private set; }
 
@@ -23,7 +24,13 @@ namespace MUUKIA
         [Header("Controles")]
         [SerializeField] private KeyCode toggleKey = KeyCode.C;
         [SerializeField] private KeyCode toggleRecordingKey = KeyCode.R;
+        [Tooltip("Asset InputSystem_Actions.inputactions o referencia directa a Player/NightVision.")]
+        [SerializeField] private InputActionAsset inputActionsAsset;
+        [SerializeField] private InputActionReference nightVisionActionReference;
         [SerializeField] private bool allowFreeToggle = true;
+        [SerializeField] private bool requireMotherGiftUnlock = false;
+
+        public const string PrologueCameraUnlockedKey = "MUUKIA_PrologueHasVideoCamera";
 
         [Header("HUD del Visor")]
         [SerializeField] private CameraRecordingHUD recordingHUD;
@@ -39,6 +46,7 @@ namespace MUUKIA
         [Header("Batería de Videocámara")]
         [SerializeField] [Range(0f, 1f)] private float initialBattery = 0.85f;
         [SerializeField] private float batteryDrainPerMinute = 0.015f;
+        [SerializeField] private float nightVisionExtraDrainPerMinute = 0.09f;
         [SerializeField] [Range(0f, 1f)] private float minBatteryFloor = 0.05f;
 
         [Header("Detección Paranormal")]
@@ -46,11 +54,13 @@ namespace MUUKIA
         [SerializeField] private float maxDetectionDistance = 60f;
 
         public bool IsCameraEquipped { get; private set; }
+        public bool IsNightVisionActive { get; private set; }
         public bool IsRecording { get; private set; } = true;
         public bool IsAimingAtSupernatural { get; private set; }
         public bool AllowFreeToggle => allowFreeToggle;
         public float RecordingSeconds => recordingSeconds;
         public float BatteryPercentage => currentBattery;
+        public float BatteryNormalized => currentBattery;
 
         public float CurrentZoomRatio
         {
@@ -71,6 +81,8 @@ namespace MUUKIA
         }
 
         public event Action<bool> OnCameraToggled;
+        public event Action<bool> OnNightVisionToggled;
+        public event Action<float> OnBatteryChanged;
         public event Action<bool> OnRecordingStateChanged;
         public event Action<string> OnSupernaturalDetected;
 
@@ -78,7 +90,69 @@ namespace MUUKIA
         private float targetFOV;
         private float recordingSeconds = 868f; // 00:14:28
         private float currentBattery = 0.85f;
+        private float lastNotifiedBattery = -1f;
         private float blinkTimer = 0f;
+        private InputAction resolvedNightVisionAction;
+        private bool ownsNightVisionActionInstance;
+
+        private void OnEnable()
+        {
+            VideoCameraEventsBridge.RegisterProvider(this);
+            BindNightVisionInput();
+        }
+
+        private void OnDisable()
+        {
+            UnbindNightVisionInput();
+            VideoCameraEventsBridge.UnregisterProvider(this);
+        }
+
+        private void BindNightVisionInput()
+        {
+            if (nightVisionActionReference != null && nightVisionActionReference.action != null)
+            {
+                resolvedNightVisionAction = nightVisionActionReference.action;
+                ownsNightVisionActionInstance = false;
+            }
+            else if (inputActionsAsset != null)
+            {
+                resolvedNightVisionAction = inputActionsAsset.FindAction("Player/NightVision", throwIfNotFound: false);
+                ownsNightVisionActionInstance = false;
+            }
+
+            if (resolvedNightVisionAction == null)
+            {
+                resolvedNightVisionAction = new InputAction("NightVision", InputActionType.Button, "<Keyboard>/f");
+                resolvedNightVisionAction.AddBinding("<Gamepad>/rightShoulder");
+                ownsNightVisionActionInstance = true;
+            }
+
+            resolvedNightVisionAction.performed += OnNightVisionInputPerformed;
+            resolvedNightVisionAction.Enable();
+        }
+
+        private void UnbindNightVisionInput()
+        {
+            if (resolvedNightVisionAction == null) return;
+            resolvedNightVisionAction.performed -= OnNightVisionInputPerformed;
+
+            if (ownsNightVisionActionInstance)
+            {
+                resolvedNightVisionAction.Disable();
+                resolvedNightVisionAction.Dispose();
+            }
+            resolvedNightVisionAction = null;
+            ownsNightVisionActionInstance = false;
+        }
+
+        private void OnNightVisionInputPerformed(InputAction.CallbackContext ctx)
+        {
+            if (Time.timeScale == 0f) return;
+            if (DocumentViewerUI.Instance != null && DocumentViewerUI.Instance.IsReading) return;
+            if (!IsCameraEquipped) return;
+
+            SetNightVision(!IsNightVisionActive);
+        }
 
         private void Awake()
         {
@@ -103,7 +177,23 @@ namespace MUUKIA
 
         private void Start()
         {
+            if (requireMotherGiftUnlock)
+            {
+                string activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+                if (activeScene == "CH01_Prologo_Casa")
+                {
+                    allowFreeToggle = false;
+                    IsCameraEquipped = false;
+                }
+                else
+                {
+                    bool unlocked = !PlayerPrefs.HasKey(PrologueCameraUnlockedKey) || PlayerPrefs.GetInt(PrologueCameraUnlockedKey, 1) == 1;
+                    allowFreeToggle = unlocked;
+                }
+            }
+
             EnsureRecordingHUD();
+            if (recordingHUD != null) recordingHUD.BindToRig(this);
             SetCameraEquipped(IsCameraEquipped);
         }
 
@@ -199,7 +289,7 @@ namespace MUUKIA
                 if (hudCanvas != null) return hudCanvas;
             }
 
-            Canvas[] canvases = FindObjectsByType<Canvas>(FindObjectsSortMode.None);
+            Canvas[] canvases = FindObjectsByType<Canvas>();
             foreach (Canvas c in canvases)
             {
                 if (c != null && c.isActiveAndEnabled && c.renderMode == RenderMode.ScreenSpaceOverlay && c.name != "TransitionCanvas")
@@ -241,8 +331,30 @@ namespace MUUKIA
             {
                 UpdateHUD();
             }
+            else if (IsNightVisionActive)
+            {
+                SetNightVision(false);
+            }
 
             OnCameraToggled?.Invoke(equipped);
+            NotifyBatteryIfNeeded(force: true);
+        }
+
+        public void SetNightVision(bool active)
+        {
+            bool nextState = active && IsCameraEquipped && currentBattery > minBatteryFloor + 0.001f;
+            if (IsNightVisionActive == nextState) return;
+
+            IsNightVisionActive = nextState;
+            OnNightVisionToggled?.Invoke(IsNightVisionActive);
+        }
+
+        public void TriggerGlitchSpike(float intensity, float duration)
+        {
+            if (VHSCameraEffect.Instance != null)
+            {
+                VHSCameraEffect.Instance.TriggerGlitchSpike(intensity, duration);
+            }
         }
 
         public void SetRecordingState(bool recording)
@@ -254,6 +366,7 @@ namespace MUUKIA
         public void RechargeBattery(float amount = 1f)
         {
             currentBattery = Mathf.Clamp01(currentBattery + amount);
+            NotifyBatteryIfNeeded(force: true);
         }
 
         public void LockToggle(bool allow)
@@ -289,10 +402,27 @@ namespace MUUKIA
 
         private void UpdateBattery()
         {
-            if (!IsRecording) return;
+            if (!IsRecording && !IsNightVisionActive) return;
 
-            float drainPerSecond = batteryDrainPerMinute / 60f;
+            float rate = (IsRecording ? batteryDrainPerMinute : 0f) + (IsNightVisionActive ? nightVisionExtraDrainPerMinute : 0f);
+            float drainPerSecond = rate / 60f;
             currentBattery = Mathf.Max(minBatteryFloor, currentBattery - drainPerSecond * Time.deltaTime);
+
+            if (IsNightVisionActive && currentBattery <= minBatteryFloor + 0.001f)
+            {
+                SetNightVision(false);
+            }
+
+            NotifyBatteryIfNeeded(force: false);
+        }
+
+        private void NotifyBatteryIfNeeded(bool force)
+        {
+            if (force || Mathf.Abs(currentBattery - lastNotifiedBattery) >= 0.005f)
+            {
+                lastNotifiedBattery = currentBattery;
+                OnBatteryChanged?.Invoke(currentBattery);
+            }
         }
 
         private void UpdateHUD()

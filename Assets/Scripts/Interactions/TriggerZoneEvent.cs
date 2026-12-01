@@ -9,7 +9,9 @@ namespace MUUKIA
     public class TriggerZoneEvent : MonoBehaviour
     {
         [SerializeField] private bool onlyOnce = true;
-        [SerializeField] private UnityEvent onTriggered;
+        [SerializeField] private UnityEvent onTriggered = new UnityEvent();
+
+        public UnityEvent OnTriggered => onTriggered ??= new UnityEvent();
 
         private bool hasTriggered = false;
 

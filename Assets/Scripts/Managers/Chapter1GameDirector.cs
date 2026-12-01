@@ -125,7 +125,8 @@ namespace MUUKIA
         public void StartScene1_House()
         {
             currentStage = ChapterStage.Scene1_House_Hermosillo;
-            RetroFogController.Instance?.TransitionToHouse();
+            if (RetroFogController.Instance != null) RetroFogController.Instance.TransitionToHouse();
+            if (UneaseManager.Instance != null) UneaseManager.Instance.NotifyStageChanged((int)currentStage, currentStage.ToString());
 
             if (ambientAudioSource != null && houseAmbienceClip != null)
             {
@@ -196,7 +197,8 @@ namespace MUUKIA
         public void StartScene2_Clinic()
         {
             currentStage = ChapterStage.Scene2_PsychiatricClinic;
-            RetroFogController.Instance?.TransitionToClinic();
+            if (RetroFogController.Instance != null) RetroFogController.Instance.TransitionToClinic();
+            if (UneaseManager.Instance != null) UneaseManager.Instance.NotifyStageChanged((int)currentStage, currentStage.ToString());
 
             if (clinicSpawnPoint != null && GustavoController.Instance != null)
             {
@@ -282,7 +284,8 @@ namespace MUUKIA
         public void StartScene3_Obregon()
         {
             currentStage = ChapterStage.Scene3_Obregon_MontesDeOca;
-            RetroFogController.Instance?.TransitionToObregon();
+            if (RetroFogController.Instance != null) RetroFogController.Instance.TransitionToObregon();
+            if (UneaseManager.Instance != null) UneaseManager.Instance.NotifyStageChanged((int)currentStage, currentStage.ToString());
 
             if (ambientAudioSource != null && urbanAmbienceClip != null)
             {
@@ -415,6 +418,7 @@ namespace MUUKIA
         public void StartScene4_Neighbor()
         {
             currentStage = ChapterStage.Scene4_NeighborConversation;
+            if (UneaseManager.Instance != null) UneaseManager.Instance.NotifyStageChanged((int)currentStage, currentStage.ToString());
 
             if (neighborNPC != null)
             {
@@ -461,7 +465,8 @@ namespace MUUKIA
         public void StartScene5_HighwayDriving()
         {
             currentStage = ChapterStage.Scene5_HighwayDriving;
-            RetroFogController.Instance?.TransitionToHighway();
+            if (RetroFogController.Instance != null) RetroFogController.Instance.TransitionToHighway();
+            if (UneaseManager.Instance != null) UneaseManager.Instance.NotifyStageChanged((int)currentStage, currentStage.ToString());
 
             if (ambientAudioSource != null && desertWindClip != null)
             {
@@ -514,6 +519,7 @@ namespace MUUKIA
         public void StartScene6_DesertChase()
         {
             currentStage = ChapterStage.Scene6_MuukiaDesertChase;
+            if (UneaseManager.Instance != null) UneaseManager.Instance.NotifyStageChanged((int)currentStage, currentStage.ToString());
 
             if (ambientAudioSource != null && desertWindClip != null)
             {
@@ -565,7 +571,8 @@ namespace MUUKIA
         public void StartScene7_Crypts()
         {
             currentStage = ChapterStage.Scene7_Crypts_Finale;
-            RetroFogController.Instance?.TransitionToCrypts();
+            if (RetroFogController.Instance != null) RetroFogController.Instance.TransitionToCrypts();
+            if (UneaseManager.Instance != null) UneaseManager.Instance.NotifyStageChanged((int)currentStage, currentStage.ToString());
 
             if (ambientAudioSource != null && cryptsDroneClip != null)
             {

@@ -104,7 +104,7 @@ namespace MUUKIA
             camGO.AddComponent<AudioListener>();
 
             // Eliminar cualquier otro AudioListener para evitar advertencias duplicadas
-            foreach (AudioListener listener in Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None))
+            foreach (AudioListener listener in Object.FindObjectsByType<AudioListener>())
             {
                 if (listener != null && listener.gameObject != camGO) Object.Destroy(listener);
             }
@@ -168,7 +168,7 @@ namespace MUUKIA
 
         private static void EnsureAnyCamera()
         {
-            foreach (Camera c in Object.FindObjectsByType<Camera>(FindObjectsSortMode.None))
+            foreach (Camera c in Object.FindObjectsByType<Camera>())
             {
                 if (c != null && c.isActiveAndEnabled) return;
             }

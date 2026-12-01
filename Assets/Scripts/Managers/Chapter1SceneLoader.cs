@@ -8,7 +8,7 @@ namespace MUUKIA
     /// </summary>
     public class Chapter1SceneLoader : MonoBehaviour
     {
-        [SerializeField] private string targetSceneName = "CH01_HermosilloCasa";
+        [SerializeField] private string targetSceneName = "CH01_Prologo_Casa";
         [SerializeField] private bool autoLoadOnStart = true;
         [SerializeField] private float delayBeforeLoad = 0.2f;
 

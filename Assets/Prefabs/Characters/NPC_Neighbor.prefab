@@ -84,16 +84,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MUUKIA.PS2CharacterAnimator
   currentState: 0
+  visualRoot: {fileID: 0}
+  pelvisBone: {fileID: 0}
   headBone: {fileID: 0}
   torsoBone: {fileID: 0}
   leftArmBone: {fileID: 0}
+  leftForearmBone: {fileID: 0}
   rightArmBone: {fileID: 0}
+  rightForearmBone: {fileID: 0}
   leftLegBone: {fileID: 0}
+  leftShinBone: {fileID: 0}
   rightLegBone: {fileID: 0}
-  walkCycleSpeed: 6
+  rightShinBone: {fileID: 0}
+  walkCycleSpeed: 6.2
   breathingSpeed: 2
-  breathingAmount: 0.02
-  stepStride: 25
+  breathingAmount: 0.015
+  stepStride: 28
 --- !u!1001 &5241104645196932996
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -104,7 +110,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 19ccf9275ce6f1441a73bbdc8b3cece9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 19ccf9275ce6f1441a73bbdc8b3cece9, type: 3}
       propertyPath: m_LocalPosition.y
@@ -124,11 +130,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 19ccf9275ce6f1441a73bbdc8b3cece9, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 19ccf9275ce6f1441a73bbdc8b3cece9, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 19ccf9275ce6f1441a73bbdc8b3cece9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -142,10 +148,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -7635826562936255635, guid: 19ccf9275ce6f1441a73bbdc8b3cece9, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: a0a4502061559ee4bb20512ab03e157e, type: 2}
     - target: {fileID: 919132149155446097, guid: 19ccf9275ce6f1441a73bbdc8b3cece9, type: 3}
       propertyPath: m_Name
       value: Visual_Neighbor

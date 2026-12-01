@@ -22,6 +22,9 @@ namespace MUUKIA
 
         [Header("Configuración de Flujo")]
         public const string SCENE_MAIN_MENU = "MainMenu";
+        public const string SCENE_PROLOGUE_CASA = "CH01_Prologo_Casa";
+        public const string SCENE_PROLOGUE_AUTOBUS = "CH01_Prologo_Autobus";
+        public const string SCENE_PROLOGUE_ACCIDENTE = "CH01_Prologo_Accidente";
         public const string SCENE_CH01_CASA = "CH01_HermosilloCasa";
         public const string SCENE_CH01_CLINICA = "CH01_Clinica";
         public const string SCENE_CH01_OBREGON = "CH01_Obregon";
@@ -32,19 +35,47 @@ namespace MUUKIA
 
         private void Awake()
         {
-            if (Instance == null)
+            if (Instance != null && Instance != this)
             {
-                Instance = this;
-                transform.SetParent(null);
-                DontDestroyOnLoad(gameObject);
-            }
-            else if (Instance != this)
-            {
-                Destroy(gameObject);
+                // Las escenas del capítulo colocan este componente en el objeto de directores.
+                // Destruir el GameObject completo eliminaría también Chapter1GameDirector, DialogueManager, etc.
+                if (IsDedicatedHost()) Destroy(gameObject);
+                else Destroy(this);
                 return;
             }
 
+            if (!IsDedicatedHost())
+            {
+                // Mover el gestor persistente a un objeto propio para no arrastrar otros sistemas
+                // de la escena a DontDestroyOnLoad.
+                GameObject host = new GameObject("SceneTransitionManager (Persistent)");
+                SceneTransitionManager persistent = host.AddComponent<SceneTransitionManager>();
+                persistent.defaultFadeDuration = defaultFadeDuration;
+                Destroy(this);
+                return;
+            }
+
+            Instance = this;
+            transform.SetParent(null);
+            DontDestroyOnLoad(gameObject);
             EnsureFadeOverlay();
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
+        /// <summary>True si este GameObject solo contiene el gestor de transiciones (y su lienzo de fundido).</summary>
+        private bool IsDedicatedHost()
+        {
+            Component[] components = GetComponents<Component>();
+            foreach (Component c in components)
+            {
+                if (c is Transform || c == this) continue;
+                return false;
+            }
+            return transform.parent == null;
         }
 
         private void EnsureFadeOverlay()
@@ -73,6 +104,7 @@ namespace MUUKIA
 
                 Image img = fadeObj.AddComponent<Image>();
                 img.color = Color.black;
+                img.raycastTarget = false;
 
                 screenFadeCanvasGroup = fadeObj.AddComponent<CanvasGroup>();
                 screenFadeCanvasGroup.alpha = 0f;
@@ -112,22 +144,27 @@ namespace MUUKIA
 
             yield return new WaitForSeconds(0.2f);
 
-            // 4. Ubicar al jugador en el SpawnPoint de la escena cargada
-            SpawnPoint spawn = FindAnyObjectByType<SpawnPoint>();
-            if (spawn != null)
+            bool isSeatedBusRide = FindAnyObjectByType<Chapter1.PrologueBusController>() != null;
+
+            // 4. Ubicar al jugador en el SpawnPoint de la escena cargada (excepto si está sentado en el autobús)
+            if (!isSeatedBusRide)
             {
-                GameObject player = GameObject.FindGameObjectWithTag("Player");
-                if (player != null)
+                SpawnPoint spawn = FindAnyObjectByType<SpawnPoint>();
+                if (spawn != null)
                 {
-                    spawn.Spawn(player.transform);
+                    GameObject player = GameObject.FindGameObjectWithTag("Player");
+                    if (player != null)
+                    {
+                        spawn.Spawn(player.transform);
+                    }
                 }
             }
 
             // 5. Fundido de entrada (Fade In)
             yield return Fade(0f, duration);
 
-            // 6. Reactivar controles si no es menú principal
-            if (sceneName != SCENE_MAIN_MENU && GustavoController.Instance != null)
+            // 6. Reactivar controles si no es menú principal ni trayecto sentado en autobús
+            if (!isSeatedBusRide && sceneName != SCENE_MAIN_MENU && GustavoController.Instance != null)
             {
                 GustavoController.Instance.LockPlayerForCutscene(false);
             }
@@ -162,7 +199,10 @@ namespace MUUKIA
         {
             switch (currentSceneName)
             {
-                case SCENE_MAIN_MENU: return SCENE_CH01_CASA;
+                case SCENE_MAIN_MENU: return SCENE_PROLOGUE_CASA;
+                case SCENE_PROLOGUE_CASA: return SCENE_PROLOGUE_AUTOBUS;
+                case SCENE_PROLOGUE_AUTOBUS: return SCENE_PROLOGUE_ACCIDENTE;
+                case SCENE_PROLOGUE_ACCIDENTE: return SCENE_MAIN_MENU;
                 case SCENE_CH01_CASA: return SCENE_CH01_CLINICA;
                 case SCENE_CH01_CLINICA: return SCENE_CH01_OBREGON;
                 case SCENE_CH01_OBREGON: return SCENE_CH01_CARRETERA;
