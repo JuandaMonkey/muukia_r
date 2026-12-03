@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace MUUKIA
 {
@@ -123,6 +124,7 @@ namespace MUUKIA.BuildTools
                 SceneMigrationUtil.EnsureCanonicalSceneLocations();
                 SharedAssets assets = PrepareSharedAssets();
                 var extSo = Chapter1SoFactory.BuildAll(assets.Audio, assets.So.TextTableMaster);
+                var s3So = Chapter1S3SoFactory.BuildAll(assets.So.TextTableMaster as TextTableSO);
                 BootstrapSceneBuilder.BuildBootstrapScene(assets.So);
                 MainMenuSceneBuilder.BuildMainMenuScene(assets.Textures, assets.Materials, assets.Audio, assets.House, assets.Props, assets.So);
                 PrologueArtStyleBuilder.SyncMainMenuVolumeOnProfile();
@@ -130,6 +132,9 @@ namespace MUUKIA.BuildTools
                 MontageSceneBuilder.BuildMontageScene(assets.Textures, assets.Materials, assets.Audio, assets.House, assets.Props, assets.Chars, assets.So);
                 CH01CasaSceneBuilder.BuildCH01CasaScene(assets.Textures, assets.Materials, assets.Audio, assets.House, assets.Props, assets.Chars, assets.So);
                 CH01ClinicSceneBuilder.BuildClinicScene(assets.Textures, assets.Materials, assets.Audio, assets.House, assets.Props, assets.Chars, assets.So, extSo);
+                InputActionAsset actions = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/_Project/Settings/Input/InputSystem_Actions.inputactions");
+                CH01OutdoorSceneBuilder.BuildRoad(assets.Materials, assets.Audio, assets.Chars, assets.So, actions, s3So);
+                CH01OutdoorSceneBuilder.BuildObregon(assets.Materials, assets.Audio, assets.Chars, assets.Props, assets.So, actions, s3So);
                 ConfigureBuildSettings();
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
@@ -178,7 +183,9 @@ namespace MUUKIA.BuildTools
                 new EditorBuildSettingsScene(PrologueScene3BlockoutBuilder.ScenePath, true),
                 new EditorBuildSettingsScene(MontageSceneBuilder.ScenePath, true),
                 new EditorBuildSettingsScene(CH01CasaSceneBuilder.ScenePath, true),
-                new EditorBuildSettingsScene(CH01ClinicSceneBuilder.ScenePath, true)
+                new EditorBuildSettingsScene(CH01ClinicSceneBuilder.ScenePath, true),
+                new EditorBuildSettingsScene(CH01OutdoorSceneBuilder.RoadPath, true),
+                new EditorBuildSettingsScene(CH01OutdoorSceneBuilder.ObregonPath, true)
             };
         }
 

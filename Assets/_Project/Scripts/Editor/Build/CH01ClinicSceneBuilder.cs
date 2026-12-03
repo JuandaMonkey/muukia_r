@@ -77,7 +77,7 @@ namespace MUUKIA.BuildTools
             trigCol.size = new Vector3(4.5f, 2.2f, 2.6f);
             trigGo.AddComponent<ClinicEntranceTrigger>();
 
-            GameObject player = BuildPlayer(audio, chars, so, actions, out Camera mainCam);
+            GameObject player = BuildPlayerForScene(audio, chars, so, actions, out Camera mainCam);
             BuildUIAndDirector(tex, audio, so, extSo, momComp, player.GetComponent<HoldInteractionController>(), mainCam);
             ApplyClinicLighting(env);
 
@@ -127,7 +127,7 @@ namespace MUUKIA.BuildTools
             }
         }
 
-        private static GameObject BuildPlayer(
+        public static GameObject BuildPlayerForScene(
             AudioFactory.AudioLibrary audio,
             CharacterFactory.CharacterLibrary chars,
             ScriptableObjectFactory.SoLibrary so,

@@ -173,7 +173,23 @@ namespace MUUKIA.BuildTools
             var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
             tex.SetPixels32(pixels);
             tex.Apply(false);
-            File.WriteAllBytes(SquareDustTexPath, tex.EncodeToPNG());
+            byte[] generatedPng = tex.EncodeToPNG();
+            bool needsWrite = !File.Exists(SquareDustTexPath);
+            if (!needsWrite)
+            {
+                byte[] existingPng = File.ReadAllBytes(SquareDustTexPath);
+                needsWrite = existingPng.Length != generatedPng.Length;
+                if (!needsWrite)
+                {
+                    for (int i = 0; i < generatedPng.Length; i++)
+                    {
+                        if (existingPng[i] == generatedPng[i]) continue;
+                        needsWrite = true;
+                        break;
+                    }
+                }
+            }
+            if (needsWrite) File.WriteAllBytes(SquareDustTexPath, generatedPng);
             Object.DestroyImmediate(tex);
             AssetDatabase.ImportAsset(SquareDustTexPath, ImportAssetOptions.ForceUpdate);
 

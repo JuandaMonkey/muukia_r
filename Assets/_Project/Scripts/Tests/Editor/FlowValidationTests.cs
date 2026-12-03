@@ -47,7 +47,9 @@ namespace MUUKIA.Tests.EditMode
                     SceneTransitionManager.SCENE_PR02_AUTOBUS,
                     SceneTransitionManager.SCENE_PR03_RESTOS,
                     SceneTransitionManager.SCENE_MONTAGE_01,
-                    SceneTransitionManager.SCENE_CH01_HOME
+                    SceneTransitionManager.SCENE_CH01_HOME,
+                    SceneTransitionManager.SCENE_CH01_CLINIC,
+                    SceneTransitionManager.SCENE_CH01_ROAD
                 };
 
                 for (int i = 0; i < activeChain.Length; i++)

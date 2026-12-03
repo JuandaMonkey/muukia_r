@@ -28,6 +28,8 @@ namespace MUUKIA.BuildTools
             {
                 AuditMontageIfExists(findings, info);
                 AuditClinicIfExists(findings, info);
+                AuditRoadIfExists(findings, info);
+                AuditObregonIfExists(findings, info);
             }
             finally
             {
@@ -86,6 +88,48 @@ namespace MUUKIA.BuildTools
                 },
                 findings,
                 info);
+        }
+
+        private static void AuditRoadIfExists(List<string> findings, List<string> info)
+        {
+            if (!File.Exists(CH01OutdoorSceneBuilder.RoadPath)) return;
+            EditorSceneManager.OpenScene(CH01OutdoorSceneBuilder.RoadPath, OpenSceneMode.Single);
+            Physics.SyncTransforms();
+            CheckBaseScene("CH01_03_Road", findings, info);
+            RequireSceneObject("CH01_03_Road", "SpawnPoint_Road", findings);
+            RequireSceneObject("CH01_03_Road", "Exit_To_" + SceneTransitionManager.SCENE_CH01_OBREGON, findings);
+            AuditWaypointChain("CH01_03_Road", new[]
+            {
+                new Vector3(0f, 0.05f, -28f), new Vector3(0f, 0.05f, 8f), new Vector3(0f, 0.05f, 35f), new Vector3(0f, 0.05f, 57f)
+            }, findings, info);
+        }
+
+        private static void AuditObregonIfExists(List<string> findings, List<string> info)
+        {
+            if (!File.Exists(CH01OutdoorSceneBuilder.ObregonPath)) return;
+            EditorSceneManager.OpenScene(CH01OutdoorSceneBuilder.ObregonPath, OpenSceneMode.Single);
+            Physics.SyncTransforms();
+            CheckBaseScene("CH01_04_Obregon", findings, info);
+            RequireSceneObject("CH01_04_Obregon", "SpawnPoint_Obregon", findings);
+            RequireSceneObject("CH01_04_Obregon", "Location_Castillo_PLACEHOLDER", findings);
+            RequireSceneObject("CH01_04_Obregon", "Vecino", findings);
+            RequireSceneObject("CH01_04_Obregon", "[CH01_04_Obregon] Config", findings);
+            RequireSceneObject("CH01_04_Obregon", "Site_Access_Blockout", findings);
+            RequireSceneObject("CH01_04_Obregon", "Victim_PLACEHOLDER_NoBody", findings);
+            EvidenceTarget[] evidence = UnityEngine.Object.FindObjectsByType<EvidenceTarget>(FindObjectsInactive.Include);
+            if (evidence.Length < 2) findings.Add("CH01_04_Obregon: faltan objetivos de evidencia configurables (mínimo 2).");
+            AuditWaypointChain("CH01_04_Obregon", new[]
+            {
+                new Vector3(-13f, 0.05f, -14f), new Vector3(-13f, 0.05f, 13f), new Vector3(14f, 0.05f, 13f), new Vector3(14f, 0.05f, 17f)
+            }, findings, info);
+        }
+
+        private static void RequireSceneObject(string scene, string name, List<string> findings)
+        {
+            GameObject[] objects = UnityEngine.Object.FindObjectsByType<GameObject>(FindObjectsInactive.Include);
+            for (int i = 0; i < objects.Length; i++)
+                if (objects[i].name == name) return;
+            findings.Add($"{scene}: falta '{name}'.");
         }
 
         public static void CheckBaseScene(string label, List<string> findings, List<string> info)
