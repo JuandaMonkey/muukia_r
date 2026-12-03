@@ -44,9 +44,12 @@ namespace MUUKIA.BuildTools
             var progMon = BuildReflect.AddComp(uneaseGo, "MUUKIA.ProgressUneaseMonitor");
 
             // Mobiliario, pistas, equipaje, medicamentos, Mamá y Auto
-            PopulateRoomsAndInteractables(layout, mats, audio, house, props, chars, so, progMon, out Component momComp, out GameObject medsObj, out GameObject carObj, out AudioSource clockAudio, out AudioSource fridgeAudio);
+            PopulateRoomsAndInteractables(layout, mats, audio, house, props, chars, so, progMon,
+                out Transform furnishingsRoot, out GameObject keysObj, out GameObject familyPhotoObj,
+                out Component momComp, out GameObject medsObj, out GameObject carObj, out AudioSource clockAudio, out AudioSource fridgeAudio);
 
-            BuildRoomVisitTriggers(progMon);
+            CH01HomeArtPassBuilder.Apply(layout.EnvRoot, furnishingsRoot, keysObj, familyPhotoObj, mats, props);
+            CH01HomeArtPassBuilder.BuildRoomVisitTriggers(progMon);
             BuildPlayerAndCamera(mats, audio, chars, so, actions, out Camera mainCam, out Component hudComp);
 
             BuildReflect.SetObj(uneaseMgr, "playerCamera", mainCam);
@@ -69,6 +72,7 @@ namespace MUUKIA.BuildTools
 
             BuildReflect.AssignSceneAudioMixerGroups();
             EditorSceneManager.SaveScene(scene, ScenePath);
+            if (LightingSetup.BakeCurrentScene()) EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.Refresh();
         }
 
@@ -78,10 +82,13 @@ namespace MUUKIA.BuildTools
             PrefabFactory_House.HousePrefabLibrary house, PrefabFactory_Props.PropsPrefabLibrary props,
             CharacterFactory.CharacterLibrary chars, ScriptableObjectFactory.SoLibrary so,
             Component progMon,
+            out Transform furnishingsRoot, out GameObject keysObj, out GameObject familyPhotoObj,
             out Component motherNpc, out GameObject medsObj, out GameObject sedanObj,
             out AudioSource clockAudio, out AudioSource fridgeAudio)
         {
+            var extSo = Chapter1SoFactory.BuildAll(audio, so.TextTableMaster);
             var r = new GameObject("Furnishings_And_Interactables").transform;
+            furnishingsRoot = r;
 
             // 1. Recámara Gustavo (x0..3.8, z5.4..8.6) — muebles sin superposición y alturas exactas sobre superficie
             Spawn(house.BedSingle, new Vector3(0.68f, 0f, 7.42f), Quaternion.identity, r);
@@ -116,13 +123,13 @@ namespace MUUKIA.BuildTools
             // 3. Recámara Mamá (x6.0..9.6, z5.4..8.6)
             Spawn(house.BedDouble, new Vector3(7.80f, 0f, 7.45f), Quaternion.Euler(0f, 180f, 0f), r);
             Spawn(house.Nightstand, new Vector3(6.65f, 0f, 8.15f), Quaternion.identity, r);
+            Spawn(house.Nightstand, new Vector3(8.95f, 0f, 8.15f), Quaternion.identity, r);
             Spawn(house.Nightstand, new Vector3(6.65f, 0f, 5.95f), Quaternion.identity, r);
             Spawn(house.Wardrobe, new Vector3(9.20f, 0f, 6.15f), Quaternion.Euler(0f, -90f, 0f), r);
             Spawn(house.Rug, new Vector3(7.80f, 0f, 6.60f), Quaternion.identity, r);
-            SpawnClue(props.ClueFatherWatch, new Vector3(6.65f, 0.56f, 8.15f), Quaternion.identity, r, so.ClueFatherWatch);
-            var familyPhoto = SpawnClue(props.ClueFamilyPhoto, new Vector3(6.65f, 0.56f, 5.95f), Quaternion.Euler(0f, 180f, 0f), r, so.ClueFamilyPhoto);
-            Transform familyPhotoVisual = familyPhoto.transform.Find("Visual");
-            if (familyPhotoVisual != null) familyPhotoVisual.localPosition = Vector3.down * 0.427f;
+            SpawnClue(props.ClueFatherWatch, new Vector3(6.65f, 0.56f, 8.15f), Quaternion.identity, r, so.ClueFatherWatch, extSo.DiaryFatherWatch, true);
+            SpawnClue(props.CluePrescriptionNote, new Vector3(8.95f, 0.56f, 8.15f), Quaternion.Euler(0f, 22f, 0f), r, so.CluePharmacyReceipt, extSo.DiaryPharmacyReceipt, true);
+            familyPhotoObj = SpawnClue(props.ClueFamilyPhoto, new Vector3(6.65f, 0.56f, 5.95f), Quaternion.Euler(0f, 180f, 0f), r, so.ClueFamilyPhoto, extSo.DiaryFamilyPhoto, true);
             var shiftedBook = Spawn(props.Book, new Vector3(6.80f, 0.56f, 8.10f), Quaternion.identity, r);
             var bookPose = new GameObject("Book_ShiftedPose").transform;
             bookPose.SetParent(r, false); bookPose.SetPositionAndRotation(new Vector3(6.55f, 0.56f, 8.20f), Quaternion.Euler(0f, 42f, 0f));
@@ -130,29 +137,32 @@ namespace MUUKIA.BuildTools
             BuildReflect.SetStr(bAnch, "anchorId", "anchor_book");
             BuildReflect.SetObj(bAnch, "displacedPose", bookPose);
 
-            // 4. Pasillo (x0..11.0, z4.2..5.4)
+            // 4. Pasillo (x0..11.0, z4.2..5.4) — libretas de cobertura en credenza y estampa
             Spawn(house.Credenza, new Vector3(3.30f, 0f, 4.46f), Quaternion.identity, r);
             Spawn(props.Mug, new Vector3(3.15f, 0.62f, 4.46f), Quaternion.identity, r);
-            SpawnClue(props.ClueReligiousStamp, new Vector3(9.80f, 1.50f, 5.26f), Quaternion.Euler(0f, 180f, 0f), r, so.ClueReligiousStamp);
+            SpawnClue(props.CluePrescriptionNote, new Vector3(3.58f, 0.62f, 4.46f), Quaternion.Euler(0f, 14f, 0f), r, so.ClueGustavoNotes, extSo.DiaryGustavoNotes, true);
+            SpawnClue(props.ClueReligiousStamp, new Vector3(9.35f, 1.50f, 5.26f), Quaternion.Euler(0f, 180f, 0f), r, so.ClueReligiousStamp, extSo.DiaryStamp, true);
 
-            // 5. Sala (x0..4.5, z0..4.2)
+            // 5. Sala (x0..4.5, z0..4.2) — Llaves con KeysInteractable + recorte de prensa
             Spawn(house.Sofa, new Vector3(0.85f, 0f, 2.10f), Quaternion.Euler(0f, 90f, 0f), r);
             Spawn(house.CoffeeTable, new Vector3(2.25f, 0f, 2.10f), Quaternion.identity, r);
-            Spawn(props.HouseKeys, new Vector3(2.35f, 0.44f, 2.15f), Quaternion.identity, r);
+            keysObj = Spawn(props.HouseKeys, new Vector3(2.35f, 0.44f, 2.15f), Quaternion.identity, r);
+            CH01HomeArtPassBuilder.WireKeysAndHoldBar(keysObj, so.TextTableMaster, audio.PickZipper, mats.InteractableOutline, null);
             Spawn(props.Book, new Vector3(2.05f, 0.44f, 2.02f), Quaternion.Euler(0f, 18f, 0f), r);
             Spawn(house.Credenza, new Vector3(3.30f, 0f, 0.55f), Quaternion.identity, r);
-            Spawn(house.CrtTv, new Vector3(3.30f, 0.62f, 0.55f), Quaternion.identity, r);
+            Spawn(house.CrtTv, new Vector3(3.04f, 0.62f, 0.55f), Quaternion.identity, r);
+            SpawnClue(props.CluePrescriptionNote, new Vector3(3.66f, 0.62f, 0.55f), Quaternion.Euler(0f, -14f, 0f), r, so.CluePressClipping, extSo.DiaryPressClipping, true);
             Spawn(house.Rug, new Vector3(2.15f, 0f, 2.10f), Quaternion.identity, r);
             Spawn(props.PottedPlant, new Vector3(0.50f, 0f, 0.55f), Quaternion.identity, r);
 
-            // 6. Comedor (x4.5..7.5, z0..4.2) — Mamá sentada mirando al pasillo (+Z), medicinas y reloj
+            // 6. Comedor (x4.5..7.5, z0..4.2) — Mamá sentada, medicinas y tarjeta de cita
             Spawn(house.DiningTable, new Vector3(6.00f, 0f, 2.15f), Quaternion.identity, r);
             Spawn(house.DiningChair, new Vector3(4.94f, 0f, 2.15f), Quaternion.Euler(0f, 90f, 0f), r);
             Spawn(house.DiningChair, new Vector3(7.06f, 0f, 2.15f), Quaternion.Euler(0f, -90f, 0f), r);
             Spawn(house.DiningChair, new Vector3(6.00f, 0f, 2.94f), Quaternion.Euler(0f, 180f, 0f), r);
             var momChair = Spawn(house.DiningChair, new Vector3(6.00f, 0f, 1.38f), Quaternion.identity, r);
             var chairCol = momChair.GetComponent<Collider>();
-            if (chairCol != null) Object.DestroyImmediate(chairCol); // La cápsula de Mamá cubre su asiento sin traslape
+            if (chairCol != null) Object.DestroyImmediate(chairCol);
             Spawn(props.PottedPlant, new Vector3(4.80f, 0f, 0.55f), Quaternion.identity, r);
 
             var clockGo = Spawn(house.WallClock, new Vector3(7.42f, 1.85f, 2.65f), Quaternion.Euler(0f, 90f, 0f), r);
@@ -160,10 +170,11 @@ namespace MUUKIA.BuildTools
             var cAnch = BuildReflect.AddComp(clockGo, "MUUKIA.UneaseAnchor");
             BuildReflect.SetStr(cAnch, "anchorId", "anchor_clock");
 
-            medsObj = Spawn(props.MedicineTableSet, new Vector3(6.00f, 0.755f, 2.08f), Quaternion.identity, r);
+            medsObj = Spawn(props.MedicineTableSet, new Vector3(6.00f, 0.76f, 2.08f), Quaternion.identity, r);
             var medsComp = medsObj.GetComponent(BuildReflect.FindType("MUUKIA.MedicineTableInteractable"));
             BuildReflect.SetObj(medsComp, "textTable", so.TextTableMaster);
             BuildReflect.SetObj(medsComp, "prescriptionClue", so.CluePrescription);
+            SpawnClue(props.CluePrescriptionNote, new Vector3(5.60f, 0.765f, 2.40f), Quaternion.Euler(0f, 8f, 0f), r, so.ClueAppointmentCard, extSo.DiaryClinicCard, true);
 
             var wpRoot = new GameObject("Mother_WalkToCar_Waypoints").transform;
             wpRoot.SetParent(r, false);
@@ -201,25 +212,14 @@ namespace MUUKIA.BuildTools
             Spawn(house.KitchenSink, new Vector3(8.42f, 0f, 0.50f), Quaternion.identity, r);
             Spawn(house.KitchenCupboard, new Vector3(8.42f, 1.55f, 0.34f), Quaternion.identity, r);
             Spawn(props.Mug, new Vector3(8.18f, 0.88f, 0.48f), Quaternion.identity, r);
-            SpawnClue(props.ClueCalendar, new Vector3(7.60f, 1.65f, 2.85f), Quaternion.Euler(0f, -90f, 0f), r, so.ClueCalendar);
+            SpawnClue(props.ClueCalendar, new Vector3(7.60f, 1.65f, 2.85f), Quaternion.Euler(0f, -90f, 0f), r, so.ClueCalendar, extSo.DiaryCalendar, true);
+            SpawnClue(props.CluePrescriptionNote, new Vector3(8.68f, 0.88f, 0.52f), Quaternion.Euler(0f, -14f, 0f), r, so.ClueMomTodoList, extSo.DiaryMomTodo, true);
 
             // 8. Patio Sedán (x15.2, z3.0, sobre plataforma cochera Y=0.02)
             sedanObj = Spawn(props.SedanGustavo, new Vector3(15.2f, 0.02f, 3.0f), Quaternion.Euler(0f, 90f, 0f), r);
             var carExit = sedanObj.GetComponent(BuildReflect.FindType("MUUKIA.CarExitInteractable"));
             BuildReflect.SetObj(carExit, "textTable", so.TextTableMaster);
-        }
-
-        private static void BuildRoomVisitTriggers(Component progMon)
-        {
-            var root = new GameObject("Room_Visit_Triggers").transform;
-            AddRoomTrigger("Room_Gustavo", new Vector3(1.9f, 1.2f, 7.0f), new Vector3(3.4f, 2.4f, 3.0f), progMon, root);
-            AddRoomTrigger("Room_Bano", new Vector3(4.9f, 1.2f, 7.0f), new Vector3(2.0f, 2.4f, 3.0f), progMon, root);
-            AddRoomTrigger("Room_Mama", new Vector3(7.8f, 1.2f, 7.0f), new Vector3(3.4f, 2.4f, 3.0f), progMon, root);
-            AddRoomTrigger("Room_Pasillo", new Vector3(5.5f, 1.2f, 4.8f), new Vector3(10.6f, 2.4f, 1.1f), progMon, root);
-            AddRoomTrigger("Room_Sala", new Vector3(2.2f, 1.2f, 2.1f), new Vector3(4.2f, 2.4f, 4.0f), progMon, root);
-            AddRoomTrigger("Room_Comedor", new Vector3(6.0f, 1.2f, 2.1f), new Vector3(2.8f, 2.4f, 4.0f), progMon, root);
-            AddRoomTrigger("Room_Cocina", new Vector3(9.2f, 1.2f, 2.1f), new Vector3(3.2f, 2.4f, 4.0f), progMon, root);
-            AddRoomTrigger("Room_Patio", new Vector3(15.2f, 1.2f, 4.3f), new Vector3(8.0f, 2.6f, 8.0f), progMon, root);
+            BuildReflect.SetBool(carExit, "requireKeysFlag", true);
         }
 
         private static void BuildPlayerAndCamera(
@@ -431,7 +431,9 @@ namespace MUUKIA.BuildTools
             BuildReflect.SetObj(dir, "objPackGear", so.ObjPackGear);
             BuildReflect.SetObj(dir, "objGoToMother", so.ObjTalkMother);
             BuildReflect.SetObj(dir, "objArrangeMeds", so.ObjArrangeMeds);
+            BuildReflect.SetObj(dir, "objTakeKeys", so.ObjTakeKeys);
             BuildReflect.SetObj(dir, "objGoToCar", so.ObjGoToCar);
+            CH01HomeArtPassBuilder.WireKeysAndHoldBar(null, null, null, null, hudCanvas.transform);
             BuildReflect.SetObj(dir, "motherNPC", momComp);
             BuildReflect.SetObj(dir, "uneaseMonitor", progMon);
             BuildReflect.SetObj(dir, "fadeOverlayGroup", fadeGo.GetComponent<CanvasGroup>());
@@ -445,34 +447,21 @@ namespace MUUKIA.BuildTools
         {
             var g = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
             g.transform.SetParent(p, false);
-            g.GetComponent<RectTransform>().anchoredPosition = pos;
-            g.GetComponent<RectTransform>().sizeDelta = size;
+            g.GetComponent<RectTransform>().anchoredPosition = pos; g.GetComponent<RectTransform>().sizeDelta = size;
             var t = g.GetComponent<TextMeshProUGUI>(); if (font != null) t.font = font;
-            t.text = txt; t.fontSize = sz; t.color = col; t.alignment = align; t.raycastTarget = false;
-            return t;
+            t.text = txt; t.fontSize = sz; t.color = col; t.alignment = align; t.raycastTarget = false; return t;
         }
 
-        private static void AddRoomTrigger(string id, Vector3 pos, Vector3 size, Component mon, Transform parent)
-        {
-            var go = new GameObject("Trigger_" + id);
-            go.transform.SetParent(parent, false);
-            go.transform.position = pos;
-            var col = go.AddComponent<BoxCollider>(); col.isTrigger = true; col.size = size;
-            var rt = BuildReflect.AddComp(go, "MUUKIA.RoomVisitTrigger");
-            BuildReflect.SetStr(rt, "roomId", id);
-            BuildReflect.SetObj(rt, "monitor", mon);
-        }
+        private static void SpawnPack(GameObject prefab, Vector3 pos, Quaternion rot, Transform parent, ScriptableObject table) =>
+            BuildReflect.SetObj(Spawn(prefab, pos, rot, parent).GetComponent(BuildReflect.FindType("MUUKIA.PackableItemInteractable")), "textTable", table);
 
-        private static void SpawnPack(GameObject prefab, Vector3 pos, Quaternion rot, Transform parent, ScriptableObject table)
+        private static GameObject SpawnClue(GameObject prefab, Vector3 pos, Quaternion rot, Transform parent, ScriptableObject clueDef, ScriptableObject diaryDef = null, bool openViewer = false)
         {
             var go = Spawn(prefab, pos, rot, parent);
-            BuildReflect.SetObj(go.GetComponent(BuildReflect.FindType("MUUKIA.PackableItemInteractable")), "textTable", table);
-        }
-
-        private static GameObject SpawnClue(GameObject prefab, Vector3 pos, Quaternion rot, Transform parent, ScriptableObject clueDef)
-        {
-            var go = Spawn(prefab, pos, rot, parent);
-            BuildReflect.SetObj(go.GetComponent(BuildReflect.FindType("MUUKIA.ClueInteractable")), "clueDefinition", clueDef);
+            var c = go.GetComponent(BuildReflect.FindType("MUUKIA.ClueInteractable"));
+            BuildReflect.SetObj(c, "clueDefinition", clueDef);
+            if (diaryDef != null) BuildReflect.SetObj(c, "diaryEntryOnExamine", diaryDef);
+            if (openViewer) BuildReflect.SetBool(c, "openInDocumentViewer", true);
             return go;
         }
 

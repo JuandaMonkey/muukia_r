@@ -551,6 +551,8 @@ MonoBehaviour:
   textTable: {fileID: 0}
   promptBoardKey: ui.prompt.enter_car
   promptNotReadyKey: ui.prompt.car_not_ready
+  promptNeedKeysKey: ui.prompt.need_keys
+  requireKeysFlag: 0
 --- !u!114 &1627784924313681109
 MonoBehaviour:
   m_ObjectHideFlags: 0

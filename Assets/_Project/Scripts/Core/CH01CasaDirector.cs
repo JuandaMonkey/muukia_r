@@ -22,6 +22,7 @@ namespace MUUKIA
         [SerializeField] private ObjectiveDefinitionSO objPackGear;
         [SerializeField] private ObjectiveDefinitionSO objGoToMother;
         [SerializeField] private ObjectiveDefinitionSO objArrangeMeds;
+        [SerializeField] private ObjectiveDefinitionSO objTakeKeys;
         [SerializeField] private ObjectiveDefinitionSO objGoToCar;
 
         [Header("Referencias de Escena")]
@@ -36,6 +37,8 @@ namespace MUUKIA
         [SerializeField] private AudioClip carBoardClip;
 
         private PlayerLook cachedPlayerLook;
+        private Coroutine audioDuckCoroutine;
+        private System.Collections.Generic.Dictionary<AudioSource, float> duckedBaselineVolumes;
 
         private void Awake()
         {
@@ -174,11 +177,28 @@ namespace MUUKIA
                 if (motherNPC != null) motherNPC.WalkOutToCar();
 
                 NarrativeFlags.EnsureInstance().SetFlag("ch01_s1_ready_car", true);
-                if (objGoToCar != null)
+                bool hasKeys = NarrativeFlags.Instance != null && NarrativeFlags.Instance.HasFlag(KeysInteractable.FlagKeysTaken);
+                if (!hasKeys && objTakeKeys != null)
+                {
+                    ObjectiveSystem.EnsureInstance().ActivateObjective(objTakeKeys, setAsPrimary: true);
+                }
+                else if (objGoToCar != null)
                 {
                     ObjectiveSystem.EnsureInstance().ActivateObjective(objGoToCar, setAsPrimary: true);
                 }
             }, HandleDialogueBeatCue);
+        }
+
+        public void NotifyKeysTaken()
+        {
+            ObjectiveSystem objectives = ObjectiveSystem.EnsureInstance();
+            if (objTakeKeys != null) objectives.CompleteObjective(objTakeKeys, autoActivateNext: false);
+
+            bool readyCar = NarrativeFlags.Instance != null && NarrativeFlags.Instance.HasFlag("ch01_s1_ready_car");
+            if (readyCar && objGoToCar != null)
+            {
+                objectives.ActivateObjective(objGoToCar, setAsPrimary: true);
+            }
         }
 
         public void NotifyMedicationsArranged()
@@ -269,6 +289,64 @@ namespace MUUKIA
                 case "gustavo_step_stop":
                     StartCoroutine(PauseGustavoMovementRoutine(0.8f));
                     break;
+
+                case "audio_duck_silence":
+                    StartAudioDuck(0.18f, 0.45f);
+                    break;
+
+                case "audio_restore_silence":
+                    StartAudioDuck(1.0f, 0.85f);
+                    break;
+            }
+        }
+
+        private void StartAudioDuck(float multiplier, float duration)
+        {
+            if (audioDuckCoroutine != null) StopCoroutine(audioDuckCoroutine);
+            audioDuckCoroutine = StartCoroutine(DuckAmbientRoutine(multiplier, duration));
+        }
+
+        private IEnumerator DuckAmbientRoutine(float targetMultiplier, float duration)
+        {
+            if (duckedBaselineVolumes == null)
+            {
+                duckedBaselineVolumes = new System.Collections.Generic.Dictionary<AudioSource, float>();
+                AudioChannel[] channels = FindObjectsByType<AudioChannel>(FindObjectsInactive.Exclude);
+                for (int i = 0; i < channels.Length; i++)
+                {
+                    if (channels[i] == null || channels[i].Channel != AudioChannel.ChannelType.Ambience) continue;
+                    AudioSource src = channels[i].GetComponent<AudioSource>();
+                    if (src != null) duckedBaselineVolumes[src] = src.volume;
+                }
+            }
+
+            if (duckedBaselineVolumes.Count == 0) yield break;
+
+            var startVols = new System.Collections.Generic.Dictionary<AudioSource, float>();
+            foreach (var kv in duckedBaselineVolumes)
+            {
+                if (kv.Key != null) startVols[kv.Key] = kv.Key.volume;
+            }
+
+            float t = 0f;
+            float dur = Mathf.Max(0.05f, duration);
+            while (t < dur)
+            {
+                t += Time.deltaTime;
+                float u = Mathf.Clamp01(t / dur);
+                foreach (var kv in startVols)
+                {
+                    if (kv.Key != null && duckedBaselineVolumes.TryGetValue(kv.Key, out float baseVol))
+                    {
+                        kv.Key.volume = Mathf.Lerp(kv.Value, baseVol * targetMultiplier, u);
+                    }
+                }
+                yield return null;
+            }
+
+            foreach (var kv in duckedBaselineVolumes)
+            {
+                if (kv.Key != null) kv.Key.volume = kv.Value * targetMultiplier;
             }
         }
 

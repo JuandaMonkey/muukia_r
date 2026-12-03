@@ -109,11 +109,12 @@ namespace MUUKIA.BuildTools
             GameObject visual = new GameObject("Visual");
             visual.transform.SetParent(root.transform, false);
 
-            Mesh armUpper = BuildCylMesh(0.048f, 0.056f, 0.14f, 12);
-            Mesh forearm = BuildCylMesh(0.036f, 0.044f, 0.22f, 12);
-            Mesh hand = BuildBoxMesh(0.08f, 0.04f, 0.11f, 0.01f);
-            Mesh led = BuildBoxMesh(0.009f, 0.009f, 0.009f, 0.002f);
-            Mesh lcd = BuildBoxMesh(0.010f, 0.055f, 0.082f, 0.003f);
+            string pDir = "Assets/_Project/Art/Meshes/Characters";
+            Mesh armUpper = BuildCylMesh($"{pDir}/MESH_FP_ArmUpper.asset", 0.048f, 0.056f, 0.14f, 12);
+            Mesh forearm = BuildCylMesh($"{pDir}/MESH_FP_Forearm.asset", 0.036f, 0.044f, 0.22f, 12);
+            Mesh hand = BuildBoxMesh($"{pDir}/MESH_FP_Hand.asset", 0.08f, 0.04f, 0.11f, 0.01f);
+            Mesh led = BuildBoxMesh($"{pDir}/MESH_FP_Led.asset", 0.009f, 0.009f, 0.009f, 0.002f);
+            Mesh lcd = BuildBoxMesh($"{pDir}/MESH_FP_Lcd.asset", 0.010f, 0.055f, 0.082f, 0.003f);
 
             Transform rightArm = Part("RightArmRig", visual.transform, new Vector3(0.18f, -0.16f, 0.24f), new Vector3(-22f, -12f, 8f), null, null);
             Part("RightRolledSleeve", rightArm, new Vector3(0f, 0f, -0.10f), new Vector3(90f, 0f, 0f), armUpper, mats.ShirtOchre);
@@ -173,17 +174,19 @@ namespace MUUKIA.BuildTools
             Transform rLowArm = Joint("RightLowerArm", rUpArm, new Vector3(0.26f * s, 0f, 0f));
             Transform rHand = Joint("RightHand", rLowArm, new Vector3(0.24f * s, 0f, 0f));
 
-            Mesh pelvisMesh = BuildBoxMesh(0.32f * s, 0.16f * s, 0.20f * s, 0.025f);
-            Mesh torsoMesh = BuildBoxMesh((isMother ? 0.34f : 0.36f) * s, 0.42f * s, 0.22f * s, 0.03f);
-            Mesh headMesh = BuildBoxMesh(0.17f * s, 0.22f * s, 0.20f * s, 0.045f);
-            Mesh hairMesh = BuildBoxMesh(0.18f * s, 0.11f * s, 0.21f * s, 0.035f);
-            Mesh bunMesh = BuildBoxMesh(0.09f * s, 0.09f * s, 0.08f * s, 0.028f);
-            Mesh legMesh = BuildCylMesh(0.065f * s, 0.082f * s, 0.42f * s, 12);
-            Mesh shoeMesh = BuildBoxMesh(0.10f * s, 0.07f * s, 0.24f * s, 0.015f);
-            Mesh upArmMesh = BuildCylMesh(0.052f * s, 0.060f * s, 0.24f * s, 10);
-            Mesh lowArmMesh = BuildCylMesh(0.042f * s, 0.050f * s, 0.23f * s, 10);
-            Mesh handMesh = BuildBoxMesh(0.08f * s, 0.035f * s, 0.09f * s, 0.01f);
-            Mesh eyeMesh = BuildBoxMesh(0.024f, 0.016f, 0.01f, 0.003f);
+            string tag = isMother ? "Mother" : "Gustavo";
+            string mDir = "Assets/_Project/Art/Meshes/Characters";
+            Mesh pelvisMesh = BuildBoxMesh($"{mDir}/MESH_Char_{tag}_Pelvis.asset", 0.32f * s, 0.16f * s, 0.20f * s, 0.025f);
+            Mesh torsoMesh = BuildBoxMesh($"{mDir}/MESH_Char_{tag}_Torso.asset", (isMother ? 0.34f : 0.36f) * s, 0.42f * s, 0.22f * s, 0.03f);
+            Mesh headMesh = BuildBoxMesh($"{mDir}/MESH_Char_{tag}_Head.asset", 0.17f * s, 0.22f * s, 0.20f * s, 0.045f);
+            Mesh hairMesh = BuildBoxMesh($"{mDir}/MESH_Char_{tag}_Hair.asset", 0.18f * s, 0.11f * s, 0.21f * s, 0.035f);
+            Mesh bunMesh = isMother ? BuildBoxMesh($"{mDir}/MESH_Char_Mother_Bun.asset", 0.09f * s, 0.09f * s, 0.08f * s, 0.028f) : null;
+            Mesh legMesh = BuildCylMesh($"{mDir}/MESH_Char_{tag}_Leg.asset", 0.065f * s, 0.082f * s, 0.42f * s, 12);
+            Mesh shoeMesh = BuildBoxMesh($"{mDir}/MESH_Char_{tag}_Shoe.asset", 0.10f * s, 0.07f * s, 0.24f * s, 0.015f);
+            Mesh upArmMesh = BuildCylMesh($"{mDir}/MESH_Char_{tag}_UpArm.asset", 0.052f * s, 0.060f * s, 0.24f * s, 10);
+            Mesh lowArmMesh = BuildCylMesh($"{mDir}/MESH_Char_{tag}_LowArm.asset", 0.042f * s, 0.050f * s, 0.23f * s, 10);
+            Mesh handMesh = BuildBoxMesh($"{mDir}/MESH_Char_{tag}_Hand.asset", 0.08f * s, 0.035f * s, 0.09f * s, 0.01f);
+            Mesh eyeMesh = BuildBoxMesh($"{mDir}/MESH_Char_{tag}_Eye.asset", 0.024f, 0.016f, 0.01f, 0.003f);
 
             Part("PelvisMesh", hips, new Vector3(0f, -0.04f * s, 0f), Vector3.zero, pelvisMesh, pantsMat);
             Part("TorsoMesh", spine, new Vector3(0f, -0.01f * s, 0f), Vector3.zero, torsoMesh, shirtMat);
@@ -214,8 +217,8 @@ namespace MUUKIA.BuildTools
             Part("ForearmR", rLowArm, Vector3.zero, new Vector3(0f, 0f, -90f), lowArmMesh, foreMat);
             Part("HandR", rHand, new Vector3(0.04f * s, 0f, 0f), Vector3.zero, handMesh, skinMat);
 
-            chestBone = chest;
-            headBone = head;
+            chestBone = chest; headBone = head;
+            if (isMother) { hips.localPosition = new Vector3(0f, 0.54f * s, 0f); spine.localEulerAngles = new Vector3(10f, 0f, 0f); lUpLeg.localEulerAngles = new Vector3(-86f, 0f, 0f); rUpLeg.localEulerAngles = new Vector3(-86f, 0f, 0f); lLowLeg.localEulerAngles = new Vector3(86f, 0f, 0f); rLowLeg.localEulerAngles = new Vector3(86f, 0f, 0f); lUpArm.localEulerAngles = new Vector3(12f, -54f, 66f); rUpArm.localEulerAngles = new Vector3(12f, 54f, -66f); lLowArm.localEulerAngles = new Vector3(0f, -34f, 18f); rLowArm.localEulerAngles = new Vector3(0f, 34f, -18f); }
         }
 
         /// <summary>
@@ -337,7 +340,14 @@ namespace MUUKIA.BuildTools
                 MuscleConst(c, "Right Upper Leg Front-Back", 0.92f);
                 MuscleConst(c, "Left Lower Leg Stretch", -0.92f);
                 MuscleConst(c, "Right Lower Leg Stretch", -0.92f);
-                MuscleWave(c, "Spine Front-Back", l, -0.09f, -0.03f);
+                MuscleWave(c, "Spine Front-Back", l, -0.13f, -0.07f);
+                MuscleWave(c, "Chest Front-Back", l, -0.08f, -0.02f);
+                MuscleConst(c, "Left Arm Down-Up", -0.34f);
+                MuscleConst(c, "Right Arm Down-Up", -0.34f);
+                MuscleConst(c, "Left Arm Front-Back", 0.42f);
+                MuscleConst(c, "Right Arm Front-Back", 0.42f);
+                MuscleWave(c, "Left Forearm Stretch", l, -0.40f, -0.30f);
+                MuscleWave(c, "Right Forearm Stretch", l, -0.36f, -0.28f);
             });
             var lookDown = ClipHum(AnimDir + "/CLIP_Mother_SeatedLookDown.anim", true, 3.0f, (c, l) =>
             {
@@ -346,7 +356,14 @@ namespace MUUKIA.BuildTools
                 MuscleConst(c, "Right Upper Leg Front-Back", 0.92f);
                 MuscleConst(c, "Left Lower Leg Stretch", -0.92f);
                 MuscleConst(c, "Right Lower Leg Stretch", -0.92f);
-                MuscleConst(c, "Head Nod Down-Up", -0.45f);
+                MuscleWave(c, "Spine Front-Back", l, -0.16f, -0.12f);
+                MuscleConst(c, "Left Arm Down-Up", -0.36f);
+                MuscleConst(c, "Right Arm Down-Up", -0.36f);
+                MuscleConst(c, "Left Arm Front-Back", 0.36f);
+                MuscleConst(c, "Right Arm Front-Back", 0.36f);
+                MuscleConst(c, "Left Forearm Stretch", -0.45f);
+                MuscleConst(c, "Right Forearm Stretch", -0.45f);
+                MuscleConst(c, "Head Nod Down-Up", -0.48f);
             });
             var walk = ClipHum(AnimDir + "/CLIP_Mother_WalkSlow.anim", true, 1.35f, (c, l) =>
             {
@@ -420,18 +437,16 @@ namespace MUUKIA.BuildTools
             for (int i = 0; i < t.childCount; i++) CollectBones(t.GetChild(i), list);
         }
 
-        private static Mesh BuildBoxMesh(float w, float h, float d, float bevel)
+        private static Mesh BuildBoxMesh(string assetPath, float w, float h, float d, float bevel)
         {
-            var b = new MeshBuilderUtil();
-            b.AddBevelBox(new Vector3(0f, h * 0.5f, 0f), new Vector3(w, h, d), bevel, 1f, 0f, 2);
-            return b.ToMesh(false);
+            var b = new MeshBuilderUtil(); b.AddBevelBox(new Vector3(0f, h * 0.5f, 0f), new Vector3(w, h, d), bevel, 1f, 0f, 2);
+            return MeshBuilderUtil.PersistMeshAsset(assetPath, b.ToMesh(false));
         }
 
-        private static Mesh BuildCylMesh(float rb, float rt, float h, int seg)
+        private static Mesh BuildCylMesh(string assetPath, float rb, float rt, float h, int seg)
         {
-            var b = new MeshBuilderUtil();
-            b.AddLathe(new[] { new Vector2(0f, 0f), new Vector2(rb, 0.002f), new Vector2(rt, h - 0.002f), new Vector2(0f, h) }, Vector3.zero, Quaternion.identity, seg, 0f);
-            return b.ToMesh(false);
+            var b = new MeshBuilderUtil(); b.AddLathe(new[] { new Vector2(0f, 0f), new Vector2(rb, 0.002f), new Vector2(rt, h - 0.002f), new Vector2(0f, h) }, Vector3.zero, Quaternion.identity, seg, 0f);
+            return MeshBuilderUtil.PersistMeshAsset(assetPath, b.ToMesh(false));
         }
 
         private static AnimatorController CreateController(string path)
@@ -442,71 +457,32 @@ namespace MUUKIA.BuildTools
 
         private static AnimationClip ClipHum(string path, bool loop, float len, Action<AnimationClip, float> b)
         {
-            var clip = new AnimationClip { name = Path.GetFileNameWithoutExtension(path), frameRate = 30f };
-            b?.Invoke(clip, len);
-            ConfigClip(clip, loop);
-            if (File.Exists(path)) AssetDatabase.DeleteAsset(path);
-            AssetDatabase.CreateAsset(clip, path);
-            return clip;
+            var clip = new AnimationClip { name = Path.GetFileNameWithoutExtension(path), frameRate = 30f }; b?.Invoke(clip, len);
+            ConfigClip(clip, loop); if (File.Exists(path)) AssetDatabase.DeleteAsset(path); AssetDatabase.CreateAsset(clip, path); return clip;
         }
 
         private static AnimationClip ClipGen(string path, bool loop, Action<AnimationClip> b)
         {
-            var clip = new AnimationClip { name = Path.GetFileNameWithoutExtension(path), frameRate = 30f };
-            b?.Invoke(clip);
-            ConfigClip(clip, loop);
-            if (File.Exists(path)) AssetDatabase.DeleteAsset(path);
-            AssetDatabase.CreateAsset(clip, path);
-            return clip;
+            var clip = new AnimationClip { name = Path.GetFileNameWithoutExtension(path), frameRate = 30f }; b?.Invoke(clip);
+            ConfigClip(clip, loop); if (File.Exists(path)) AssetDatabase.DeleteAsset(path); AssetDatabase.CreateAsset(clip, path); return clip;
         }
 
-        private static void ConfigClip(AnimationClip clip, bool loop)
-        {
-            var s = AnimationUtility.GetAnimationClipSettings(clip);
-            s.loopTime = loop; s.keepOriginalPositionY = true; s.keepOriginalOrientation = true;
-            AnimationUtility.SetAnimationClipSettings(clip, s);
-        }
+        private static void ConfigClip(AnimationClip clip, bool loop) { var s = AnimationUtility.GetAnimationClipSettings(clip); s.loopTime = loop; s.keepOriginalPositionY = true; s.keepOriginalOrientation = true; AnimationUtility.SetAnimationClipSettings(clip, s); }
 
         private static void MuscleConst(AnimationClip clip, string name, float val) =>
             AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve("", typeof(Animator), name), new AnimationCurve(new Keyframe(0f, val), new Keyframe(1f, val)));
-
         private static void MuscleWave(AnimationClip clip, string name, float len, float a, float b) =>
             AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve("", typeof(Animator), name), new AnimationCurve(new Keyframe(0f, a), new Keyframe(len * 0.5f, b), new Keyframe(len, a)));
-
         private static void TransConst(AnimationClip clip, string rel, string prop, float val) =>
             AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(rel, typeof(Transform), prop), new AnimationCurve(new Keyframe(0f, val), new Keyframe(1f, val)));
-
-        private static void BoolTrans(AnimatorState f, AnimatorState t, string p, bool exp, float dur)
-        {
-            var tr = f.AddTransition(t); tr.hasExitTime = false; tr.duration = dur;
-            tr.AddCondition(exp ? AnimatorConditionMode.If : AnimatorConditionMode.IfNot, 0f, p);
-        }
-
-        private static void FloatTrans(AnimatorState f, AnimatorState t, AnimatorConditionMode mode, float val, string p, float dur)
-        {
-            var tr = f.AddTransition(t); tr.hasExitTime = false; tr.duration = dur;
-            tr.AddCondition(mode, val, p);
-        }
-
-        private static Transform Joint(string name, Transform p, Vector3 pos)
-        {
-            var go = new GameObject(name); go.transform.SetParent(p, false); go.transform.localPosition = pos; return go.transform;
-        }
-
-        private static Transform Part(string name, Transform p, Vector3 pos, Vector3 rot, Mesh m, Material mat)
-        {
-            var go = new GameObject(name); go.transform.SetParent(p, false); go.transform.localPosition = pos; go.transform.localEulerAngles = rot;
-            if (m != null) { go.AddComponent<MeshFilter>().sharedMesh = m; go.AddComponent<MeshRenderer>().sharedMaterial = mat; }
-            return go.transform;
-        }
-
+        private static void BoolTrans(AnimatorState f, AnimatorState t, string p, bool exp, float dur) { var tr = f.AddTransition(t); tr.hasExitTime = false; tr.duration = dur; tr.AddCondition(exp ? AnimatorConditionMode.If : AnimatorConditionMode.IfNot, 0f, p); }
+        private static void FloatTrans(AnimatorState f, AnimatorState t, AnimatorConditionMode mode, float val, string p, float dur) { var tr = f.AddTransition(t); tr.hasExitTime = false; tr.duration = dur; tr.AddCondition(mode, val, p); }
+        private static Transform Joint(string name, Transform p, Vector3 pos) { var go = new GameObject(name); go.transform.SetParent(p, false); go.transform.localPosition = pos; return go.transform; }
+        private static Transform Part(string name, Transform p, Vector3 pos, Vector3 rot, Mesh m, Material mat) { var go = new GameObject(name); go.transform.SetParent(p, false); go.transform.localPosition = pos; go.transform.localEulerAngles = rot; if (m != null) { go.AddComponent<MeshFilter>().sharedMesh = m; go.AddComponent<MeshRenderer>().sharedMaterial = mat; } return go.transform; }
         private static void WriteAnimationParamsDoc()
         {
             var sb = new StringBuilder();
-            sb.AppendLine("# MUUKIA — Especificación de Parámetros de Animator (`Animator.StringToHash`)");
-            sb.AppendLine();
-            sb.AppendLine("| Controller | Parámetro | Tipo | Script | Notas |");
-            sb.AppendLine("| :--- | :--- | :--- | :--- | :--- |");
+            sb.AppendLine("# MUUKIA — Especificación de Parámetros de Animator (`Animator.StringToHash`)\n\n| Controller | Parámetro | Tipo | Script | Notas |\n| :--- | :--- | :--- | :--- | :--- |");
             sb.AppendLine("| `AC_Gustavo` | `Speed`, `IsCrouching` | `Float`, `Bool` | `FootstepAudioController` | Walk `1.6 m/s`, Run `3.0 m/s`, Crouch `1.10 m`. |");
             sb.AppendLine("| `AC_Mother` | `IsSeated`, `IsWalking`, `LookDown`, `Smile` | `Bool`, `Bool`, `Bool`, `Trigger` | `MotherLookAtController` / `MotherNPC` | BlendShape `Smile` index `0` en `MotherFace_Blend`. |");
             sb.AppendLine("| `AC_FP_Arms` | `EquipCamera` | `Bool` | `VideoCameraRig` | Levanta/baja videocámara (`C`, transición `0.45 s`). |");

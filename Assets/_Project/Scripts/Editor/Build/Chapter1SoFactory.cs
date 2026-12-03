@@ -20,12 +20,23 @@ namespace MUUKIA.BuildTools
             public ScriptableObject ObjClinicAccompany;
             public ScriptableObject ObjClinicCar;
             public ScriptableObject PhoneMsgRamirez;
+            public ScriptableObject DiaryCalendar;
+            public ScriptableObject DiaryFamilyPhoto;
+            public ScriptableObject DiaryFatherWatch;
+            public ScriptableObject DiaryPrescription;
+            public ScriptableObject DiaryStamp;
+            public ScriptableObject DiaryClinicCard;
+            public ScriptableObject DiaryMomTodo;
+            public ScriptableObject DiaryPressClipping;
+            public ScriptableObject DiaryPharmacyReceipt;
+            public ScriptableObject DiaryGustavoNotes;
         }
 
         public static ExtendedSoLibrary BuildAll(AudioFactory.AudioLibrary audio, ScriptableObject masterTable)
         {
             BuildReflect.EnsureDir(NarrativeSoDir);
             BuildReflect.EnsureDir(ClinicDir);
+            BuildReflect.EnsureDir("Assets/_Project/ScriptableObjects/Diary");
 
             AppendChapterTextEntries(masterTable);
 
@@ -72,8 +83,32 @@ namespace MUUKIA.BuildTools
                 StatuePresentState = statueState,
                 ObjClinicAccompany = objClinicMom,
                 ObjClinicCar = objClinicCar,
-                PhoneMsgRamirez = ramirezMsg
+                PhoneMsgRamirez = ramirezMsg,
+                DiaryCalendar = MakeDiary("SO_Diary_Calendar.asset", "diary_calendar", "clue.calendar.title", "clue.calendar.body", masterTable),
+                DiaryFamilyPhoto = MakeDiary("SO_Diary_FamilyPhoto.asset", "diary_family_photo", "clue.photo.title", "clue.photo.body", masterTable),
+                DiaryFatherWatch = MakeDiary("SO_Diary_FatherWatch.asset", "diary_father_watch", "clue.watch.title", "clue.watch.body", masterTable),
+                DiaryPrescription = MakeDiary("SO_Diary_Prescription.asset", "diary_prescription", "clue.rx.title", "clue.rx.body", masterTable),
+                DiaryStamp = MakeDiary("SO_Diary_Stamp.asset", "diary_stamp", "clue.stamp.title", "clue.stamp.body", masterTable),
+                DiaryClinicCard = MakeDiary("SO_Diary_ClinicCard.asset", "diary_clinic_card", "clue.card.title", "clue.card.body", masterTable),
+                DiaryMomTodo = MakeDiary("SO_Diary_MomTodo.asset", "diary_mom_todo", "clue.todo.title", "clue.todo.body", masterTable),
+                DiaryPressClipping = MakeDiary("SO_Diary_PressClipping.asset", "diary_press_clipping", "clue.press.title", "clue.press.body", masterTable),
+                DiaryPharmacyReceipt = MakeDiary("SO_Diary_PharmacyReceipt.asset", "diary_pharmacy_receipt", "clue.receipt.title", "clue.receipt.body", masterTable),
+                DiaryGustavoNotes = MakeDiary("SO_Diary_GustavoNotes.asset", "diary_gustavo_notes", "clue.notes.title", "clue.notes.body", masterTable)
             };
+        }
+
+        private static ScriptableObject MakeDiary(string file, string id, string titleK, string bodyK, ScriptableObject table)
+        {
+            string path = "Assets/_Project/ScriptableObjects/Diary/" + file;
+            var d = BuildReflect.LoadOrCreateSO(path, "MUUKIA.DiaryEntrySO");
+            BuildReflect.SetStr(d, "entryId", id);
+            BuildReflect.SetStr(d, "sceneId", "CH01_01_Home");
+            BuildReflect.SetObj(d, "textTable", table);
+            BuildReflect.SetStr(d, "titleKey", titleK);
+            BuildReflect.SetStr(d, "bodyKey", bodyK);
+            BuildReflect.SetBool(d, "pendingScriptContent", false);
+            EditorUtility.SetDirty(d);
+            return d;
         }
 
         public static void UpsertTextEntries(ScriptableObject table, IReadOnlyList<(string key, string es)> newEntries)

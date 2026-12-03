@@ -5,9 +5,9 @@ namespace MUUKIA
 {
     /// <summary>
     /// Mesa de medicamentos en el comedor: permite inspeccionar antes o ejecutar la acción canónica
-    /// de acomodar las pastillas de la mañana y de la noche durante la conversación con mamá.
+    /// de acomodar las pastillas de la mañana y de la noche manteniendo [E] durante la conversación con mamá.
     /// </summary>
-    public sealed class MedicineTableInteractable : MonoBehaviour, IInteractable, IInteractablePrompt
+    public sealed class MedicineTableInteractable : MonoBehaviour, IHoldInteractable
     {
         [Header("Referencias de Objetos")]
         [SerializeField] private Transform morningBottle;
@@ -20,11 +20,28 @@ namespace MUUKIA
         [Header("Claves de UI y Pista")]
         [SerializeField] private TextTableSO textTable;
         [SerializeField] private ClueDefinitionSO prescriptionClue;
-        [SerializeField] private string arrangePromptKey = "ui.prompt.arrange_meds";
+        [SerializeField] private string arrangePromptKey = "ui.prompt.hold_arrange_meds";
         [SerializeField] private string inspectPromptKey = "ui.prompt.examine_meds";
+        [SerializeField] private float holdDurationSeconds = 0.85f;
 
         private bool hasArranged;
         private InteractableOutline outline;
+
+        public float HoldDuration => holdDurationSeconds;
+
+        public bool CanStartHold(GameObject interactor)
+        {
+            return !hasArranged
+                && NarrativeFlags.Instance != null
+                && NarrativeFlags.Instance.HasFlag("ch01_s1_ready_arrange_meds");
+        }
+
+        public void OnHoldCompleted(GameObject interactor)
+        {
+            CompleteArrangeMeds();
+        }
+
+        public void OnHoldCancelled() { }
 
         private void Awake()
         {
@@ -89,6 +106,11 @@ namespace MUUKIA
                 return;
             }
 
+            CompleteArrangeMeds();
+        }
+
+        private void CompleteArrangeMeds()
+        {
             if (hasArranged) return;
             hasArranged = true;
             if (outline != null) outline.SetHighlighted(false);

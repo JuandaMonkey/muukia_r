@@ -134,6 +134,9 @@ public class PlayerInteraction : MonoBehaviour
             }
             else if (currentInteractable != null)
             {
+                if (currentInteractable is MUUKIA.IHoldInteractable holdTarget && holdTarget.CanStartHold(gameObject))
+                    return;
+
                 IInteractable target = currentInteractable;
                 ClearTargetOutline();
                 target.Interact(gameObject);

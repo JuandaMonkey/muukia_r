@@ -11,6 +11,7 @@ namespace MUUKIA
     {
         [Header("Definición de Pista")]
         [SerializeField] private ClueDefinitionSO clueDefinition;
+        [SerializeField] private DiaryEntrySO diaryEntryOnExamine;
         [SerializeField] private bool interactOnce = true;
         [SerializeField] private bool openInDocumentViewer = false;
 
@@ -81,6 +82,11 @@ namespace MUUKIA
                 {
                     DocumentViewerUI.Instance.OpenClue(clueDefinition);
                 }
+            }
+
+            if (diaryEntryOnExamine != null)
+            {
+                DiarySystem.EnsureInstance().UnlockEntry(diaryEntryOnExamine);
             }
 
             if (toggleLinkedDoor && linkedDoor != null)

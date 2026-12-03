@@ -102,9 +102,11 @@ namespace MUUKIA.BuildTools
             Spawn(house.WindowBlindsSet, new Vector3(5.9f, 0.95f, -0.02f), Quaternion.Euler(0f, 180f, 0f), walls);
             Spawn(house.WallExt4m, new Vector3(9.0f, 0f, 0f), Quaternion.identity, walls);
 
-            // Haces solares entrando por ventana Sur de Comedor (Z=0.1 -> +Z)
-            Spawn(props.SunShaftMorning, new Vector3(5.9f, 1.85f, 0.15f), Quaternion.Euler(24f, 12f, 0f), walls);
-            Spawn(props.DustMotes, new Vector3(6.0f, 1.35f, 1.8f), Quaternion.identity, walls);
+            // Haces solares y motas cuadradas entrando por las 4 ventanas principales (Comedor Sur, Gustavo Norte, Mamá Norte, Cocina Este)
+            AddWindowSunlight(walls, props, new Vector3(5.9f, 1.85f, 0.15f), new Vector3(28f, 12f, 0f), new Vector3(6.0f, 1.35f, 1.8f));
+            AddWindowSunlight(walls, props, new Vector3(1.9f, 1.85f, 8.42f), new Vector3(32f, 180f, 0f), new Vector3(1.9f, 1.35f, 7.1f));
+            AddWindowSunlight(walls, props, new Vector3(7.9f, 1.85f, 8.42f), new Vector3(32f, 180f, 0f), new Vector3(7.8f, 1.35f, 7.1f));
+            AddWindowSunlight(walls, props, new Vector3(10.85f, 1.85f, 2.10f), new Vector3(28f, -90f, 0f), new Vector3(9.3f, 1.35f, 2.1f));
 
             // Muro Oeste (X = 0) encajado entre Sur/Norte sin superponerse en esquinas (Z = 0.125..8.475)
             Spawn(house.WallExt4m, new Vector3(0f, 0f, 2.125f), Quaternion.Euler(0f, 90f, 0f), walls);
@@ -168,7 +170,17 @@ namespace MUUKIA.BuildTools
             Spawn(house.DoorFrameInt, new Vector3(7.8f, 0f, 5.4f), Quaternion.identity, walls);
             var momDoor = Spawn(house.DoorLeafInt, new Vector3(7.36f, 0f, 5.4f), Quaternion.identity, walls);
             BuildReflect.SetFloat(momDoor.GetComponent(BuildReflect.FindType("MUUKIA.InteractiveDoor")), "openAngle", -90f);
-            Spawn(house.Wall2m, new Vector3(9.6875f, 0f, 5.4f), Quaternion.identity, walls).transform.localScale = new Vector3(1.1875f, 1f, 1f);
+
+            // Remate pasillo Norte con puerta cerrada del cuarto de Sofi (hook narrativo en X=10.10, Z=5.40)
+            Spawn(house.Wall2m, new Vector3(9.00f, 0f, 5.4f), Quaternion.identity, walls).transform.localScale = new Vector3(0.50f, 1f, 1f);
+            Spawn(house.WallDoorInt, new Vector3(10.10f, 0f, 5.4f), Quaternion.identity, walls);
+            Spawn(house.DoorFrameInt, new Vector3(10.10f, 0f, 5.4f), Quaternion.identity, walls);
+            var sofiDoor = Spawn(house.DoorLeafInt, new Vector3(9.66f, 0f, 5.4f), Quaternion.identity, walls);
+            sofiDoor.name = "Door_CuartoSofi_Locked";
+            var sofiDoorComp = sofiDoor.GetComponent(BuildReflect.FindType("MUUKIA.InteractiveDoor"));
+            BuildReflect.SetBool(sofiDoorComp, "isLocked", true);
+            BuildReflect.SetStr(sofiDoorComp, "lockedReason", "La recámara de Sofi sigue intacta. No es momento de entrar.");
+            Spawn(house.Wall1m, new Vector3(10.875f, 0f, 5.4f), Quaternion.identity, walls).transform.localScale = new Vector3(0.25f, 1f, 1f);
 
             // Tabiques Norte-Sur exactos entre Z = 5.475 y Z = 8.475 (3.00 m)
             Spawn(house.Wall4m, new Vector3(3.8f, 0f, 6.975f), Quaternion.Euler(0f, 90f, 0f), walls).transform.localScale = new Vector3(0.75f, 1f, 1f);
@@ -208,7 +220,7 @@ namespace MUUKIA.BuildTools
 
             var sunGo = new GameObject("Sun_Sonora_Morning");
             sunGo.transform.SetParent(lightsRoot, false);
-            sunGo.transform.rotation = Quaternion.Euler(26f, 54f, 0f);
+            sunGo.transform.rotation = Quaternion.Euler(34f, -38f, 0f);
             sunLight = sunGo.AddComponent<Light>();
 
             Vector3[] roomCenters = {
@@ -227,9 +239,9 @@ namespace MUUKIA.BuildTools
                 fl.transform.SetParent(lightsRoot, false);
                 fl.transform.position = roomCenters[i] - new Vector3(0f, 0.35f, 0f);
                 var l = fl.AddComponent<Light>();
-                l.type = LightType.Point; l.range = 6.2f;
-                l.intensity = i == 4 ? 1.15f : 0.72f;
-                l.color = new Color(1.0f, 0.85f, 0.66f);
+                l.type = LightType.Point; l.range = 8.4f;
+                l.intensity = (i >= 3) ? 2.90f : 2.35f;
+                l.color = new Color(1.0f, 0.93f, 0.82f);
                 l.shadows = LightShadows.None;
                 fills[i] = l;
             }
@@ -240,8 +252,8 @@ namespace MUUKIA.BuildTools
             winSpot.transform.position = new Vector3(5.9f, 1.85f, -0.4f);
             winSpot.transform.LookAt(new Vector3(6.0f, 0.75f, 2.1f));
             var sl = winSpot.AddComponent<Light>();
-            sl.type = LightType.Spot; sl.spotAngle = 62f; sl.range = 7.5f; sl.intensity = 3.2f;
-            sl.color = new Color(1.0f, 0.82f, 0.58f); sl.shadows = LightShadows.Soft;
+            sl.type = LightType.Spot; sl.spotAngle = 68f; sl.range = 8.5f; sl.intensity = 3.8f;
+            sl.color = new Color(1.0f, 0.88f, 0.68f); sl.shadows = LightShadows.Soft;
             fills[roomCenters.Length] = null; // keep slot clean, won't overwrite Soft on winSpot
 
             // Foco del pasillo con parpadeo motivado (sin sombras para respetar límite <= 4)
@@ -250,10 +262,20 @@ namespace MUUKIA.BuildTools
             hbGo.transform.SetParent(lightsRoot, false);
             hbGo.transform.position = new Vector3(5.5f, 2.40f, 4.8f);
             hallwayBulb = hbGo.AddComponent<Light>();
-            hallwayBulb.type = LightType.Point; hallwayBulb.range = 5.5f; hallwayBulb.intensity = 0.65f;
-            hallwayBulb.color = new Color(1.0f, 0.80f, 0.52f);
+            hallwayBulb.type = LightType.Point; hallwayBulb.range = 6.8f; hallwayBulb.intensity = 1.65f;
+            hallwayBulb.color = new Color(1.0f, 0.86f, 0.64f);
             Transform bt = hallBulb.transform.Find("Visual/Bulb");
             hallwayBulbRend = bt != null ? bt.GetComponent<Renderer>() : null;
+        }
+
+        private static void AddWindowSunlight(
+            Transform parent, PrefabFactory_Props.PropsPrefabLibrary props,
+            Vector3 shaftPos, Vector3 shaftEuler, Vector3 dustPos)
+        {
+            GameObject sharedShaft = AssetDatabase.LoadAssetAtPath<GameObject>(PrologueArtStyleBuilder.SharedVfxDir + "/PF_VFX_Shared_SunShaft.prefab");
+            GameObject sharedDust = AssetDatabase.LoadAssetAtPath<GameObject>(PrologueArtStyleBuilder.SharedVfxDir + "/PF_VFX_Shared_DustMotes_Pixel.prefab");
+            Spawn(sharedShaft != null ? sharedShaft : props.SunShaftMorning, shaftPos, Quaternion.Euler(shaftEuler), parent);
+            Spawn(sharedDust != null ? sharedDust : props.DustMotes, dustPos, Quaternion.identity, parent);
         }
 
         private static GameObject Spawn(GameObject prefab, Vector3 pos, Quaternion rot, Transform parent)
@@ -274,22 +296,20 @@ namespace MUUKIA.BuildTools
             AddGroundStrip("Dirt_West", new Vector3(-60f, -0.06f, 4.25f), new Vector3(120f, 0.10f, 9.5f), mats.PatioDirt, vista);
             AddGroundStrip("Dirt_East", new Vector3(80.6f, -0.06f, 4.25f), new Vector3(120f, 0.10f, 9.5f), mats.PatioDirt, vista);
 
-            // Cerros lejanos en los 4 rumbos
-            Spawn(props.SonoraHorizon, new Vector3(10f, 0f, 26f), Quaternion.identity, vista);
-            Spawn(props.SonoraHorizon, new Vector3(10f, 0f, -18f), Quaternion.Euler(0f, 180f, 0f), vista);
-            Spawn(props.SonoraHorizon, new Vector3(36f, 0f, 4f), Quaternion.Euler(0f, 90f, 0f), vista);
-            Spawn(props.SonoraHorizon, new Vector3(-16f, 0f, 4f), Quaternion.Euler(0f, -90f, 0f), vista);
+            // Cerros lejanos en el horizonte (fuera de las casas vecinas del barrio)
+            Spawn(props.SonoraHorizon, new Vector3(10f, 0f, 62f), Quaternion.identity, vista);
+            Spawn(props.SonoraHorizon, new Vector3(10f, 0f, -52f), Quaternion.Euler(0f, 180f, 0f), vista);
+            Spawn(props.SonoraHorizon, new Vector3(68f, 0f, 4f), Quaternion.Euler(0f, 90f, 0f), vista);
+            Spawn(props.SonoraHorizon, new Vector3(-48f, 0f, 4f), Quaternion.Euler(0f, -90f, 0f), vista);
 
-            // Vegetación y postes fuera del predio visibles desde las ventanas
-            Spawn(props.Saguaro, new Vector3(6.8f, 0f, -8.5f), Quaternion.Euler(0f, 20f, 0f), vista);
-            Spawn(props.Mesquite, new Vector3(2.2f, 0f, -10.5f), Quaternion.Euler(0f, 45f, 0f), vista);
-            Spawn(props.Saguaro, new Vector3(2.8f, 0f, 16.5f), Quaternion.Euler(0f, -35f, 0f), vista);
-            Spawn(props.Mesquite, new Vector3(8.8f, 0f, 15.8f), Quaternion.Euler(0f, 120f, 0f), vista);
-            Spawn(props.Saguaro, new Vector3(25.5f, 0f, 5.2f), Quaternion.Euler(0f, 65f, 0f), vista);
-            Spawn(props.UtilityPole, new Vector3(-4.5f, 0f, -12.0f), Quaternion.Euler(0f, 90f, 0f), vista);
-            Spawn(props.UtilityPole, new Vector3(14.0f, 0f, -12.0f), Quaternion.Euler(0f, 90f, 0f), vista);
-            Spawn(props.DesertBush, new Vector3(5.5f, 0f, -5.2f), Quaternion.identity, vista);
-            Spawn(props.DesertBush, new Vector3(7.4f, 0f, 13.4f), Quaternion.Euler(0f, 40f, 0f), vista);
+            // Vegetación y postes fuera del predio (sin invadir la calle asfaltada X=22.8..30.2 / Z=-11.2..-4.4)
+            Spawn(props.Saguaro, new Vector3(-4.2f, 0f, -2.5f), Quaternion.Euler(0f, 20f, 0f), vista);
+            Spawn(props.Mesquite, new Vector3(-4.8f, 0f, -13.5f), Quaternion.Euler(0f, 45f, 0f), vista);
+            Spawn(props.Saguaro, new Vector3(4.8f, 0f, 15.2f), Quaternion.Euler(0f, -35f, 0f), vista);
+            Spawn(props.Mesquite, new Vector3(10.8f, 0f, 15.6f), Quaternion.Euler(0f, 120f, 0f), vista);
+            Spawn(props.Saguaro, new Vector3(33.4f, 0f, 4.2f), Quaternion.Euler(0f, 65f, 0f), vista);
+            Spawn(props.DesertBush, new Vector3(-2.5f, 0f, -3.2f), Quaternion.identity, vista);
+            Spawn(props.DesertBush, new Vector3(4.5f, 0f, 11.2f), Quaternion.Euler(0f, 40f, 0f), vista);
         }
 
         private static void AddGroundStrip(string name, Vector3 pos, Vector3 size, Material mat, Transform parent)

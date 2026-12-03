@@ -29,6 +29,7 @@ namespace MUUKIA.BuildTools
             public ScriptableObject ObjPackGear;
             public ScriptableObject ObjTalkMother;
             public ScriptableObject ObjArrangeMeds;
+            public ScriptableObject ObjTakeKeys;
             public ScriptableObject ObjGoToCar;
 
             public ScriptableObject ClueCalendar;
@@ -36,6 +37,11 @@ namespace MUUKIA.BuildTools
             public ScriptableObject ClueFatherWatch;
             public ScriptableObject CluePrescription;
             public ScriptableObject ClueReligiousStamp;
+            public ScriptableObject ClueAppointmentCard;
+            public ScriptableObject ClueMomTodoList;
+            public ScriptableObject CluePressClipping;
+            public ScriptableObject CluePharmacyReceipt;
+            public ScriptableObject ClueGustavoNotes;
 
             public ScriptableObject DecayMenuRoom;
             public ScriptableObject DecayCasaInterior;
@@ -64,7 +70,8 @@ namespace MUUKIA.BuildTools
             EditorUtility.SetDirty(camSettings);
 
             var objCar = MakeObjective("SO_Objective_GoToCar.asset", "ch01_s1_go_to_car", "obj.ch01.s1.car.title", "obj.ch01.s1.car.desc", null, textTable);
-            var objMeds = MakeObjective("SO_Objective_ArrangeMeds.asset", "ch01_s1_arrange_meds", "obj.ch01.s1.meds.title", "obj.ch01.s1.meds.desc", objCar, textTable);
+            var objKeys = MakeObjective("SO_Objective_TakeKeys.asset", "ch01_s1_take_keys", "obj.ch01.s1.keys.title", "obj.ch01.s1.keys.desc", objCar, textTable);
+            var objMeds = MakeObjective("SO_Objective_ArrangeMeds.asset", "ch01_s1_arrange_meds", "obj.ch01.s1.meds.title", "obj.ch01.s1.meds.desc", objKeys, textTable);
             var objMother = MakeObjective("SO_Objective_TalkMother.asset", "ch01_s1_talk_mother", "obj.ch01.s1.mother.title", "obj.ch01.s1.mother.desc", objMeds, textTable);
             var objPack = MakeObjective("SO_Objective_PackGear.asset", "ch01_s1_pack_gear", "obj.ch01.s1.pack.title", "obj.ch01.s1.pack.desc", objMother, textTable);
 
@@ -77,6 +84,7 @@ namespace MUUKIA.BuildTools
                 ObjPackGear = objPack,
                 ObjTalkMother = objMother,
                 ObjArrangeMeds = objMeds,
+                ObjTakeKeys = objKeys,
                 ObjGoToCar = objCar,
 
                 ClueCalendar = MakeClue("SO_Clue_Calendar.asset", "clue_calendar", "clue.calendar.title", "clue.calendar.date", "clue.calendar.body", "ui.prompt.examine_calendar", textTable),
@@ -84,9 +92,14 @@ namespace MUUKIA.BuildTools
                 ClueFatherWatch = MakeClue("SO_Clue_FatherWatch.asset", "clue_father_watch", "clue.watch.title", "clue.watch.date", "clue.watch.body", "ui.prompt.examine_watch", textTable),
                 CluePrescription = MakeClue("SO_Clue_Prescription.asset", "clue_prescription", "clue.rx.title", "clue.rx.date", "clue.rx.body", "ui.prompt.examine_meds", textTable),
                 ClueReligiousStamp = MakeClue("SO_Clue_ReligiousStamp.asset", "clue_stamp", "clue.stamp.title", "clue.stamp.date", "clue.stamp.body", "ui.prompt.examine_stamp", textTable),
+                ClueAppointmentCard = MakeClue("SO_Clue_ClinicCard.asset", "clue_clinic_card", "clue.card.title", "clue.card.date", "clue.card.body", "ui.prompt.examine_note", textTable),
+                ClueMomTodoList = MakeClue("SO_Clue_MomTodo.asset", "clue_mom_todo", "clue.todo.title", "clue.todo.date", "clue.todo.body", "ui.prompt.examine_note", textTable),
+                CluePressClipping = MakeClue("SO_Clue_PressClipping.asset", "clue_press_clipping", "clue.press.title", "clue.press.date", "clue.press.body", "ui.prompt.examine_note", textTable),
+                CluePharmacyReceipt = MakeClue("SO_Clue_PharmacyReceipt.asset", "clue_pharmacy_receipt", "clue.receipt.title", "clue.receipt.date", "clue.receipt.body", "ui.prompt.examine_note", textTable),
+                ClueGustavoNotes = MakeClue("SO_Clue_GustavoNotes.asset", "clue_gustavo_notes", "clue.notes.title", "clue.notes.date", "clue.notes.body", "ui.prompt.examine_note", textTable),
 
                 DecayMenuRoom = MakeDecay("SO_Decay_MenuRoom.asset", "Menu_Room", 0.34f, 0.72f, 0.35f, 0.55f, 0.45f, 0.0f, 0.28f),
-                DecayCasaInterior = MakeDecay("SO_Decay_CasaInterior.asset", "Casa_Interior", 0.14f, 0.55f, 0.12f, 0.25f, 0.18f, 0.0f, 0.12f),
+                DecayCasaInterior = MakeDecay("SO_Decay_CasaInterior.asset", "Casa_Interior", 0.04f, 0.08f, 0.02f, 0.02f, 0.02f, 0.0f, 0.04f),
                 DecayCasaPatio = MakeDecay("SO_Decay_CasaPatio.asset", "Casa_Patio", 0.22f, 0.65f, 0.08f, 0.48f, 0.10f, 0.0f, 0.15f),
                 FlickerHallway = MakeFlicker("SO_Flicker_Hallway.asset", audio.FridgeHumLoop),
                 UneaseClockCut = MakeUnease("SO_Unease_ClockCut.asset", "unease_clock_cut", "anchor_clock", 9, 0f), // DisableObject (clock/hum dip)
@@ -109,12 +122,18 @@ namespace MUUKIA.BuildTools
                 ObjPackGear = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ObjDir + "/SO_Objective_PackGear.asset"),
                 ObjTalkMother = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ObjDir + "/SO_Objective_TalkMother.asset"),
                 ObjArrangeMeds = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ObjDir + "/SO_Objective_ArrangeMeds.asset"),
+                ObjTakeKeys = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ObjDir + "/SO_Objective_TakeKeys.asset"),
                 ObjGoToCar = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ObjDir + "/SO_Objective_GoToCar.asset"),
                 ClueCalendar = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ClueDir + "/SO_Clue_Calendar.asset"),
                 ClueFamilyPhoto = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ClueDir + "/SO_Clue_FamilyPhoto.asset"),
                 ClueFatherWatch = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ClueDir + "/SO_Clue_FatherWatch.asset"),
                 CluePrescription = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ClueDir + "/SO_Clue_Prescription.asset"),
                 ClueReligiousStamp = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ClueDir + "/SO_Clue_ReligiousStamp.asset"),
+                ClueAppointmentCard = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ClueDir + "/SO_Clue_ClinicCard.asset"),
+                ClueMomTodoList = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ClueDir + "/SO_Clue_MomTodo.asset"),
+                CluePressClipping = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ClueDir + "/SO_Clue_PressClipping.asset"),
+                CluePharmacyReceipt = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ClueDir + "/SO_Clue_PharmacyReceipt.asset"),
+                ClueGustavoNotes = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ClueDir + "/SO_Clue_GustavoNotes.asset"),
                 DecayMenuRoom = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ArtSoDir + "/SO_Decay_MenuRoom.asset"),
                 DecayCasaInterior = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ArtSoDir + "/SO_Decay_CasaInterior.asset"),
                 DecayCasaPatio = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ArtSoDir + "/SO_Decay_CasaPatio.asset"),
@@ -163,13 +182,19 @@ namespace MUUKIA.BuildTools
                 ("ui.prompt.talk_mother", "Hablar con mamá"),
                 ("ui.prompt.finish_packing_first", "Empaca tu equipo primero"),
                 ("ui.prompt.arrange_meds", "Acomodar medicamentos"),
+                ("ui.prompt.hold_arrange_meds", "Mantener: Acomodar medicamentos"),
                 ("ui.prompt.examine_meds", "Revisar receta"),
+                ("ui.prompt.take_keys", "Tomar llaves"),
+                ("ui.prompt.need_keys", "Tomar llaves primero"),
                 ("ui.prompt.enter_car", "Subir al auto"),
                 ("ui.prompt.car_not_ready", "Falta hablar con mamá"),
                 ("ui.prompt.examine_calendar", "Ver calendario"),
                 ("ui.prompt.examine_photo", "Mirar fotografía"),
                 ("ui.prompt.examine_watch", "Ver reloj"),
                 ("ui.prompt.examine_stamp", "Ver estampa"),
+                ("ui.prompt.examine_note", "Leer nota"),
+                ("ch01.s1.sofi_door_locked", "La recámara de Sofi sigue intacta. No es momento de entrar."),
+                ("ch01.s1.thought.need_keys", "No puedo salir sin las llaves del auto."),
 
                 // Objetivos cortos (<= 5 palabras)
                 ("obj.ch01.s1.pack.title", "Empacar equipaje"),
@@ -177,49 +202,64 @@ namespace MUUKIA.BuildTools
                 ("obj.ch01.s1.mother.title", "Hablar con tu mamá"),
                 ("obj.ch01.s1.mother.desc", "Ve al comedor antes de salir."),
                 ("obj.ch01.s1.meds.title", "Acomodar medicamentos"),
-                ("obj.ch01.s1.meds.desc", "Ordena las pastillas de mañana y noche en la mesa."),
+                ("obj.ch01.s1.meds.desc", "Mantén [E] para ordenar las pastillas de mañana y noche."),
+                ("obj.ch01.s1.keys.title", "Tomar las llaves"),
+                ("obj.ch01.s1.keys.desc", "Recoge tus llaves de la mesa de centro antes de salir."),
                 ("obj.ch01.s1.car.title", "Subir al auto"),
                 ("obj.ch01.s1.car.desc", "Sal al patio y aborda el sedán."),
 
-                // Guion Canon Textual 15 Pasos
+                // Guion Canon Literal §4 (SCRIPT_MONTAJE_CH01.md)
                 ("speaker.mama", "MAMÁ"),
                 ("speaker.gustavo", "GUSTAVO"),
                 ("dlg.ch01.s1.01", "¿Cuántos días vas a estar fuera?"),
-                ("dlg.ch01.s1.02", "No sé, mamá. Depende de cómo salga el trabajo. Unos tres, cuatro días, máximo."),
-                ("dlg.ch01.s1.03", "¿En Obregón?"),
-                ("dlg.ch01.s1.04", "Sí. Me mandaron a cubrir unas notas."),
-                ("dlg.ch01.s1.05", "No me gusta que te vayas tan lejos."),
-                ("dlg.ch01.s1.06", "Ma, está a una hora y media. No me voy a otro país."),
-                ("dlg.ch01.s1.07", "Ya sé…"),
-                ("dlg.ch01.s1.10", "Mira. Aquí te dejé lo que necesitas. Las pastillas de la mañana y las de la noche. No te las vayas a saltar."),
-                ("dlg.ch01.s1.11", "No soy una niña, Gustavo."),
-                ("dlg.ch01.s1.12", "Ya sé, pero luego se te olvidan."),
-                ("dlg.ch01.s1.13", "Eres igualito a tu papá cuando te pones así."),
-                ("dlg.ch01.s1.15", "Bueno… tengo que llevarte a tu cita."),
+                ("dlg.ch01.s1.02", "Unos tres o cuatro. Me mandaron a Obregón por trabajo."),
+                ("dlg.ch01.s1.03", "No me gusta que te vayas."),
+                ("dlg.ch01.s1.04", "Ma, no es tanto. Y te voy a estar marcando."),
+                ("dlg.ch01.s1.10", "Aquí están tus pastillas. Las de la mañana y las de la noche."),
+                ("dlg.ch01.s1.11", "Ya sé, Gustavo."),
+                ("dlg.ch01.s1.12", "Sí, pero luego se te olvidan."),
+                ("dlg.ch01.s1.13", "¿Y si no regresas pronto?"),
+                ("dlg.ch01.s1.14", "Voy a regresar, mamá."),
+                ("dlg.ch01.s1.15", "Siempre regreso."),
 
-                // Propuestas opcionales (apagadas por defecto, documentadas en NARRATIVE_PROPOSALS.md)
+                // Pensamientos y notas coleccionables del jugador
                 ("ch01.s1.thought.shirts", "Con estas camisas aguanto hasta el viernes."),
                 ("ch01.s1.thought.camcorder", "Cinta puesta, batería al ochenta y cinco."),
                 ("ch01.s1.thought.chargers", "Sin cargadores me quedo a medias en Obregón."),
                 ("ch01.s1.thought.notebooks", "Las dos libretas de cobertura."),
-                ("ch01.s1.thought.reporter_kit", "Grabadora y micrófono de reserva listos."),
+                ("ch01.s1.thought.reporter_kit", "Credencial de prensa, grabadora y micrófono listos."),
                 ("ch01.s1.thought.car_not_ready", "Primero debo terminar lo de adentro."),
 
                 ("clue.calendar.title", "Calendario de cocina"),
                 ("clue.calendar.date", "Hermosillo — Mes actual"),
-                ("clue.calendar.body", "Citas médicas rodeadas con pluma azul los días martes y viernes."),
+                ("clue.calendar.body", "La cita clínica de mamá aparece rodeada en azul esta mañana."),
                 ("clue.photo.title", "Fotografía familiar"),
-                ("clue.photo.date", "Sala — Año anterior"),
-                ("clue.photo.body", "Foto enmarcada junto al patio; los bordes muestran humedad antigua."),
+                ("clue.photo.date", "Recámara — Antes del accidente"),
+                ("clue.photo.body", "Gustavo adolescente, Sofi y mamá juntos antes de aquel viaje. Las esquinas están gastadas por el sol."),
                 ("clue.watch.title", "Reloj detenido"),
                 ("clue.watch.date", "Buró de mamá"),
-                ("clue.watch.body", "Reloj de pulsera antiguo con la manecilla detenida a las 4:15."),
+                ("clue.watch.body", "Reloj antiguo junto a una veladora apagada de papá; la manecilla marca las 4:15."),
                 ("clue.rx.title", "Receta médica"),
                 ("clue.rx.date", "Comedor — Control diario"),
-                ("clue.rx.body", "Indicaciones claras para dosis matutina y nocturna."),
+                ("clue.rx.body", "Indicaciones genéricas de seguimiento: toma matutina después del desayuno y toma nocturna antes de dormir."),
                 ("clue.stamp.title", "Estampa religiosa"),
-                ("clue.stamp.date", "Marco de puerta"),
-                ("clue.stamp.body", "Estampa gastada por el sol y pegada con cinta transparente.")
+                ("clue.stamp.date", "Pasillo — Junto al cuarto de Sofi"),
+                ("clue.stamp.body", "Estampa gastada por los años con una vela pequeña al pie del marco."),
+                ("clue.card.title", "Tarjeta de cita clínica"),
+                ("clue.card.date", "Clínica San Agustín — Hermosillo"),
+                ("clue.card.body", "Control de seguimiento matutino en el área de atención psicológica. Presentarse diez minutos antes."),
+                ("clue.todo.title", "Lista de pendientes"),
+                ("clue.todo.date", "Puerta del refrigerador"),
+                ("clue.todo.body", "1) Comprar garrafón de agua. 2) Regar el naranjo del patio. 3) No dejar la estufa abierta. 4) Tomar pastillas de la noche."),
+                ("clue.press.title", "Recorte de prensa"),
+                ("clue.press.date", "Archivo local — Hemeroteca"),
+                ("clue.press.body", "Crónica breve sobre la búsqueda infructuosa de los menores tras el siniestro carretero en el tramo sur."),
+                ("clue.receipt.title", "Recibo de farmacia"),
+                ("clue.receipt.date", "Farmacia Pitic — Folio #0419"),
+                ("clue.receipt.body", "Comprobante mensual de surtido genérico para control y descanso nocturno. Pagado en efectivo."),
+                ("clue.notes.title", "Libreta de reportero"),
+                ("clue.notes.date", "Escritorio — Cobertura Obregón"),
+                ("clue.notes.body", "Notas de ruta Hermosillo–Obregón: entrevistar testigos en zona sur, llevar videocámara cargada y grabadora de respaldo.")
             };
 
             var so = new SerializedObject(table);
@@ -294,26 +334,24 @@ namespace MUUKIA.BuildTools
                 s.FindPropertyRelative("setFlagKey").stringValue = flagKey;
             }
 
-            // 15 pasos exactos del guion canon
+            // Guion literal canon §4 (SCRIPT_MONTAJE_CH01.md) con pausa de silencio y audio ducking
             AddLine("speaker.mama", "dlg.ch01.s1.01", 1.2f);
-            AddLine("speaker.gustavo", "dlg.ch01.s1.02", 1.4f);
-            AddLine("speaker.mama", "dlg.ch01.s1.03", 0.8f);
-            AddLine("speaker.gustavo", "dlg.ch01.s1.04", 1.2f);
-            AddAction("mother_look_down");
-            AddLine("speaker.mama", "dlg.ch01.s1.05", 1.4f);
-            AddAction("gustavo_step_stop", 0.8f);
-            AddLine("speaker.gustavo", "dlg.ch01.s1.06", 1.4f);
-            AddLine("speaker.mama", "dlg.ch01.s1.07", 1.0f);
-            AddPause(2.5f); // Paso 8: Silencio largo (~2.5s)
-            AddWait("meds_wait", "ch01_s1_meds_arranged"); // Paso 9: Espera a interacción medicamentos
-            AddLine("speaker.gustavo", "dlg.ch01.s1.10", 1.4f);
+            AddLine("speaker.gustavo", "dlg.ch01.s1.02", 1.5f);
+            AddLine("speaker.mama", "dlg.ch01.s1.03", 1.1f);
+            AddLine("speaker.gustavo", "dlg.ch01.s1.04", 1.4f);
+            AddWait("meds_wait", "ch01_s1_meds_arranged");
+            AddLine("speaker.gustavo", "dlg.ch01.s1.10", 1.5f);
             AddLine("speaker.mama", "dlg.ch01.s1.11", 1.0f);
             AddLine("speaker.gustavo", "dlg.ch01.s1.12", 1.2f);
-            AddAction("mother_smile", 1.5f);
-            AddLine("speaker.mama", "dlg.ch01.s1.13", 1.8f);
-            AddPause(3.0f); // Paso 14: Silencio largo (~3s)
+            AddAction("mother_look_down");
+            AddLine("speaker.mama", "dlg.ch01.s1.13", 1.6f);
+            AddAction("gustavo_step_stop", 0.8f);
+            AddLine("speaker.gustavo", "dlg.ch01.s1.14", 1.5f);
+            AddAction("audio_duck_silence", 0.05f);
+            AddPause(2.5f);
             AddFlag("gustavo_silencio_papa");
             AddLine("speaker.gustavo", "dlg.ch01.s1.15", 2.0f);
+            AddAction("audio_restore_silence", 0.05f);
 
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(seq);

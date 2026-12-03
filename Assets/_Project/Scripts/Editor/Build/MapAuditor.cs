@@ -120,9 +120,9 @@ namespace MUUKIA.BuildTools
         {
             string n = root.name;
             if (n.StartsWith("WallDoor") || n.StartsWith("WallWin") || n.StartsWith("Lights_Rig")
-                || n.StartsWith("Mother_Walk") || n.StartsWith("PF_VFX") || n.Contains("DoorFrame")
-                || n.Contains("WindowBlinds") || n.Contains("Rug") || n.Contains("CeilingBulb")
-                || n.Contains("Chair") && root.GetComponentInParent<MotherNPC>() != null)
+                || n.StartsWith("Mother_Walk") || n.StartsWith("PF_VFX") || n.StartsWith("Visual_")
+                || n.Contains("DoorFrame") || n.Contains("WindowBlinds") || n.Contains("Rug")
+                || n.Contains("CeilingBulb") || (n.Contains("Chair") && root.GetComponentInParent<MotherNPC>() != null))
             {
                 return;
             }
@@ -367,7 +367,7 @@ namespace MUUKIA.BuildTools
             for (int i = 0; i < all.Length; i++)
             {
                 string tn = all[i].GetType().Name;
-                if (tn != "PackableItemInteractable" && tn != "MedicineTableInteractable" && tn != "MotherNPC" && tn != "CarExitInteractable" && tn != "ClueInteractable")
+                if (tn != "PackableItemInteractable" && tn != "MedicineTableInteractable" && tn != "MotherNPC" && tn != "CarExitInteractable" && tn != "ClueInteractable" && tn != "KeysInteractable")
                     continue;
                 count++;
                 Collider c = all[i].GetComponent<Collider>();
@@ -463,24 +463,16 @@ namespace MUUKIA.BuildTools
         private static Bounds ComputeWorldBounds(GameObject go)
         {
             Renderer[] rends = go.GetComponentsInChildren<Renderer>(true);
-            Bounds b = default;
-            bool has = false;
+            Bounds b = default; bool has = false;
             for (int i = 0; i < rends.Length; i++)
             {
                 if (rends[i] is ParticleSystemRenderer) continue;
-                if (!has) { b = rends[i].bounds; has = true; }
-                else b.Encapsulate(rends[i].bounds);
+                if (!has) { b = rends[i].bounds; has = true; } else b.Encapsulate(rends[i].bounds);
             }
             return b;
         }
 
-        private static bool IsFloatingExempt(string name)
-        {
-            for (int i = 0; i < IgnoredFloatingPrefixes.Length; i++)
-                if (name.StartsWith(IgnoredFloatingPrefixes[i], StringComparison.Ordinal)) return true;
-            return false;
-        }
-
+        private static bool IsFloatingExempt(string name) { if (name.StartsWith("Visual_", StringComparison.Ordinal)) return true; for (int i = 0; i < IgnoredFloatingPrefixes.Length; i++) if (name.StartsWith(IgnoredFloatingPrefixes[i], StringComparison.Ordinal)) return true; return false; }
         private static Vector2Int ToCell(Vector3 p, float step) => new Vector2Int(Mathf.RoundToInt(p.x / step), Mathf.RoundToInt(p.z / step));
         private static Vector3 ToWorld(Vector2Int c, float step) => new Vector3(c.x * step, 0f, c.y * step);
 
@@ -488,18 +480,14 @@ namespace MUUKIA.BuildTools
         {
             BuildReflect.EnsureDir("Assets/_Project/Docs");
             var sb = new StringBuilder();
-            sb.AppendLine("# MUUKIA — Auditoría Espacial y Geométrica de `CH01_01_Home`");
-            sb.AppendLine();
+            sb.AppendLine("# MUUKIA — Auditoría Espacial y Geométrica de `CH01_01_Home`\n");
             sb.AppendLine($"- **Fecha de ejecución en Editor:** `{DateTime.Now:yyyy-MM-dd HH:mm:ss}`");
-            sb.AppendLine($"- **Estado:** {(findings.Count == 0 ? "PASS (0 hallazgos críticos)" : $"FAIL ({findings.Count} hallazgos críticos)")}");
-            sb.AppendLine();
+            sb.AppendLine($"- **Estado:** {(findings.Count == 0 ? "PASS (0 hallazgos críticos)" : $"FAIL ({findings.Count} hallazgos críticos)")}\n");
             sb.AppendLine("## Métricas de Auditoría en Escena");
             foreach (string line in info) sb.AppendLine("- " + line);
-            sb.AppendLine();
-            sb.AppendLine("## Hallazgos Críticos");
+            sb.AppendLine("\n## Hallazgos Críticos");
             if (findings.Count == 0) sb.AppendLine("- Ninguno (0).");
             else foreach (string f in findings) sb.AppendLine("- " + f);
-
             File.WriteAllText(ReportPath, sb.ToString(), new UTF8Encoding(false));
         }
     }

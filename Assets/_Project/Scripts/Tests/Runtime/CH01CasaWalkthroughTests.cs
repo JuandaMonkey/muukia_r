@@ -85,7 +85,11 @@ namespace MUUKIA.Tests.PlayMode
             Assert.IsTrue(flags.HasFlag("gustavo_silencio_papa"), "El silencio de 3s tras mención del papá debe setear gustavo_silencio_papa.");
             Assert.IsTrue(flags.HasFlag("ch01_s1_ready_car"), "Debe habilitarse salida al auto tras línea final.");
 
-            // 5. Interactuar con el sedán -> verificar guardado SaveSystem.HasSave()
+            // 5. Tomar llaves y luego interactuar con el sedán -> verificar guardado SaveSystem.HasSave()
+            var keys = Object.FindAnyObjectByType<KeysInteractable>();
+            if (keys != null) keys.Interact(player.gameObject);
+            yield return null;
+
             var car = Object.FindAnyObjectByType<CarExitInteractable>();
             Assert.NotNull(car);
             car.Interact(player.gameObject);

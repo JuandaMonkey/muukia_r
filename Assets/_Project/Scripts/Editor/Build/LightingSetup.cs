@@ -94,35 +94,39 @@ namespace MUUKIA.BuildTools
             ScriptableObject flickerProfile,
             AudioClip buzzClip)
         {
-            Material skyMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Materials/M_Sky_SonoraMorning.mat");
+            Material skyMat = CreateDaylightSkyMat();
             if (skyMat != null) RenderSettings.skybox = skyMat;
             if (sunLight != null) RenderSettings.sun = sunLight;
 
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.11f, 0.10f, 0.085f);
-            RenderSettings.ambientEquatorColor = new Color(0.06f, 0.055f, 0.048f);
-            RenderSettings.ambientGroundColor = new Color(0.028f, 0.024f, 0.020f);
+            RenderSettings.ambientSkyColor = new Color(0.56f, 0.54f, 0.50f);
+            RenderSettings.ambientEquatorColor = new Color(0.42f, 0.39f, 0.35f);
+            RenderSettings.ambientGroundColor = new Color(0.28f, 0.25f, 0.22f);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.24f, 0.21f, 0.19f);
-            RenderSettings.fogDensity = 0.011f;
+            RenderSettings.fogColor = new Color(0.54f, 0.47f, 0.39f);
+            RenderSettings.fogDensity = 0.0038f;
 
+            bool hasGpu = SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
             if (sunLight != null)
             {
                 sunLight.type = LightType.Directional;
-                sunLight.color = new Color(1.00f, 0.80f, 0.56f);
-                sunLight.intensity = 2.85f;
+                sunLight.color = new Color(1.00f, 0.89f, 0.72f);
+                sunLight.intensity = 3.25f;
                 sunLight.shadows = LightShadows.Soft;
-                sunLight.shadowStrength = 0.90f;
+                sunLight.shadowStrength = 0.74f;
                 sunLight.shadowBias = 0.025f;
                 sunLight.shadowNormalBias = 0.35f;
+                sunLight.lightmapBakeType = LightmapBakeType.Realtime;
             }
 
             if (fillLights != null)
             {
                 for (int i = 0; i < fillLights.Length; i++)
                 {
-                    if (fillLights[i] != null) fillLights[i].shadows = LightShadows.None;
+                    if (fillLights[i] == null) continue;
+                    fillLights[i].shadows = LightShadows.None;
+                    fillLights[i].lightmapBakeType = LightmapBakeType.Realtime;
                 }
             }
 
@@ -146,11 +150,11 @@ namespace MUUKIA.BuildTools
                 name: "Volume_CH01_Casa",
                 useDof: false,
                 dofFocusDist: 6.0f,
-                grainIntensity: 0.22f,
-                vignetteIntensity: 0.30f,
-                bloomIntensity: 0.22f);
+                grainIntensity: 0.26f,
+                vignetteIntensity: 0.34f,
+                bloomIntensity: 0.22f,
+                postExposure: 0.22f);
 
-            BuildHouseLightProbes();
             BuildRoomReflectionProbe("RP_Sala", new Vector3(2.25f, 1.35f, 2.1f), new Vector3(4.5f, 2.7f, 4.2f));
             BuildRoomReflectionProbe("RP_Comedor", new Vector3(6.0f, 1.35f, 2.1f), new Vector3(3.0f, 2.7f, 4.2f));
             BuildRoomReflectionProbe("RP_Cocina", new Vector3(9.25f, 1.35f, 2.1f), new Vector3(3.5f, 2.7f, 4.2f));
@@ -159,7 +163,8 @@ namespace MUUKIA.BuildTools
             BuildRoomReflectionProbe("RP_RecamaraMama", new Vector3(7.8f, 1.35f, 7.0f), new Vector3(3.6f, 2.7f, 3.2f));
             BuildRoomReflectionProbe("RP_Patio", new Vector3(15.5f, 1.5f, 4.3f), new Vector3(9.2f, 3.2f, 8.6f));
 
-            ApplyLightingSettings();
+            ApplyLightingSettings(enableBakedGi: false);
+            if (hasGpu) BuildHouseLightProbes();
         }
 
         private static bool IsMaterialPropertyBlockCompatible(Renderer renderer)
@@ -171,7 +176,7 @@ namespace MUUKIA.BuildTools
 
         private static void CreateVolume(
             string profilePath, string name, bool useDof, float dofFocusDist,
-            float grainIntensity, float vignetteIntensity, float bloomIntensity)
+            float grainIntensity, float vignetteIntensity, float bloomIntensity, float postExposure = 0.05f)
         {
             BuildReflect.EnsureDir(VolumeDir);
             VolumeProfile profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(profilePath);
@@ -197,12 +202,12 @@ namespace MUUKIA.BuildTools
             tm.mode.overrideState = true; tm.mode.value = TonemappingMode.ACES;
 
             var ca = EnsureOverride<ColorAdjustments>();
-            ca.postExposure.overrideState = true; ca.postExposure.value = 0.05f;
+            ca.postExposure.overrideState = true; ca.postExposure.value = postExposure;
             ca.contrast.overrideState = true; ca.contrast.value = 14f;
             ca.saturation.overrideState = true; ca.saturation.value = -14f;
 
             var lgg = EnsureOverride<LiftGammaGain>();
-            lgg.lift.overrideState = true; lgg.lift.value = new Vector4(-0.02f, -0.015f, 0.01f, -0.02f);
+            lgg.lift.overrideState = true; lgg.lift.value = Vector4.zero;
 
             var bloom = EnsureOverride<Bloom>();
             bloom.threshold.overrideState = true; bloom.threshold.value = 1.05f;
@@ -258,7 +263,7 @@ namespace MUUKIA.BuildTools
             rp.intensity = 0.55f;
         }
 
-        private static void ApplyLightingSettings()
+        private static void ApplyLightingSettings(bool enableBakedGi = true)
         {
             BuildReflect.EnsureDir("Assets/_Project/Settings");
             LightingSettings ls = AssetDatabase.LoadAssetAtPath<LightingSettings>(LightingSettingsPath);
@@ -271,11 +276,44 @@ namespace MUUKIA.BuildTools
             ls.autoGenerate = false;
 #pragma warning restore CS0618
             ls.realtimeGI = false;
-            ls.bakedGI = true;
-            ls.lightmapResolution = 12f;
+            ls.bakedGI = enableBakedGi;
+            ls.lightmapResolution = 8f;
+            ls.directSampleCount = 12;
+            ls.indirectSampleCount = 48;
+            ls.maxBounces = 2;
             ls.ao = true;
             EditorUtility.SetDirty(ls);
             Lightmapping.lightingSettings = ls;
+        }
+
+        public static Material CreateDaylightSkyMat()
+        {
+            const string path = "Assets/_Project/Art/Materials/M_Sky_SonoraDaylight.mat";
+            Material src = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Materials/M_Sky_SonoraMorning.mat");
+            Shader s = src != null ? src.shader : Shader.Find("MUUKIA/Env/SonoraSky");
+            if (s == null) return src;
+            Material mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null) { mat = new Material(s); AssetDatabase.CreateAsset(mat, path); }
+            else if (mat.shader != s) mat.shader = s;
+            mat.SetColor("_ZenithColor", new Color(0.26f, 0.42f, 0.58f, 1f));
+            mat.SetColor("_MidSkyColor", new Color(0.50f, 0.58f, 0.62f, 1f));
+            mat.SetColor("_HorizonColor", new Color(0.84f, 0.70f, 0.52f, 1f));
+            mat.SetColor("_FogMatchColor", new Color(0.54f, 0.47f, 0.39f, 1f));
+            mat.SetColor("_GroundColor", new Color(0.32f, 0.26f, 0.20f, 1f));
+            mat.SetColor("_SunTint", new Color(1.00f, 0.88f, 0.66f, 1f));
+            mat.SetFloat("_SunGlowStrength", 1.15f);
+            mat.SetFloat("_CloudCoverage", 0.32f);
+            mat.SetFloat("_Exposure", 1.18f);
+            EditorUtility.SetDirty(mat);
+            return mat;
+        }
+
+        public static bool BakeCurrentScene()
+        {
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return false;
+            ApplyLightingSettings(enableBakedGi: true);
+            if (!Lightmapping.isRunning) return Lightmapping.Bake();
+            return false;
         }
     }
 }

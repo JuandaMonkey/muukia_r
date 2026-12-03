@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SO_Decay_CasaInterior
   m_EditorClassIdentifier: MUUKIA.Art.Runtime::MUUKIA.DecayProfileSO
   profileId: Casa_Interior
-  targetDecayLevel: 0.14
+  targetDecayLevel: 0.04
   transitionSpeed: 0.35
   dirtCurve:
     serializedVersion: 2
@@ -39,7 +39,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  dirtMaxBoost: 0.55
+  dirtMaxBoost: 0.08
   wetnessCurve:
     serializedVersion: 2
     m_Curve:
@@ -73,7 +73,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  wetnessMaxBoost: 0.12
+  wetnessMaxBoost: 0.02
   rustCurve:
     serializedVersion: 2
     m_Curve:
@@ -107,7 +107,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  rustMaxBoost: 0.25
+  rustMaxBoost: 0.02
   moldCurve:
     serializedVersion: 2
     m_Curve:
@@ -141,7 +141,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  moldMaxBoost: 0.18
+  moldMaxBoost: 0.02
   bloodCurve:
     serializedVersion: 2
     m_Curve:
@@ -177,4 +177,4 @@ MonoBehaviour:
     m_RotationOrder: 4
   bloodMaxBoost: 0
   sicklyTintColor: {r: 0.71, g: 0.75, b: 0.61, a: 1}
-  sicklyTintStrength: 0.12
+  sicklyTintStrength: 0.04

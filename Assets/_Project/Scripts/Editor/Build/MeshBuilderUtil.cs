@@ -204,8 +204,8 @@ namespace MUUKIA.BuildTools
                 }
             }
 
-            AddCap(start, count, true);
-            AddCap(start + (xSlices.Length - 1) * count, count, false);
+            AddCap(start, count, false);
+            AddCap(start + (xSlices.Length - 1) * count, count, true);
         }
 
         private void AddCap(int baseIdx, int count, bool flip)
@@ -237,6 +237,25 @@ namespace MUUKIA.BuildTools
             m.RecalculateBounds();
             if (generateLightmapUv) Unwrapping.GenerateSecondaryUVSet(m);
             return m;
+        }
+
+        public static Mesh PersistMeshAsset(string assetPath, Mesh source)
+        {
+            string dir = System.IO.Path.GetDirectoryName(assetPath)?.Replace('\\', '/');
+            if (!string.IsNullOrEmpty(dir)) BuildReflect.EnsureDir(dir);
+            source.name = System.IO.Path.GetFileNameWithoutExtension(assetPath);
+            Mesh existing = AssetDatabase.LoadAssetAtPath<Mesh>(assetPath);
+            if (existing != null)
+            {
+                EditorUtility.CopySerialized(source, existing);
+                existing.name = source.name;
+                UnityEngine.Object.DestroyImmediate(source);
+                EditorUtility.SetDirty(existing);
+                return existing;
+            }
+            AssetDatabase.CreateAsset(source, assetPath);
+            EditorUtility.SetDirty(source);
+            return source;
         }
     }
 }

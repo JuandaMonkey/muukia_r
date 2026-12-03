@@ -104,8 +104,8 @@ namespace MUUKIA.BuildTools
                 HeroCamcorderLod0 = Save(MeshPropsDir + "/MESH_Hero_Camcorder_LOD0.asset", forceRegenerate, () => BuildCamcorder(highDetail: true)),
                 HeroCamcorderLod1 = Save(MeshPropsDir + "/MESH_Hero_Camcorder_LOD1.asset", forceRegenerate, () => BuildCamcorder(highDetail: false)),
 
-                SedanBodyLod0 = Save(MeshVehDir + "/MESH_Sedan_LOD0.asset", forceRegenerate, () => BuildSedanBody(4)),
-                SedanBodyLod1 = Save(MeshVehDir + "/MESH_Sedan_LOD1.asset", forceRegenerate, () => BuildSedanBody(2)),
+                SedanBodyLod0 = Save(MeshVehDir + "/MESH_Sedan_LOD0.asset", true, () => BuildSedanBody(4)),
+                SedanBodyLod1 = Save(MeshVehDir + "/MESH_Sedan_LOD1.asset", true, () => BuildSedanBody(2)),
                 SedanWheel = Save(MeshVehDir + "/MESH_Sedan_Wheel.asset", forceRegenerate, BuildWheel),
                 MesquiteTrunk = Save(MeshPropsDir + "/MESH_Mesquite_Trunk.asset", forceRegenerate, BuildMesquiteTrunk),
                 MesquiteCanopy = Save(MeshPropsDir + "/MESH_Mesquite_Canopy.asset", forceRegenerate, BuildMesquiteCanopy),

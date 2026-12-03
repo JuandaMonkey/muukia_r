@@ -101,10 +101,10 @@ namespace MUUKIA.Tests.PlayMode
             Assert.NotNull(steps);
             Assert.GreaterOrEqual(steps.Count, 17, "La secuencia canon debe contener todos los pasos de líneas, acciones, pausas, espera y flag.");
 
-            // Verificar TextLookup resuelve el diálogo literal "¿En Obregón?" (paso índice 2)
+            // Verificar TextLookup resuelve el diálogo literal §4 (paso índice 2)
             TextTableSO tbl = GetFieldOrProp(dlgSeq, "textTable") as TextTableSO;
             string line3Key = (string)GetFieldOrProp(steps[2], "textKey");
-            Assert.AreEqual("¿En Obregón?", TextLookup.Resolve(line3Key, tbl));
+            Assert.AreEqual("No me gusta que te vayas.", TextLookup.Resolve(line3Key, tbl));
 
             // 4. Verificar DialogueManager + Objectives + Director activo
             Type dlgMgrType = FindRuntimeType("MUUKIA.DialogueManager");

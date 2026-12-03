@@ -229,8 +229,8 @@ namespace MUUKIA.BuildTools
             new ShotSpec("Dining_Mother", new Vector3(4.60f, AdultEyeY, 3.60f), new Vector3(6.00f, 1.05f, 1.75f)),
             new ShotSpec("Kitchen", new Vector3(7.80f, AdultEyeY, 3.40f), new Vector3(9.60f, 1.15f, 0.80f)),
             new ShotSpec("Patio_Sedan", new Vector3(11.60f, AdultEyeY, 4.60f), new Vector3(15.50f, 1.15f, 3.00f)),
-            new ShotSpec("Exterior_Front", new Vector3(6.00f, AdultEyeY, -5.50f), new Vector3(5.50f, 1.50f, 0.00f)),
-            new ShotSpec("Exterior_Horizon", new Vector3(14.50f, AdultEyeY, 7.20f), new Vector3(22.00f, 1.40f, 12.00f))
+            new ShotSpec("Exterior_Front", new Vector3(6.00f, AdultEyeY, -6.20f), new Vector3(7.00f, 1.50f, 1.00f)),
+            new ShotSpec("Exterior_Horizon", new Vector3(21.40f, AdultEyeY, -0.80f), new Vector3(31.50f, 1.80f, 9.00f))
         };
 
         private static ShotSpec[] GetClinicShots() => new[]
