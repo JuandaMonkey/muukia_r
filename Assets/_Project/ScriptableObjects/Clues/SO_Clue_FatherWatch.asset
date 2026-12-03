@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfe578ccb99543b4f817ee701bda87cd, type: 3}
+  m_Name: SO_Clue_FatherWatch
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.ClueDefinitionSO
+  clueId: clue_father_watch
+  clueType: 0
+  countsTowardCompletion: 1
+  textTable: {fileID: 11400000, guid: 6f9e743d670b6cd4b93c8a94850dc72f, type: 2}
+  titleKey: clue.watch.title
+  dateOrLocationKey: clue.watch.date
+  contentKey: clue.watch.body
+  promptKey: ui.prompt.examine_watch
+  visualSprite: {fileID: 0}
+  audioClip: {fileID: 0}
+  flagOnDiscover: 
+  objectiveToActivate: {fileID: 0}
+  objectiveToComplete: {fileID: 0}

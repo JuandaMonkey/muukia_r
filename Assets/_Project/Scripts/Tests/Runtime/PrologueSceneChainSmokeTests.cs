@@ -1,0 +1,127 @@
+using System.Collections;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using MUUKIA;
+
+namespace MUUKIA.Tests.PlayMode
+{
+    /// <summary>
+    /// Integración básica del recorrido lineal en el orden de Build Settings:
+    /// Menú, tres escenas del Prólogo y entrega a CH01_Casa.
+    /// </summary>
+    public sealed class PrologueSceneChainSmokeTests
+    {
+        [UnityTest]
+        public IEnumerator MainMenuToPrologueAndChapter1_ScenesLoadWithTheirDirectors()
+        {
+            string[] scenes = { "MainMenu", "PR01_Casa", "PR02_Autobus", "PR03_Restos", "CH01_Casa" };
+            foreach (string sceneName in scenes)
+            {
+                Assert.IsTrue(Application.CanStreamedLevelBeLoaded(sceneName),
+                    $"{sceneName} debe existir y estar habilitada en Build Settings.");
+                if (SceneManager.GetActiveScene().name != sceneName)
+                {
+                    AsyncOperation load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
+                    while (!load.isDone) yield return null;
+                    yield return null;
+                }
+                Assert.AreEqual(sceneName, SceneManager.GetActiveScene().name);
+
+                switch (sceneName)
+                {
+                    case "PR01_Casa":
+                        PrologueScene1Director director = Object.FindAnyObjectByType<PrologueScene1Director>();
+                        Assert.NotNull(director, "Falta el director de PR01.");
+                        Assert.NotNull(GameFlowManager.Instance, "PR01 debe iniciar GameFlowManager.");
+                        Assert.AreEqual(PrologueState.Scene1_PrepareMirror, GameFlowManager.Instance.CurrentState);
+                        DoorLock exitLock = Object.FindAnyObjectByType<DoorLock>();
+                        Assert.NotNull(exitLock, "PR01 debe tener el bloqueador de salida.");
+                        Assert.IsTrue(exitLock.IsLocked, "La puerta debe seguir bloqueada hasta completar los beats de espejo y despedida.");
+                        GameObject player = GameObject.FindGameObjectWithTag("Player");
+                        Assert.NotNull(player);
+
+                        PrologueMirrorInteractable mirror = Object.FindAnyObjectByType<PrologueMirrorInteractable>();
+                        Assert.NotNull(mirror, "Falta el espejo interactuable de PR01.");
+                        mirror.Interact(player);
+                        Assert.IsTrue(InventoryFlags.HasMirror);
+                        yield return InteractPromptedNpc(player);
+                        yield return AdvancePrologueUntil(PrologueState.Scene1_GiveMirrorToSofi);
+                        yield return InteractPromptedNpc(player);
+                        yield return AdvancePrologueUntil(PrologueState.Scene1_MotherFarewell);
+                        yield return InteractPromptedNpc(player);
+                        yield return AdvancePrologueUntil(PrologueState.Scene1_BoardBus);
+                        Assert.IsTrue(InventoryFlags.MirrorGivenToSofi);
+                        Assert.IsFalse(exitLock.IsLocked, "La puerta debe desbloquearse al concluir la despedida con los flags requeridos.");
+
+                        director.TryBoardBusExit();
+                        float transitionDeadline = Time.realtimeSinceStartup + 5f;
+                        while (SceneManager.GetActiveScene().name != "PR02_Autobus" && Time.realtimeSinceStartup < transitionDeadline)
+                            yield return null;
+                        Assert.AreEqual("PR02_Autobus", SceneManager.GetActiveScene().name,
+                            "Completar el gate de PR01 debe llevar a la secuencia del autobús.");
+                        break;
+                    case "PR02_Autobus":
+                        Assert.NotNull(Object.FindAnyObjectByType<PrologueBusSequenceController>(), "Falta la secuencia del autobús.");
+                        Assert.AreEqual(PrologueState.Scene2_BusRide, GameFlowManager.Instance.CurrentState);
+                        float busDeadline = Time.realtimeSinceStartup + 35f;
+                        while (SceneManager.GetActiveScene().name != "PR03_Restos" && Time.realtimeSinceStartup < busDeadline)
+                            yield return null;
+                        Assert.AreEqual("PR03_Restos", SceneManager.GetActiveScene().name,
+                            "La secuencia completa del autobús debe entregar a PR03.");
+                        break;
+                    case "PR03_Restos":
+                        PrologueWreckDirector wreck = Object.FindAnyObjectByType<PrologueWreckDirector>();
+                        Assert.NotNull(wreck, "Falta el director de los restos.");
+                        Assert.AreEqual(PrologueState.Scene3_WakeUpInWreck, GameFlowManager.Instance.CurrentState);
+                        float wakeDeadline = Time.realtimeSinceStartup + 8f;
+                        while (GameFlowManager.Instance.CurrentState != PrologueState.Scene3_NavigateWreck
+                               && Time.realtimeSinceStartup < wakeDeadline)
+                            yield return null;
+                        Assert.AreEqual(PrologueState.Scene3_NavigateWreck, GameFlowManager.Instance.CurrentState);
+                        wreck.NotifyObstacle2Cleared();
+                        wreck.TriggerDancerEncounter();
+                        float endDeadline = Time.realtimeSinceStartup + 10f;
+                        while (SceneManager.GetActiveScene().name != "CH01_Casa" && Time.realtimeSinceStartup < endDeadline)
+                            yield return null;
+                        Assert.AreEqual("CH01_Casa", SceneManager.GetActiveScene().name,
+                            "El encuentro final de PR03 debe cerrar el Prólogo y entregar a CH01.");
+                        Assert.IsTrue(InventoryFlags.HasFlag(PrologueMetrics.FlagPrologueCompleted));
+                        Assert.IsTrue(InventoryFlags.HasMirror);
+                        Assert.IsTrue(InventoryFlags.MirrorGivenToSofi);
+                        break;
+                    case "CH01_Casa":
+                        Assert.NotNull(Object.FindAnyObjectByType<PlayerMovement>(), "Falta Gustavo en la entrega del Prólogo a CH01.");
+                        break;
+                }
+            }
+        }
+
+        private static IEnumerator InteractPromptedNpc(GameObject player)
+        {
+            PrologueNpcInteractable[] npcs = Object.FindObjectsByType<PrologueNpcInteractable>(FindObjectsInactive.Include);
+            for (int i = 0; i < npcs.Length; i++)
+            {
+                if (string.IsNullOrEmpty(npcs[i].GetInteractionPrompt())) continue;
+                npcs[i].Interact(player);
+                yield break;
+            }
+            Assert.Fail("PR01 no presenta una interacción de Mamá o Sofi para el estado narrativo actual.");
+        }
+
+        private static IEnumerator AdvancePrologueUntil(PrologueState target)
+        {
+            float deadline = Time.realtimeSinceStartup + 10f;
+            while (GameFlowManager.Instance != null && GameFlowManager.Instance.CurrentState != target
+                   && Time.realtimeSinceStartup < deadline)
+            {
+                DialogueManager.Instance?.RequestSkipOrAdvance();
+                yield return null;
+            }
+            Assert.NotNull(GameFlowManager.Instance);
+            Assert.AreEqual(target, GameFlowManager.Instance.CurrentState,
+                $"El Prólogo debe alcanzar el estado {target} siguiendo su diálogo.");
+        }
+    }
+}

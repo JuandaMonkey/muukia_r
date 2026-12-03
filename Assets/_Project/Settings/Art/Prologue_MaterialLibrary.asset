@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7255f32e35bc8e478520d77a871bd41, type: 3}
+  m_Name: Prologue_MaterialLibrary
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.PrologueMaterialLibrarySO
+  brickAdobePlaster: {fileID: 2100000, guid: 4e9290f3e4741354db2e98d3da771136, type: 2}
+  tileFloor: {fileID: 2100000, guid: 963761ef04b67064cbdc4bfe41f56bb7, type: 2}
+  woodDarkWorn: {fileID: 2100000, guid: a4a8e3fa7d3e6be4cb9266fbe138f150, type: 2}
+  paintedMetalRust: {fileID: 2100000, guid: 7e49368683975684aa95f054dd02ace1, type: 2}
+  busVinylSeat: {fileID: 2100000, guid: 31d578c0fe84a0147b5762cab6b9ca2b, type: 2}
+  busRubberFloor: {fileID: 2100000, guid: 476f277b4e550d948b95e4edd1e7e272, type: 2}
+  asphaltRoad: {fileID: 2100000, guid: 10d8a3584212bb442bbbd1e06573c5da, type: 2}
+  sonoraDirtStone: {fileID: 2100000, guid: 5d92a1752d945f34ab3ac377d32a4494, type: 2}
+  gasStationSheet: {fileID: 2100000, guid: 6564c3ec565366c4894b091e2881f33d, type: 2}
+  pedestalConcrete: {fileID: 2100000, guid: 661dd56659dabae49a2ae5e7b278dd9e, type: 2}
+  yaquiStatueStone: {fileID: 2100000, guid: 5134c5d61cad24346acad30d39a04719, type: 2}
+  fabricCanvas: {fileID: 2100000, guid: b0be3188ee40134448e01d658722422a, type: 2}
+  yaquiCeremonialCloth: {fileID: 2100000, guid: 00242823f84eca4469ea7bcdc278c533, type: 2}
+  brickAdobePlasterDamaged: {fileID: 2100000, guid: b15234c3ccc878245b859bffd1c0c595, type: 2}
+  tileFloorDamaged: {fileID: 2100000, guid: c298cb7386a7ba9438de581f84fa0ee2, type: 2}
+  woodDarkWornDamaged: {fileID: 2100000, guid: fc620bffaf230d24d935b600f3222602, type: 2}
+  paintedMetalRustDamaged: {fileID: 2100000, guid: 8b676489e00c74e42aaa6c271f1ccfeb, type: 2}
+  busVinylSeatDamaged: {fileID: 2100000, guid: 6e6d9f62825788e499f0b14fdb727b59, type: 2}
+  busRubberFloorDamaged: {fileID: 2100000, guid: 8573f6a205591004db601b85af5324a3, type: 2}
+  asphaltRoadDamaged: {fileID: 2100000, guid: d279b06e7e2925b44bbf1029c58a7540, type: 2}
+  sonoraDirtStoneDamaged: {fileID: 2100000, guid: f26ac9e37b974b745b7109e214058e47, type: 2}
+  gasStationSheetDamaged: {fileID: 2100000, guid: 67f3d0f7929a4d3438409a39a64055d5, type: 2}
+  pedestalConcreteDamaged: {fileID: 2100000, guid: 3ec5a1f72c3f7d645a28aabbd00af802, type: 2}
+  yaquiStatueStoneDamaged: {fileID: 2100000, guid: 4885c124bb3461940964b3a6f20f756e, type: 2}
+  fabricCanvasDamaged: {fileID: 2100000, guid: 462377f381e62874a9f7034cc7de6224, type: 2}
+  yaquiCeremonialClothDamaged: {fileID: 2100000, guid: dc8e4a632b60e9d4484ae0744d70b553, type: 2}
+  glassClean: {fileID: 2100000, guid: 82fb3f381cbf83b48b18ff3443e676a0, type: 2}
+  glassDirty: {fileID: 2100000, guid: 18afb4ef10d0b7d499f66117ca231bf4, type: 2}
+  glassShattered: {fileID: 2100000, guid: ce5105b6ebfdc254f95b5a1c12899dea, type: 2}
+  mirrorReflective: {fileID: 2100000, guid: 4756874aec55ffa44830a391207fb145, type: 2}
+  dryOilStain: {fileID: 2100000, guid: b516bac264c83404a88d511ceb82bd16, type: 2}
+  dancerRedEyesEmissive: {fileID: 2100000, guid: e74e25f52ac3b1a41902f003ed3d72df, type: 2}

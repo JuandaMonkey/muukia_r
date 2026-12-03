@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5464223f0122f3d438988ca3798c467c, type: 3}
+  m_Name: SO_Dialogue_CH01_S1_Part2
+  m_EditorClassIdentifier: Assembly-CSharp::MUUKIA.DialogueSequenceAsset
+  sequenceId: ch01_s1_part2
+  textTable: {fileID: 11400000, guid: 0ff2837a3b1964c49b880dceb4373b30, type: 2}
+  lines:
+  - speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.08
+    speakerName: GUSTAVO
+    text: "Mira. Aqu\xED te dej\xE9 lo que necesitas. Las pastillas de la ma\xF1ana y las de la noche. No te las vayas a saltar."
+    voiceAudioClip: {fileID: 0}
+    typewriterSpeed: 0.03
+    isOffscreen: 0
+    autoAdvance: 0
+    autoAdvanceDelay: 0
+    pauseAfterLine: 0
+    beatCueId: 
+    setFlagOnComplete: 
+  - speakerKey: speaker.mother
+    textKey: dlg.ch01.s1.09
+    speakerName: "MAM\xC1"
+    text: "No soy una ni\xF1a, Gustavo."
+    voiceAudioClip: {fileID: 0}
+    typewriterSpeed: 0.034
+    isOffscreen: 0
+    autoAdvance: 0
+    autoAdvanceDelay: 0
+    pauseAfterLine: 0
+    beatCueId: 
+    setFlagOnComplete: 
+  - speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.10
+    speakerName: GUSTAVO
+    text: "Ya s\xE9, pero luego se te olvidan."
+    voiceAudioClip: {fileID: 0}
+    typewriterSpeed: 0.03
+    isOffscreen: 0
+    autoAdvance: 0
+    autoAdvanceDelay: 0
+    pauseAfterLine: 0
+    beatCueId: mother_smile
+    setFlagOnComplete: 
+  - speakerKey: speaker.mother
+    textKey: dlg.ch01.s1.11
+    speakerName: "MAM\xC1"
+    text: "Eres igualito a tu pap\xE1 cuando te pones as\xED."
+    voiceAudioClip: {fileID: 0}
+    typewriterSpeed: 0.036
+    isOffscreen: 0
+    autoAdvance: 0
+    autoAdvanceDelay: 0
+    pauseAfterLine: 2.8
+    beatCueId: 
+    setFlagOnComplete: ch01_s1_dad_resemblance_silence
+  - speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.12
+    speakerName: GUSTAVO
+    text: "Bueno\u2026 tengo que llevarte a tu cita."
+    voiceAudioClip: {fileID: 0}
+    typewriterSpeed: 0.035
+    isOffscreen: 0
+    autoAdvance: 0
+    autoAdvanceDelay: 0
+    pauseAfterLine: 0
+    beatCueId: 
+    setFlagOnComplete: 

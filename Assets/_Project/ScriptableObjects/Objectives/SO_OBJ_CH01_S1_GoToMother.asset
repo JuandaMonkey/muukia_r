@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8732d13aee91e09409adc5d1699334a7, type: 3}
+  m_Name: SO_OBJ_CH01_S1_GoToMother
+  m_EditorClassIdentifier: Assembly-CSharp::MUUKIA.ObjectiveDefinitionSO
+  objectiveId: ch01_s1_go_to_mother
+  isOptional: 0
+  textTable: {fileID: 11400000, guid: 0ff2837a3b1964c49b880dceb4373b30, type: 2}
+  headerKey: ui.objective.header
+  titleKey: ch01.s1.obj.mother.title
+  descriptionKey: ch01.s1.obj.mother.desc
+  triggersCheckpointOnComplete: 0
+  nextObjective: {fileID: 11400000, guid: 09795c5093975d14eaf4c69a83a42730, type: 2}

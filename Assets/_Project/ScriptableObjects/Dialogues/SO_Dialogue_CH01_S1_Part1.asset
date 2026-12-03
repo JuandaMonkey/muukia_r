@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5464223f0122f3d438988ca3798c467c, type: 3}
+  m_Name: SO_Dialogue_CH01_S1_Part1
+  m_EditorClassIdentifier: Assembly-CSharp::MUUKIA.DialogueSequenceAsset
+  sequenceId: ch01_s1_part1
+  textTable: {fileID: 11400000, guid: 0ff2837a3b1964c49b880dceb4373b30, type: 2}
+  lines:
+  - speakerKey: speaker.mother
+    textKey: dlg.ch01.s1.01
+    speakerName: "MAM\xC1"
+    text: "\xBFCu\xE1ntos d\xEDas vas a estar fuera?"
+    voiceAudioClip: {fileID: 0}
+    typewriterSpeed: 0.032
+    isOffscreen: 0
+    autoAdvance: 0
+    autoAdvanceDelay: 0
+    pauseAfterLine: 0
+    beatCueId: 
+    setFlagOnComplete: 
+  - speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.02
+    speakerName: GUSTAVO
+    text: "No s\xE9, mam\xE1. Depende de c\xF3mo salga el trabajo. Unos tres, cuatro d\xEDas, m\xE1ximo."
+    voiceAudioClip: {fileID: 0}
+    typewriterSpeed: 0.03
+    isOffscreen: 0
+    autoAdvance: 0
+    autoAdvanceDelay: 0
+    pauseAfterLine: 0
+    beatCueId: 
+    setFlagOnComplete: 
+  - speakerKey: speaker.mother
+    textKey: dlg.ch01.s1.03
+    speakerName: "MAM\xC1"
+    text: "\xBFEn Obreg\xF3n?"
+    voiceAudioClip: {fileID: 0}
+    typewriterSpeed: 0.034
+    isOffscreen: 0
+    autoAdvance: 0
+    autoAdvanceDelay: 0
+    pauseAfterLine: 0
+    beatCueId: 
+    setFlagOnComplete: 
+  - speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.04
+    speakerName: GUSTAVO
+    text: "S\xED. Me mandaron a cubrir unas notas."
+    voiceAudioClip: {fileID: 0}
+    typewriterSpeed: 0.03
+    isOffscreen: 0
+    autoAdvance: 0
+    autoAdvanceDelay: 0
+    pauseAfterLine: 0
+    beatCueId: mother_look_down
+    setFlagOnComplete: 
+  - speakerKey: speaker.mother
+    textKey: dlg.ch01.s1.05
+    speakerName: "MAM\xC1"
+    text: No me gusta que te vayas tan lejos.
+    voiceAudioClip: {fileID: 0}
+    typewriterSpeed: 0.036
+    isOffscreen: 0
+    autoAdvance: 0
+    autoAdvanceDelay: 0
+    pauseAfterLine: 0
+    beatCueId: gustavo_step_stop
+    setFlagOnComplete: 
+  - speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.06
+    speakerName: GUSTAVO
+    text: "Ma, est\xE1 a una hora y media. No me voy a otro pa\xEDs."
+    voiceAudioClip: {fileID: 0}
+    typewriterSpeed: 0.03
+    isOffscreen: 0
+    autoAdvance: 0
+    autoAdvanceDelay: 0
+    pauseAfterLine: 0
+    beatCueId: 
+    setFlagOnComplete: 
+  - speakerKey: speaker.mother
+    textKey: dlg.ch01.s1.07
+    speakerName: "MAM\xC1"
+    text: "Ya s\xE9\u2026"
+    voiceAudioClip: {fileID: 0}
+    typewriterSpeed: 0.045
+    isOffscreen: 0
+    autoAdvance: 0
+    autoAdvanceDelay: 0
+    pauseAfterLine: 2.2
+    beatCueId: 
+    setFlagOnComplete: 

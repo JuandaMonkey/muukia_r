@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb2cd370f974404c9ab87562d32e3e2, type: 3}
+  m_Name: SO_TextTable_Prologue
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.TextTableSO
+  entries:
+  - key: ui.objective.header
+    es: OBJETIVO
+    en: 
+  - key: ui.prompt.drop
+    es: Soltar
+    en: 
+  - key: ui.prompt.pickup
+    es: Recoger
+    en: 
+  - key: ui.prompt.interact
+    es: Interactuar
+    en: 
+  - key: ui.prompt.door_open
+    es: Abrir puerta
+    en: 
+  - key: ui.prompt.door_close
+    es: Cerrar puerta
+    en: 
+  - key: ui.prompt.door_locked
+    es: "Desp\xEDdete primero"
+    en: 
+  - key: pr.prompt.take_mirror
+    es: Tomar espejo de mochila
+    en: 
+  - key: pr.prompt.talk_mom
+    es: "Hablar con mam\xE1"
+    en: 
+  - key: pr.prompt.give_mirror_sofi
+    es: Hablar con Sofi
+    en: 
+  - key: pr.prompt.farewell_mom
+    es: "Despedirse de mam\xE1"
+    en: 
+  - key: pr.prompt.push_luggage
+    es: Apartar equipaje
+    en: 
+  - key: pr.s1.blocked_bus
+    es: "Primero prep\xE1rate y desp\xEDdete en casa."
+    en: 
+  - key: pr.s3.hint_crawl
+    es: "Ag\xE1chate [Ctrl] para pasar por debajo"
+    en: 
+  - key: pr.obj.mirror.title
+    es: Prepara tu mochila
+    en: 
+  - key: pr.obj.mirror.desc
+    es: "Toma el espejo port\xE1til de tu mochila."
+    en: 
+  - key: pr.obj.mom.title
+    es: "Ve con mam\xE1"
+    en: 
+  - key: pr.obj.mom.desc
+    es: "Habla con mam\xE1 en la cocina antes de salir."
+    en: 
+  - key: pr.obj.sofi.title
+    es: Busca a Sofi
+    en: 
+  - key: pr.obj.sofi.desc
+    es: Habla con Sofi en la sala.
+    en: 
+  - key: pr.obj.farewell.title
+    es: "Desp\xEDdete de mam\xE1"
+    en: 
+  - key: pr.obj.farewell.desc
+    es: "Habla con mam\xE1 junto a la salida."
+    en: 
+  - key: pr.obj.bus.title
+    es: "Sube al autob\xFAs"
+    en: 
+  - key: pr.obj.bus.desc
+    es: "Sal por la puerta y aborda el autob\xFAs escolar."
+    en: 
+  - key: pr.obj.find_sofi.title
+    es: Busca a Sofi
+    en: 
+  - key: pr.obj.find_sofi.desc
+    es: "Avanza entre los restos y sal del autob\xFAs."
+    en: 
+  - key: speaker.mama
+    es: "MAM\xC1"
+    en: 
+  - key: speaker.sofi
+    es: SOFI
+    en: 
+  - key: speaker.gustavo
+    es: GUSTAVO
+    en: 
+  - key: speaker.ninos
+    es: "NI\xD1OS"
+    en: 
+  - key: pr.dlg.mom_1
+    es: "\xA1Gustavo! No te me separes de tu hermana, \xBFeh?"
+    en: 
+  - key: pr.dlg.gus_1
+    es: "S\xED, mam\xE1."
+    en: 
+  - key: pr.dlg.sofi_1
+    es: "\xA1Ya v\xE1monos! \xA1Nos van a ganar los lugares!"
+    en: 
+  - key: pr.dlg.sofi_2
+    es: "Gus\u2026 creo que me manch\xE9."
+    en: 
+  - key: pr.dlg.gus_2
+    es: Ten, mira. Para que te veas.
+    en: 
+  - key: pr.dlg.sofi_3
+    es: "\xBFMe lo regalas?"
+    en: 
+  - key: pr.dlg.gus_3
+    es: "S\xED. Ya es tuyo."
+    en: 
+  - key: pr.dlg.sofi_4
+    es: "\xA1Gracias!"
+    en: 
+  - key: pr.dlg.mom_2
+    es: Cuida mucho a tu hermanita.
+    en: 
+  - key: pr.dlg.gus_4
+    es: "Siempre, mam\xE1."
+    en: 
+  - key: pr.s2.ambient_laugh
+    es: "(Risas de los ni\xF1os en los asientos delanteros)"
+    en: 
+  - key: pr.s2.ambient_gasstation
+    es: "Mira all\xE1 adelante\u2026 junto a esa gasolinera."
+    en: 
+  - key: pr.s3.wake_sofi
+    es: "\xA1Sofi!"
+    en: 

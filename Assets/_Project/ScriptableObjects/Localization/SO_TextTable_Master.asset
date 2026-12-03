@@ -1,0 +1,252 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb2cd370f974404c9ab87562d32e3e2, type: 3}
+  m_Name: SO_TextTable_Master
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.TextTableSO
+  entries:
+  - key: ch01.s1.location
+    es: "Hermosillo, Sonora \u2014 Ma\xF1ana"
+    en: 
+  - key: ch01.s1.chapter_card
+    es: "Cap\xEDtulo 1: El regreso"
+    en: 
+  - key: ch01.s1.tutorial.camcorder
+    es: "C: C\xE1mara   F: Visi\xF3n nocturna   Rueda: Zoom"
+    en: 
+  - key: ui.menu.title
+    es: MUUKIA
+    en: 
+  - key: ui.menu.new_game
+    es: Nueva partida
+    en: 
+  - key: ui.menu.continue
+    es: Continuar
+    en: 
+  - key: ui.menu.options
+    es: Opciones
+    en: 
+  - key: ui.menu.credits
+    es: "Cr\xE9ditos"
+    en: 
+  - key: ui.menu.quit
+    es: Salir
+    en: 
+  - key: ui.menu.loading_save
+    es: Cargando
+    en: 
+  - key: ui.menu.loading_prologue
+    es: "Cargando Pr\xF3logo..."
+    en: 
+  - key: ui.menu.loading_ch01
+    es: "Cargando Cap\xEDtulo 1..."
+    en: 
+  - key: ui.menu.confirm_overwrite
+    es: "\xBFIniciar nueva partida y sobrescribir el progreso guardado?"
+    en: 
+  - key: ui.menu.credits_body
+    es: "MUUKIA \u2014 Cap\xEDtulo 1: El regreso\nHorror psicol\xF3gico en primera persona\nDesarrollado en Sonora"
+    en: 
+  - key: ui.dialogue.offscreen
+    es: '[FUERA DE PANTALLA]'
+    en: 
+  - key: ui.prompt.interact
+    es: Interactuar
+    en: 
+  - key: ui.prompt.pickup
+    es: Recoger
+    en: 
+  - key: ui.prompt.drop
+    es: Soltar
+    en: 
+  - key: ui.prompt.door_open
+    es: Abrir puerta
+    en: 
+  - key: ui.prompt.door_close
+    es: Cerrar puerta
+    en: 
+  - key: ui.prompt.door_locked
+    es: Cerrada con llave
+    en: 
+  - key: ui.prompt.pack_shirts
+    es: Empacar camisas
+    en: 
+  - key: ui.prompt.pack_camcorder
+    es: "Guardar videoc\xE1mara"
+    en: 
+  - key: ui.prompt.pack_chargers
+    es: Empacar cargadores
+    en: 
+  - key: ui.prompt.pack_notebooks
+    es: Guardar libretas
+    en: 
+  - key: ui.prompt.pack_reporter_kit
+    es: Guardar equipo de reportero
+    en: 
+  - key: ui.prompt.talk_mother
+    es: "Hablar con mam\xE1"
+    en: 
+  - key: ui.prompt.finish_packing_first
+    es: Empaca tu equipo primero
+    en: 
+  - key: ui.prompt.arrange_meds
+    es: Acomodar medicamentos
+    en: 
+  - key: ui.prompt.examine_meds
+    es: Revisar receta
+    en: 
+  - key: ui.prompt.enter_car
+    es: Subir al auto
+    en: 
+  - key: ui.prompt.car_not_ready
+    es: "Falta hablar con mam\xE1"
+    en: 
+  - key: ui.prompt.examine_calendar
+    es: Ver calendario
+    en: 
+  - key: ui.prompt.examine_photo
+    es: "Mirar fotograf\xEDa"
+    en: 
+  - key: ui.prompt.examine_watch
+    es: Ver reloj
+    en: 
+  - key: ui.prompt.examine_stamp
+    es: Ver estampa
+    en: 
+  - key: obj.ch01.s1.pack.title
+    es: Empacar equipaje
+    en: 
+  - key: obj.ch01.s1.pack.desc
+    es: "Recoge tus camisas, videoc\xE1mara, cargadores, libretas y equipo de reportero."
+    en: 
+  - key: obj.ch01.s1.mother.title
+    es: "Hablar con tu mam\xE1"
+    en: 
+  - key: obj.ch01.s1.mother.desc
+    es: Ve al comedor antes de salir.
+    en: 
+  - key: obj.ch01.s1.meds.title
+    es: Acomodar medicamentos
+    en: 
+  - key: obj.ch01.s1.meds.desc
+    es: "Ordena las pastillas de ma\xF1ana y noche en la mesa."
+    en: 
+  - key: obj.ch01.s1.car.title
+    es: Subir al auto
+    en: 
+  - key: obj.ch01.s1.car.desc
+    es: "Sal al patio y aborda el sed\xE1n."
+    en: 
+  - key: speaker.mama
+    es: "MAM\xC1"
+    en: 
+  - key: speaker.gustavo
+    es: GUSTAVO
+    en: 
+  - key: dlg.ch01.s1.01
+    es: "\xBFCu\xE1ntos d\xEDas vas a estar fuera?"
+    en: 
+  - key: dlg.ch01.s1.02
+    es: "No s\xE9, mam\xE1. Depende de c\xF3mo salga el trabajo. Unos tres, cuatro d\xEDas, m\xE1ximo."
+    en: 
+  - key: dlg.ch01.s1.03
+    es: "\xBFEn Obreg\xF3n?"
+    en: 
+  - key: dlg.ch01.s1.04
+    es: "S\xED. Me mandaron a cubrir unas notas."
+    en: 
+  - key: dlg.ch01.s1.05
+    es: No me gusta que te vayas tan lejos.
+    en: 
+  - key: dlg.ch01.s1.06
+    es: "Ma, est\xE1 a una hora y media. No me voy a otro pa\xEDs."
+    en: 
+  - key: dlg.ch01.s1.07
+    es: "Ya s\xE9\u2026"
+    en: 
+  - key: dlg.ch01.s1.10
+    es: "Mira. Aqu\xED te dej\xE9 lo que necesitas. Las pastillas de la ma\xF1ana y las de la noche. No te las vayas a saltar."
+    en: 
+  - key: dlg.ch01.s1.11
+    es: "No soy una ni\xF1a, Gustavo."
+    en: 
+  - key: dlg.ch01.s1.12
+    es: "Ya s\xE9, pero luego se te olvidan."
+    en: 
+  - key: dlg.ch01.s1.13
+    es: "Eres igualito a tu pap\xE1 cuando te pones as\xED."
+    en: 
+  - key: dlg.ch01.s1.15
+    es: "Bueno\u2026 tengo que llevarte a tu cita."
+    en: 
+  - key: ch01.s1.thought.shirts
+    es: Con estas camisas aguanto hasta el viernes.
+    en: 
+  - key: ch01.s1.thought.camcorder
+    es: "Cinta puesta, bater\xEDa al ochenta y cinco."
+    en: 
+  - key: ch01.s1.thought.chargers
+    es: "Sin cargadores me quedo a medias en Obreg\xF3n."
+    en: 
+  - key: ch01.s1.thought.notebooks
+    es: Las dos libretas de cobertura.
+    en: 
+  - key: ch01.s1.thought.reporter_kit
+    es: "Grabadora y micr\xF3fono de reserva listos."
+    en: 
+  - key: ch01.s1.thought.car_not_ready
+    es: Primero debo terminar lo de adentro.
+    en: 
+  - key: clue.calendar.title
+    es: Calendario de cocina
+    en: 
+  - key: clue.calendar.date
+    es: "Hermosillo \u2014 Mes actual"
+    en: 
+  - key: clue.calendar.body
+    es: "Citas m\xE9dicas rodeadas con pluma azul los d\xEDas martes y viernes."
+    en: 
+  - key: clue.photo.title
+    es: "Fotograf\xEDa familiar"
+    en: 
+  - key: clue.photo.date
+    es: "Sala \u2014 A\xF1o anterior"
+    en: 
+  - key: clue.photo.body
+    es: Foto enmarcada junto al patio; los bordes muestran humedad antigua.
+    en: 
+  - key: clue.watch.title
+    es: Reloj detenido
+    en: 
+  - key: clue.watch.date
+    es: "Bur\xF3 de mam\xE1"
+    en: 
+  - key: clue.watch.body
+    es: Reloj de pulsera antiguo con la manecilla detenida a las 4:15.
+    en: 
+  - key: clue.rx.title
+    es: "Receta m\xE9dica"
+    en: 
+  - key: clue.rx.date
+    es: "Comedor \u2014 Control diario"
+    en: 
+  - key: clue.rx.body
+    es: Indicaciones claras para dosis matutina y nocturna.
+    en: 
+  - key: clue.stamp.title
+    es: Estampa religiosa
+    en: 
+  - key: clue.stamp.date
+    es: Marco de puerta
+    en: 
+  - key: clue.stamp.body
+    es: Estampa gastada por el sol y pegada con cinta transparente.
+    en: 

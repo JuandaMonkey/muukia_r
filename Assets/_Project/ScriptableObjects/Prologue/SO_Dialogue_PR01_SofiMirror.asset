@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95caf657d3657c74ca921aa324b616b4, type: 3}
+  m_Name: SO_Dialogue_PR01_SofiMirror
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.DialogueSequenceSO
+  sequenceId: PR01_SofiMirror
+  textTable: {fileID: 11400000, guid: 5c1443a0b7b725f42900ae69c53e1a4a, type: 2}
+  steps:
+  - stepType: 0
+    speakerKey: speaker.sofi
+    textKey: pr.dlg.sofi_1
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.032
+    autoAdvance: 1
+    autoAdvanceDelay: 1.4
+    pauseSeconds: 0
+    actionId: 
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 1
+    speakerKey: speaker.sofi
+    textKey: pr.dlg.sofi_1
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.032
+    autoAdvance: 1
+    autoAdvanceDelay: 1.4
+    pauseSeconds: 0.7
+    actionId: 
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.sofi
+    textKey: pr.dlg.sofi_2
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.032
+    autoAdvance: 1
+    autoAdvanceDelay: 1.6
+    pauseSeconds: 0.7
+    actionId: 
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 2
+    speakerKey: speaker.sofi
+    textKey: pr.dlg.sofi_2
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.032
+    autoAdvance: 1
+    autoAdvanceDelay: 1.6
+    pauseSeconds: 0.7
+    actionId: sofi_receive_mirror
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.gustavo
+    textKey: pr.dlg.gus_2
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.032
+    autoAdvance: 1
+    autoAdvanceDelay: 1.5
+    pauseSeconds: 0.7
+    actionId: sofi_receive_mirror
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.sofi
+    textKey: pr.dlg.sofi_3
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.032
+    autoAdvance: 1
+    autoAdvanceDelay: 1.2
+    pauseSeconds: 0.7
+    actionId: sofi_receive_mirror
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.gustavo
+    textKey: pr.dlg.gus_3
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.032
+    autoAdvance: 1
+    autoAdvanceDelay: 1.2
+    pauseSeconds: 0.7
+    actionId: sofi_receive_mirror
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.sofi
+    textKey: pr.dlg.sofi_4
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.032
+    autoAdvance: 1
+    autoAdvanceDelay: 1.1
+    pauseSeconds: 0.7
+    actionId: sofi_receive_mirror
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 2
+    speakerKey: speaker.sofi
+    textKey: pr.dlg.sofi_4
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.032
+    autoAdvance: 1
+    autoAdvanceDelay: 1.1
+    pauseSeconds: 0.7
+    actionId: sofi_run_out
+    actionDuration: 0.25
+    waitFlagKey: 
+    setFlagKey: 

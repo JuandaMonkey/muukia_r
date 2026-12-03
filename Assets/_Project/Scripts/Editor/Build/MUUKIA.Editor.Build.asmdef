@@ -1,0 +1,25 @@
+{
+    "name": "MUUKIA.Editor.Build",
+    "rootNamespace": "MUUKIA.BuildTools",
+    "references": [
+        "MUUKIA.Game.Runtime",
+        "MUUKIA.Art.Runtime",
+        "MUUKIA.Art.Editor",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

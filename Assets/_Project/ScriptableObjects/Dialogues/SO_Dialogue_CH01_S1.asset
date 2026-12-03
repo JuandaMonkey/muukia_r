@@ -1,0 +1,283 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95caf657d3657c74ca921aa324b616b4, type: 3}
+  m_Name: SO_Dialogue_CH01_S1
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.DialogueSequenceSO
+  sequenceId: CH01_S1_Mother_Kitchen
+  textTable: {fileID: 11400000, guid: 6f9e743d670b6cd4b93c8a94850dc72f, type: 2}
+  steps:
+  - stepType: 0
+    speakerKey: speaker.mama
+    textKey: dlg.ch01.s1.01
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1.2
+    pauseSeconds: 0
+    actionId: 
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.02
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1.4
+    pauseSeconds: 0
+    actionId: 
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.mama
+    textKey: dlg.ch01.s1.03
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 0.8
+    pauseSeconds: 0
+    actionId: 
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.04
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1.2
+    pauseSeconds: 0
+    actionId: 
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 2
+    speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.04
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1.2
+    pauseSeconds: 0
+    actionId: mother_look_down
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.mama
+    textKey: dlg.ch01.s1.05
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1.4
+    pauseSeconds: 0
+    actionId: mother_look_down
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 2
+    speakerKey: speaker.mama
+    textKey: dlg.ch01.s1.05
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1.4
+    pauseSeconds: 0
+    actionId: gustavo_step_stop
+    actionDuration: 0.8
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.06
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1.4
+    pauseSeconds: 0
+    actionId: gustavo_step_stop
+    actionDuration: 0.8
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.mama
+    textKey: dlg.ch01.s1.07
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1
+    pauseSeconds: 0
+    actionId: gustavo_step_stop
+    actionDuration: 0.8
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 1
+    speakerKey: speaker.mama
+    textKey: dlg.ch01.s1.07
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1
+    pauseSeconds: 2.5
+    actionId: gustavo_step_stop
+    actionDuration: 0.8
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 3
+    speakerKey: speaker.mama
+    textKey: dlg.ch01.s1.07
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1
+    pauseSeconds: 2.5
+    actionId: meds_wait
+    actionDuration: 0.8
+    waitFlagKey: ch01_s1_meds_arranged
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.10
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1.4
+    pauseSeconds: 2.5
+    actionId: meds_wait
+    actionDuration: 0.8
+    waitFlagKey: ch01_s1_meds_arranged
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.mama
+    textKey: dlg.ch01.s1.11
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1
+    pauseSeconds: 2.5
+    actionId: meds_wait
+    actionDuration: 0.8
+    waitFlagKey: ch01_s1_meds_arranged
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.12
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1.2
+    pauseSeconds: 2.5
+    actionId: meds_wait
+    actionDuration: 0.8
+    waitFlagKey: ch01_s1_meds_arranged
+    setFlagKey: 
+  - stepType: 2
+    speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.12
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1.2
+    pauseSeconds: 2.5
+    actionId: mother_smile
+    actionDuration: 1.5
+    waitFlagKey: ch01_s1_meds_arranged
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.mama
+    textKey: dlg.ch01.s1.13
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1.8
+    pauseSeconds: 2.5
+    actionId: mother_smile
+    actionDuration: 1.5
+    waitFlagKey: ch01_s1_meds_arranged
+    setFlagKey: 
+  - stepType: 1
+    speakerKey: speaker.mama
+    textKey: dlg.ch01.s1.13
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1.8
+    pauseSeconds: 3
+    actionId: mother_smile
+    actionDuration: 1.5
+    waitFlagKey: ch01_s1_meds_arranged
+    setFlagKey: 
+  - stepType: 4
+    speakerKey: speaker.mama
+    textKey: dlg.ch01.s1.13
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 1.8
+    pauseSeconds: 3
+    actionId: mother_smile
+    actionDuration: 1.5
+    waitFlagKey: ch01_s1_meds_arranged
+    setFlagKey: gustavo_silencio_papa
+  - stepType: 0
+    speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s1.15
+    fallbackSpeaker: 
+    fallbackText: 
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 1
+    autoAdvanceDelay: 2
+    pauseSeconds: 3
+    actionId: mother_smile
+    actionDuration: 1.5
+    waitFlagKey: ch01_s1_meds_arranged
+    setFlagKey: gustavo_silencio_papa

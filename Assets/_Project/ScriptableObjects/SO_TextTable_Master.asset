@@ -1,0 +1,347 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb2cd370f974404c9ab87562d32e3e2, type: 3}
+  m_Name: SO_TextTable_Master
+  m_EditorClassIdentifier: Assembly-CSharp::MUUKIA.TextTableSO
+  entries:
+  - key: scene.ch01.casa
+    es: "CH01 \xB7 Hermosillo (Casa)"
+    en: "CH01 \xB7 Hermosillo (Home)"
+  - key: scene.ch01.clinica
+    es: "CH01 \xB7 Cl\xEDnica"
+    en: "CH01 \xB7 Clinic"
+  - key: scene.ch01.carretera
+    es: "CH01 \xB7 Carretera"
+    en: "CH01 \xB7 Highway"
+  - key: scene.ch01.obregon
+    es: "CH01 \xB7 Ciudad Obreg\xF3n"
+    en: "CH01 \xB7 Ciudad Obreg\xF3n"
+  - key: scene.ch01.criptas
+    es: "CH01 \xB7 Las criptas"
+    en: "CH01 \xB7 The Crypts"
+  - key: scene.ch01.default
+    es: "Cap\xEDtulo 1"
+    en: Chapter 1
+  - key: ui.menu.title
+    es: MUUKIA
+    en: MUUKIA
+  - key: ui.menu.subtitle
+    es: "CAP\xCDTULO 1 \xB7 EL REGRESO"
+    en: "CHAPTER 1 \xB7 THE RETURN"
+  - key: ui.menu.new_game
+    es: Nueva partida
+    en: New Game
+  - key: ui.menu.continue
+    es: Continuar
+    en: Continue
+  - key: ui.menu.options
+    es: Opciones
+    en: Options
+  - key: ui.menu.credits
+    es: "Cr\xE9ditos"
+    en: Credits
+  - key: ui.menu.quit
+    es: Salir
+    en: Quit
+  - key: ui.menu.loading_save
+    es: 'Cargando punto de control:'
+    en: 'Loading checkpoint:'
+  - key: ui.menu.loading_ch01
+    es: Cargando...
+    en: Loading...
+  - key: ui.menu.confirm_new_title
+    es: "\xBFIniciar nueva partida?"
+    en: Start a new game?
+  - key: ui.menu.confirm_new_body
+    es: "Se sobrescribir\xE1 el \xFAltimo punto de control guardado."
+    en: Your last saved checkpoint will be overwritten.
+  - key: ui.menu.confirm_quit_title
+    es: "\xBFSalir de MUUKIA?"
+    en: Quit MUUKIA?
+  - key: ui.menu.confirm_yes
+    es: Confirmar
+    en: Confirm
+  - key: ui.menu.confirm_no
+    es: Cancelar
+    en: Cancel
+  - key: ui.menu.back
+    es: Volver
+    en: Back
+  - key: ui.menu.credits_title
+    es: "CR\xC9DITOS"
+    en: CREDITS
+  - key: ui.menu.credits_body
+    es: "MUUKIA \u2014 Cap\xEDtulo 1: El regreso\nTerror psicol\xF3gico en primera persona \xB7 Sonora, M\xE9xico\n\nDirecci\xF3n, dise\xF1o y programaci\xF3n: Equipo MUUKIA\nMotor: Unity 6 LTS \xB7 Universal Render Pipeline\nTipograf\xEDas: Crimson Text (OFL) \xB7 Roboto Mono (Apache 2.0)"
+    en: "MUUKIA \u2014 Chapter 1: The Return\nFirst-person psychological horror \xB7 Sonora, Mexico\n\nDirection, design & programming: Team MUUKIA\nEngine: Unity 6 LTS \xB7 Universal Render Pipeline\nFonts: Crimson Text (OFL) \xB7 Roboto Mono (Apache 2.0)"
+  - key: ui.options.title
+    es: OPCIONES
+    en: OPTIONS
+  - key: ui.options.master
+    es: Volumen general
+    en: Master Volume
+  - key: ui.options.music
+    es: "M\xFAsica / Ambiente"
+    en: Music / Ambience
+  - key: ui.options.sfx
+    es: Efectos (SFX)
+    en: Sound Effects
+  - key: ui.options.brightness
+    es: Brillo
+    en: Brightness
+  - key: ui.options.sensitivity
+    es: Sensibilidad
+    en: Mouse Sensitivity
+  - key: ui.options.language
+    es: Idioma
+    en: Language
+  - key: ui.options.lang_es
+    es: "Espa\xF1ol"
+    en: "Espa\xF1ol"
+  - key: ui.options.lang_en
+    es: English
+    en: English
+  - key: ui.options.apply
+    es: Aplicar
+    en: Apply
+  - key: ui.options.defaults
+    es: Restablecer
+    en: Defaults
+  - key: ui.options.back
+    es: Volver
+    en: Back
+  - key: ui.pause.title
+    es: PAUSA
+    en: PAUSED
+  - key: ui.pause.resume
+    es: Reanudar
+    en: Resume
+  - key: ui.pause.options
+    es: Opciones
+    en: Options
+  - key: ui.pause.main_menu
+    es: "Men\xFA principal"
+    en: Main Menu
+  - key: ui.cam.controls
+    es: "[F] IR \xB7 [RUEDA] ZOOM \xB7 [R] REC \xB7 [C] SALIR"
+    en: "[F] IR \xB7 [WHEEL] ZOOM \xB7 [R] REC \xB7 [C] EXIT"
+  - key: ui.cam.toggle_hint
+    es: "[C] VIDEOC\xC1MARA"
+    en: '[C] CAMCORDER'
+  - key: ui.objective.header
+    es: OBJETIVO
+    en: OBJECTIVE
+  - key: ui.dialogue.offscreen
+    es: '[FUERA DE PANTALLA]'
+    en: '[OFFSCREEN]'
+  - key: ui.doc.close
+    es: 'Cerrar [E / ESC]'
+    en: 'Close [E / ESC]'
+  - key: ui.prompt.interact
+    es: Interactuar
+    en: Interact
+  - key: ui.prompt.pickup
+    es: Recoger
+    en: Pick up
+  - key: ui.prompt.drop
+    es: '[E] Soltar'
+    en: '[E] Drop'
+  - key: ui.prompt.door_open
+    es: Abrir puerta
+    en: Open door
+  - key: ui.prompt.door_close
+    es: Cerrar puerta
+    en: Close door
+  - key: ui.prompt.door_locked
+    es: Cerrada con llave
+    en: Locked
+  - key: ui.prompt.pack_shirts
+    es: Guardar camisas
+    en: Pack shirts
+  - key: ui.prompt.pack_camera
+    es: "Guardar videoc\xE1mara"
+    en: Pack camcorder
+  - key: ui.prompt.pack_chargers
+    es: Guardar cargadores
+    en: Pack chargers
+  - key: ui.prompt.pack_notebooks
+    es: Guardar libretas y equipo
+    en: Pack notebooks & gear
+  - key: ui.prompt.pack_item
+    es: Guardar en equipaje
+    en: Pack item
+  - key: ui.prompt.talk_mother
+    es: "Hablar con mam\xE1"
+    en: Talk to Mom
+  - key: ui.prompt.finish_packing_first
+    es: Termina de preparar tu equipaje primero
+    en: Finish packing your bag first
+  - key: ui.prompt.arrange_meds
+    es: Acomodar medicamentos
+    en: Arrange medications
+  - key: ui.prompt.examine_meds
+    es: Revisar medicamentos y receta
+    en: Examine medications & prescription
+  - key: ui.prompt.enter_car
+    es: "Subir al auto con mam\xE1"
+    en: Get in the car with Mom
+  - key: ui.prompt.car_not_ready
+    es: "A\xFAn no te despides de mam\xE1"
+    en: Finish talking to Mom first
+  - key: ui.clue.examine
+    es: Examinar
+    en: Examine
+  - key: ch01.s1.location
+    es: "Hermosillo, Sonora \u2014 Ma\xF1ana"
+    en: "Hermosillo, Sonora \u2014 Morning"
+  - key: ch01.s1.chapter_card
+    es: "MUUKIA\nCap\xEDtulo 1: El regreso"
+    en: 'MUUKIA
+
+      Chapter 1: The Return'
+  - key: ch01.s1.tutorial.camcorder
+    es: "Videoc\xE1mara guardada. Pulsa [C] para levantarla, [F] para Visi\xF3n Nocturna y [Rueda] para zoom."
+    en: Camcorder packed. Press [C] to raise, [F] for Night Vision, and [Wheel] to zoom.
+  - key: ch01.s1.thought.shirts
+    es: "Tres o cuatro camisas limpias. En Obreg\xF3n no va a faltar el calor."
+    en: "Three or four clean shirts. Won't escape the heat in Obreg\xF3n."
+  - key: ch01.s1.thought.camera
+    es: "Bater\xEDa llena y cinta lista. Ahora s\xED me la puedo llevar con [C]."
+    en: Battery full and tape loaded. Ready to carry with [C].
+  - key: ch01.s1.thought.chargers
+    es: "Cargadores de la c\xE1mara y el tel\xE9fono. Mejor no olvidar ning\xFAn cable."
+    en: Camera and phone chargers. Best not to leave any behind.
+  - key: ch01.s1.thought.notebooks
+    es: "Libretas y acreditaci\xF3n de prensa. Ya casi est\xE1 todo en la maleta."
+    en: Notebooks and press pass. Almost done packing.
+  - key: ch01.s1.thought.car_not_ready
+    es: "Primero debo terminar el equipaje y despedirme bien de mi mam\xE1."
+    en: I need to finish packing and say goodbye to Mom first.
+  - key: ch01.s1.obj.pack.title
+    es: Terminar de preparar el equipaje
+    en: Finish packing
+  - key: ch01.s1.obj.pack.desc
+    es: "Recoge tus camisas, cargadores y libretas en tu rec\xE1mara, y toma tu videoc\xE1mara de la sala."
+    en: Pack your shirts, chargers, and notebooks in your bedroom, and grab your camcorder from the living room.
+  - key: ch01.s1.obj.mother.title
+    es: "Ir con mam\xE1"
+    en: Go see Mom
+  - key: ch01.s1.obj.mother.desc
+    es: "Tu mam\xE1 te espera sentada en el comedor."
+    en: Your mom is waiting seated at the dining table.
+  - key: ch01.s1.obj.meds.title
+    es: Acomodar medicamentos
+    en: Arrange medications
+  - key: ch01.s1.obj.meds.desc
+    es: "Ordena las pastillas de la ma\xF1ana y de la noche sobre la mesa del comedor."
+    en: Organize her morning and night pills on the dining table.
+  - key: ch01.s1.obj.car.title
+    es: Salir al auto
+    en: Head out to the car
+  - key: ch01.s1.obj.car.desc
+    es: "Sal a la cochera y sube al sed\xE1n para llevar a mam\xE1 a su cita."
+    en: Walk out to the carport and get into the sedan to take Mom to her appointment.
+  - key: clue.ch01.s1.calendar.title
+    es: Calendario de abarrotes (Cocina)
+    en: Neighborhood Grocery Calendar
+  - key: clue.ch01.s1.calendar.loc
+    es: "Cocina \xB7 Noviembre 2002"
+    en: "Kitchen \xB7 November 2002"
+  - key: clue.ch01.s1.calendar.body
+    es: "[PROPUESTA P-01] El d\xEDa de hoy tiene dos anotaciones en pluma roja: 'Cita Mam\xE1 09:00' y 'Salida Cd. Obreg\xF3n'. Varios d\xEDas anteriores aparecen tachados con trazos desiguales."
+    en: "[PROPOSAL P-01] Today has two red ink marks: 'Mom Appointment 09:00' and 'Obreg\xF3n Trip'. Earlier days are crossed out unevenly."
+  - key: clue.ch01.s1.prescription.title
+    es: "Receta m\xE9dica del Seguro"
+    en: Medical Prescription
+  - key: clue.ch01.s1.prescription.loc
+    es: "Comedor \xB7 Mesa principal"
+    en: "Dining Room \xB7 Main Table"
+  - key: clue.ch01.s1.prescription.body
+    es: "[PROPUESTA P-02] Receta doblada a nombre de la madre de Gustavo. Con letra de Gustavo al margen: '1 en la ma\xF1ana con desayuno / 1 en la noche antes de dormir'."
+    en: '[PROPOSAL P-02] Folded prescription in Gustavo''s mother''s name. Hand-written margin note by Gustavo: ''1 in morning / 1 at night''.'
+  - key: clue.ch01.s1.family_photo.title
+    es: "Fotograf\xEDa familiar"
+    en: Family Photograph
+  - key: clue.ch01.s1.family_photo.loc
+    es: "Sala \xB7 Credenza"
+    en: "Living Room \xB7 Credenza"
+  - key: clue.ch01.s1.family_photo.body
+    es: "[PROPUESTA P-03] Foto algo amarillenta frente a una casa de Sonora. Mam\xE1 sonr\xEDe joven; el rostro del padre queda parcialmente cubierto por el reflejo opaco del vidrio."
+    en: '[PROPOSAL P-03] Slightly yellowed photo outside a house in Sonora. Mom smiles younger; Dad''s face sits partly obscured by dull glass glare.'
+  - key: clue.ch01.s1.father_watch.title
+    es: Reloj de pulso detenido
+    en: Stopped Wristwatch
+  - key: clue.ch01.s1.father_watch.loc
+    es: "Rec\xE1mara de mam\xE1 \xB7 Bur\xF3"
+    en: "Mom's Bedroom \xB7 Nightstand"
+  - key: clue.ch01.s1.father_watch.body
+    es: "[PROPUESTA P-04] Un reloj met\xE1lico antiguo detenido sobre una nota doblada con una direcci\xF3n tachada al sur de Sonora."
+    en: '[PROPOSAL P-04] An old metal wristwatch stopped over a folded slip with a crossed-out address in southern Sonora.'
+  - key: clue.ch01.s1.reporter_notebook.title
+    es: Libreta de asignaciones
+    en: Assignment Notebook
+  - key: clue.ch01.s1.reporter_notebook.loc
+    es: "Rec\xE1mara de Gustavo"
+    en: Gustavo's Bedroom
+  - key: clue.ch01.s1.reporter_notebook.body
+    es: "[PROPUESTA P-05] Borrador de cobertura para el peri\xF3dico en Ciudad Obreg\xF3n: horarios, tel\xE9fono de redacci\xF3n y notas breves de ruta."
+    en: "[PROPOSAL P-05] Draft newspaper coverage log for Ciudad Obreg\xF3n: times, newsroom extension, and brief route notes."
+  - key: clue.ch01.s1.religious_stamp.title
+    es: Estampa doblada
+    en: Folded Prayer Card
+  - key: clue.ch01.s1.religious_stamp.loc
+    es: "Rec\xE1mara de mam\xE1"
+    en: Mom's Bedroom
+  - key: clue.ch01.s1.religious_stamp.body
+    es: "[PROPUESTA P-06] Estampa de papel gastado junto a las llaves de la casa. En el reverso hay una fecha antigua escrita a l\xE1piz."
+    en: '[PROPOSAL P-06] Worn paper prayer card beside spare house keys. On the back, a faded pencil date.'
+  - key: speaker.mother
+    es: "MAM\xC1"
+    en: MOM
+  - key: speaker.gustavo
+    es: GUSTAVO
+    en: GUSTAVO
+  - key: dlg.ch01.s1.01
+    es: "\xBFCu\xE1ntos d\xEDas vas a estar fuera?"
+    en: How many days are you going to be away?
+  - key: dlg.ch01.s1.02
+    es: "No s\xE9, mam\xE1. Depende de c\xF3mo salga el trabajo. Unos tres, cuatro d\xEDas, m\xE1ximo."
+    en: I don't know, Mom. Depends on how work goes. Three, four days, tops.
+  - key: dlg.ch01.s1.03
+    es: "\xBFEn Obreg\xF3n?"
+    en: "In Obreg\xF3n?"
+  - key: dlg.ch01.s1.04
+    es: "S\xED. Me mandaron a cubrir unas notas."
+    en: Yes. They sent me to cover a few stories.
+  - key: dlg.ch01.s1.05
+    es: No me gusta que te vayas tan lejos.
+    en: I don't like you going so far away.
+  - key: dlg.ch01.s1.06
+    es: "Ma, est\xE1 a una hora y media. No me voy a otro pa\xEDs."
+    en: Mom, it's an hour and a half away. I'm not leaving the country.
+  - key: dlg.ch01.s1.07
+    es: "Ya s\xE9\u2026"
+    en: "I know\u2026"
+  - key: dlg.ch01.s1.08
+    es: "Mira. Aqu\xED te dej\xE9 lo que necesitas. Las pastillas de la ma\xF1ana y las de la noche. No te las vayas a saltar."
+    en: Look. Here's everything you need. Your morning pills and your night ones. Don't skip them.
+  - key: dlg.ch01.s1.09
+    es: "No soy una ni\xF1a, Gustavo."
+    en: I'm not a little girl, Gustavo.
+  - key: dlg.ch01.s1.10
+    es: "Ya s\xE9, pero luego se te olvidan."
+    en: I know, but you end up forgetting.
+  - key: dlg.ch01.s1.11
+    es: "Eres igualito a tu pap\xE1 cuando te pones as\xED."
+    en: You're just like your father when you get like this.
+  - key: dlg.ch01.s1.12
+    es: "Bueno\u2026 tengo que llevarte a tu cita."
+    en: "Well\u2026 I have to take you to your appointment."

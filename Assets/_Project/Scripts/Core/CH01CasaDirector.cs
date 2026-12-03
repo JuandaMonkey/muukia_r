@@ -1,0 +1,303 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+namespace MUUKIA
+{
+    /// <summary>
+    /// Orquesta el flujo completo de Escena 1 ("CH01_Casa" — Hermosillo, mañana):
+    /// 1) Fade desde negro + título de ubicación ("Hermosillo, Sonora — Mañana")
+    /// 2) Exploración no lineal + objetivo "Terminar de preparar el equipaje" (desbloquea cámara)
+    /// 3) Objetivo "Ir con mamá" + diálogo canon Parte 1 -> "Acomodar medicamentos" -> Parte 2 + flag padre
+    /// 4) Objetivo "Salir al auto" -> fade a negro + "Capítulo 1: El regreso" + guardado de checkpoint
+    /// </summary>
+    public sealed class CH01CasaDirector : MonoBehaviour
+    {
+        public static CH01CasaDirector Instance { get; private set; }
+
+        [Header("Tablas y Definiciones ScriptableObject")]
+        [SerializeField] private TextTableSO masterTextTable;
+        [SerializeField] private DecayProfileSO houseCleanDecayProfile;
+        [SerializeField] private ObjectiveDefinitionSO objPackGear;
+        [SerializeField] private ObjectiveDefinitionSO objGoToMother;
+        [SerializeField] private ObjectiveDefinitionSO objArrangeMeds;
+        [SerializeField] private ObjectiveDefinitionSO objGoToCar;
+
+        [Header("Referencias de Escena")]
+        [SerializeField] private MotherNPC motherNPC;
+        [SerializeField] private ProgressUneaseMonitor uneaseMonitor;
+        [SerializeField] private CanvasGroup fadeOverlayGroup;
+        [SerializeField] private CanvasGroup titleBannerGroup;
+        [SerializeField] private TMP_Text titleBannerText;
+
+        [Header("Audio Cierre")]
+        [SerializeField] private AudioSource sceneSfxSource;
+        [SerializeField] private AudioClip carBoardClip;
+
+        private PlayerLook cachedPlayerLook;
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
+
+            if (masterTextTable != null)
+            {
+                TextLookup.RegisterTable(masterTextTable);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (DialogueManager.Instance != null)
+            {
+                DialogueManager.Instance.OnBeatCueTriggered -= HandleDialogueBeatCue;
+            }
+            if (Instance == this) Instance = null;
+        }
+
+        public void Configure(
+            TextTableSO table,
+            DecayProfileSO cleanDecay,
+            ObjectiveDefinitionSO packObj,
+            ObjectiveDefinitionSO motherObj,
+            ObjectiveDefinitionSO medsObj,
+            ObjectiveDefinitionSO carObj,
+            MotherNPC mother,
+            ProgressUneaseMonitor unease,
+            CanvasGroup fadeGroup,
+            CanvasGroup bannerGroup,
+            TMP_Text bannerText,
+            AudioSource sfxSrc,
+            AudioClip carClip)
+        {
+            masterTextTable = table;
+            houseCleanDecayProfile = cleanDecay;
+            objPackGear = packObj;
+            objGoToMother = motherObj;
+            objArrangeMeds = medsObj;
+            objGoToCar = carObj;
+            motherNPC = mother;
+            uneaseMonitor = unease;
+            fadeOverlayGroup = fadeGroup;
+            titleBannerGroup = bannerGroup;
+            titleBannerText = bannerText;
+            sceneSfxSource = sfxSrc;
+            carBoardClip = carClip;
+        }
+
+        private IEnumerator Start()
+        {
+            Time.timeScale = 1f;
+
+            if (GlobalDecayController.Instance != null && houseCleanDecayProfile != null)
+            {
+                GlobalDecayController.Instance.TransitionToProfile(houseCleanDecayProfile, immediate: true);
+            }
+
+            if (UneaseManager.Instance != null)
+            {
+                UneaseManager.Instance.NotifyStageChanged(0, "Scene1_House_Hermosillo");
+            }
+
+            if (DialogueManager.Instance != null)
+            {
+                DialogueManager.Instance.OnBeatCueTriggered += HandleDialogueBeatCue;
+            }
+
+            if (AudioSettingsService.Instance != null)
+            {
+                AudioSettingsService.Instance.ApplyVolumes();
+                AudioSettingsService.Instance.RouteSceneAudioSources();
+            }
+
+            if (fadeOverlayGroup != null) fadeOverlayGroup.alpha = 1f;
+            if (titleBannerGroup != null) titleBannerGroup.alpha = 0f;
+
+            yield return null;
+            yield return StartCoroutine(FadeGroup(fadeOverlayGroup, 0f, 1.35f));
+
+            StartCoroutine(ShowBannerRoutine(TextLookup.Resolve("ch01.s1.location", masterTextTable), 4.0f));
+
+            // Inicia objetivo principal de equipaje si no fue ya completado en restore
+            ObjectiveSystem objectives = ObjectiveSystem.EnsureInstance();
+            if (!objectives.IsObjectiveCompleted(objPackGear != null ? objPackGear.ObjectiveId : "ch01_s1_pack_gear"))
+            {
+                if (objPackGear != null) objectives.ActivateObjective(objPackGear, setAsPrimary: true);
+            }
+        }
+
+        public void NotifyPackItemCollected(string flagKey)
+        {
+            NarrativeFlags flags = NarrativeFlags.Instance;
+            if (flags == null) return;
+
+            bool allPacked = flags.HasFlag("packed_shirts")
+                          && flags.HasFlag("packed_camcorder")
+                          && flags.HasFlag("packed_chargers")
+                          && flags.HasFlag("packed_notebooks")
+                          && flags.HasFlag("packed_reporter_kit");
+
+            if (allPacked && !flags.HasFlag("packed_all"))
+            {
+                flags.SetFlag("packed_all", true);
+                ObjectiveSystem objectives = ObjectiveSystem.EnsureInstance();
+                if (objPackGear != null) objectives.CompleteObjective(objPackGear, autoActivateNext: false);
+                if (objGoToMother != null) objectives.ActivateObjective(objGoToMother, setAsPrimary: true);
+            }
+
+            if (uneaseMonitor != null) uneaseMonitor.EvaluateProgressAnomalies();
+        }
+
+        public void StartMotherConversationPart1()
+        {
+            if (motherNPC == null) return;
+
+            ObjectiveSystem objectives = ObjectiveSystem.EnsureInstance();
+            if (objGoToMother != null) objectives.CompleteObjective(objGoToMother, autoActivateNext: false);
+
+            AcquirePlayerLook();
+            if (cachedPlayerLook != null)
+            {
+                cachedPlayerLook.SetSoftFocusTarget(motherNPC.LookTargetPoint, 2.2f);
+            }
+
+            motherNPC.TriggerFullHouseDialogue(() =>
+            {
+                if (cachedPlayerLook != null) cachedPlayerLook.ClearSoftFocusTarget();
+                if (motherNPC != null && motherNPC.LookAt != null) motherNPC.LookAt.SetLookDown(false);
+                if (motherNPC != null) motherNPC.WalkOutToCar();
+
+                NarrativeFlags.EnsureInstance().SetFlag("ch01_s1_ready_car", true);
+                if (objGoToCar != null)
+                {
+                    ObjectiveSystem.EnsureInstance().ActivateObjective(objGoToCar, setAsPrimary: true);
+                }
+            }, HandleDialogueBeatCue);
+        }
+
+        public void NotifyMedicationsArranged()
+        {
+            ObjectiveSystem objectives = ObjectiveSystem.EnsureInstance();
+            if (objArrangeMeds != null) objectives.CompleteObjective(objArrangeMeds, autoActivateNext: false);
+
+            if (motherNPC != null && motherNPC.LookAt != null)
+            {
+                motherNPC.LookAt.SetLookDown(false);
+            }
+        }
+
+        public void CompleteSceneAndDriveOff()
+        {
+            StartCoroutine(EndingSequenceRoutine());
+        }
+
+        private IEnumerator EndingSequenceRoutine()
+        {
+            if (objGoToCar != null)
+            {
+                ObjectiveSystem.EnsureInstance().CompleteObjective(objGoToCar, autoActivateNext: false);
+                ObjectiveSystem.EnsureInstance().HidePrimaryObjective();
+            }
+
+            if (GustavoController.Instance != null)
+            {
+                GustavoController.Instance.LockPlayerForCutscene(true, hideHUD: true);
+            }
+
+            if (sceneSfxSource != null && carBoardClip != null)
+            {
+                sceneSfxSource.PlayOneShot(carBoardClip, 0.85f);
+            }
+
+            yield return StartCoroutine(FadeGroup(fadeOverlayGroup, 1f, 1.4f));
+
+            CheckpointSystem.EnsureInstance().SaveCheckpoint("SpawnPoint_Casa");
+            SaveSystem.SaveCheckpoint(SceneTransitionManager.SCENE_CH01_CASA, "SpawnPoint_Casa");
+
+            yield return StartCoroutine(ShowBannerRoutine(TextLookup.Resolve("ch01.s1.chapter_card", masterTextTable), 3.4f));
+            yield return new WaitForSeconds(0.4f);
+
+            // Regresa suavemente al menú principal (con Continuar ya activo por el guardado)
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_MAIN_MENU);
+        }
+
+        private void HandleDialogueBeatCue(string cueId)
+        {
+            if (string.IsNullOrEmpty(cueId)) return;
+
+            switch (cueId)
+            {
+                case "mother_look_down":
+                    if (motherNPC != null && motherNPC.LookAt != null) motherNPC.LookAt.SetLookDown(true);
+                    break;
+
+                case "mother_look_up":
+                    if (motherNPC != null && motherNPC.LookAt != null) motherNPC.LookAt.SetLookDown(false);
+                    break;
+
+                case "mother_smile":
+                    if (motherNPC != null && motherNPC.LookAt != null) motherNPC.LookAt.TriggerGentleSmile();
+                    break;
+
+                case "meds_wait":
+                    NarrativeFlags.EnsureInstance().SetFlag("ch01_s1_ready_arrange_meds", true);
+                    if (objArrangeMeds != null) ObjectiveSystem.EnsureInstance().ActivateObjective(objArrangeMeds, setAsPrimary: true);
+                    break;
+
+                case "gustavo_step_stop":
+                    StartCoroutine(PauseGustavoMovementRoutine(0.8f));
+                    break;
+            }
+        }
+
+        private IEnumerator PauseGustavoMovementRoutine(float seconds)
+        {
+            AcquirePlayerLook();
+            if (cachedPlayerLook != null && motherNPC != null)
+            {
+                cachedPlayerLook.SetSoftFocusTarget(motherNPC.LookTargetPoint, 3.0f);
+            }
+            PlayerMovement move = FindAnyObjectByType<PlayerMovement>();
+            if (move != null) move.enabled = false;
+            yield return new WaitForSeconds(seconds);
+            if (move != null) move.enabled = true;
+        }
+
+        private void AcquirePlayerLook()
+        {
+            if (cachedPlayerLook == null) cachedPlayerLook = FindAnyObjectByType<PlayerLook>();
+        }
+
+        private IEnumerator ShowBannerRoutine(string message, float holdSeconds)
+        {
+            if (titleBannerGroup == null || titleBannerText == null) yield break;
+
+            titleBannerText.text = message;
+            yield return StartCoroutine(FadeGroup(titleBannerGroup, 1f, 0.7f));
+            yield return new WaitForSeconds(holdSeconds);
+            yield return StartCoroutine(FadeGroup(titleBannerGroup, 0f, 0.8f));
+        }
+
+        private static IEnumerator FadeGroup(CanvasGroup group, float target, float duration)
+        {
+            if (group == null) yield break;
+            float start = group.alpha;
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                group.alpha = Mathf.Lerp(start, target, elapsed / Mathf.Max(0.01f, duration));
+                yield return null;
+            }
+            group.alpha = target;
+        }
+    }
+}

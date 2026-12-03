@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff9588b03db948840908288e8f0259d1, type: 3}
+  m_Name: MUUKIA_StyleProfile
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.MUUKIA_StyleProfile
+  warmAmberLight: {r: 1, g: 0.76, b: 0.5, a: 1}
+  ochrePlaster: {r: 0.84, g: 0.8, b: 0.72, a: 1}
+  burntBrownShadow: {r: 0.39, g: 0.25, b: 0.15, a: 1}
+  shadowLiftTint: {r: 0.48, g: 0.49, b: 0.53, a: 1}
+  desertSand: {r: 0.44, g: 0.34, b: 0.23, a: 1}
+  creamUiText: {r: 0.88, g: 0.84, b: 0.78, a: 0.96}
+  selectionAmberAccent: {r: 0.95, g: 0.74, b: 0.36, a: 1}
+  coolNoiseAccent: {r: 0.11, g: 0.15, b: 0.22, a: 1}
+  supernaturalRedEyes: {r: 1, g: 0.12, b: 0.1, a: 1}
+  fogBaseColor: {r: 0.24, g: 0.21, b: 0.19, a: 1}
+  fogWreckColor: {r: 0.31, g: 0.24, b: 0.18, a: 1}
+  titleFont: {fileID: 11400000, guid: 97aef68a1309a1f418e048667a8b3923, type: 2}
+  bodyFont: {fileID: 11400000, guid: 45768699d84bc9a4c952d1d02a0cefa5, type: 2}
+  roundedFrameSprite: {fileID: 21300000, guid: 6ef84a37b0af62c48ab55558895fa11c, type: 3}
+  uiGrungeTitleMaterial: {fileID: 2100000, guid: 7107c223d55574640bdd1dae1346d2e3, type: 2}
+  interactableOutlineMaterial: {fileID: 2100000, guid: f1cefe161e0da5d4d8b84414c8695393, type: 2}
+  sonoraSkyMaterial: {fileID: 2100000, guid: b337b8b2147af1d4e930d78c0f78f2b6, type: 2}
+  sharedLightingSettingsPath: Assets/_Project/Settings/MUUKIA_Casa_LightingSettings.asset
+  ambientSkyMenu: {r: 0.038, g: 0.042, b: 0.048, a: 1}
+  ambientEquatorMenu: {r: 0.028, g: 0.024, b: 0.02, a: 1}
+  ambientGroundMenu: {r: 0.016, g: 0.013, b: 0.011, a: 1}
+  sunColorMorning: {r: 1, g: 0.76, b: 0.5, a: 1}
+  sunIntensityMenu: 2.4
+  prologueSunAzimuthDeg: 105
+  prologueSunElevationDeg: 22
+  bakedLightmapResolution: 12
+  bakedAmbientOcclusion: 1
+  mainMenuVolume: {fileID: 11400000, guid: 23ec1ba0925b7524bb12646b6dcbd745, type: 2}
+  prologueDayInteriorVolume: {fileID: 11400000, guid: c4b9bdb9c8cab574d9597dde6ce41ab5, type: 2}
+  prologueHighwayVolume: {fileID: 11400000, guid: 304f2790b15b4814191215a428f18650, type: 2}
+  prologueWreckVolume: {fileID: 11400000, guid: b29819b576e8ce841bbb9e3e27aaf028, type: 2}
+  supernaturalEventVolume: {fileID: 11400000, guid: 6f57a2c3c417ec542b4fdf1ae316a43c, type: 2}
+  prologueMaterials: {fileID: 11400000, guid: d5575bb68b074ac4bb256b81b6a59c79, type: 2}
+  sunShaftPrefab: {fileID: 6230111118459858768, guid: a3b55f3ebd5edf94fb8104f81a0a22c7, type: 3}
+  dustMotesMenuPrefab: {fileID: 4249860459924208902, guid: 8de4fbae783a7574f8f5a2c72cb446ed, type: 3}
+  dustMotesPixelPrefab: {fileID: 6112933032005768238, guid: 7755e36af219a0846bdf8c687167c3f6, type: 3}
+  sunShaftMaterial: {fileID: 2100000, guid: a3784dfd533fa184fa95cf870914435c, type: 2}
+  dustMotesMenuMaterial: {fileID: 2100000, guid: cacbb27ac8c1ab04f9add9eaf24a1c03, type: 2}
+  dustMotesPixelMaterial: {fileID: 2100000, guid: 900bea22aeffdf34e808d5309b7b2e69, type: 2}
+  plasterOchre: {fileID: 2100000, guid: 68378f333d586a445b11465ceba892dc, type: 2}
+  concreteBlock: {fileID: 2100000, guid: 842a8314d9f210a4ca9ac29a0e00a113, type: 2}
+  tileFloor: {fileID: 2100000, guid: 07aa0a4de0e17bf438e2bc6621115462, type: 2}
+  woodDoor: {fileID: 2100000, guid: 3a5b4b5ccc5cc0a499231c95db9fa990, type: 2}
+  woodDark: {fileID: 2100000, guid: 9292211293a01174199fef5afba382a6, type: 2}
+  metalRust: {fileID: 2100000, guid: 64ed479d4b07c544a9b791a0a17c244f, type: 2}
+  patioDirt: {fileID: 2100000, guid: 56f236d5f6657c341b1e878eb0d37ae9, type: 2}
+  concretePatio: {fileID: 2100000, guid: ebc06ff9313ebf94d8cb9e7d15a65b01, type: 2}
+  windowGlass: {fileID: 2100000, guid: 2eadb74c8fb4fc7458cee6986d1f67aa, type: 2}
+  windowBlinds: {fileID: 2100000, guid: 0d049e3695dd5c94db595bb0a2e845dd, type: 2}
+  foliageDesert: {fileID: 2100000, guid: a39d353adc09d2249bd8d22cfb482586, type: 2}
+  mesquiteBark: {fileID: 2100000, guid: a219552ecbcc8c1489de33d4a5bd2bca, type: 2}
+  desertRidge: {fileID: 2100000, guid: 58983922b2353474689349ce682c9769, type: 2}
+  emissiveBulb: {fileID: 2100000, guid: d7400fe4203aab249a687905baf20404, type: 2}
+  emissiveRedLed: {fileID: 2100000, guid: 861c958458cfdc841b067289a2d0a91c, type: 2}
+  menuCameraFov: 44
+  gameplayCameraFov: 60
+  targetFps: 60
+  maxVisibleTrianglesBudget: 250000
+  maxDrawCallsBudget: 300

@@ -1,0 +1,25 @@
+{
+    "name": "MUUKIA.Tests.EditMode",
+    "rootNamespace": "MUUKIA.Tests.EditMode",
+    "references": [
+        "MUUKIA.Game.Runtime",
+        "MUUKIA.Art.Runtime",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
