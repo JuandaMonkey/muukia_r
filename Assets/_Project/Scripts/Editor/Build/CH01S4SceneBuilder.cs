@@ -54,6 +54,7 @@ namespace MUUKIA.BuildTools
             CH01OutdoorSceneBuilder.BuildGameplayUI(so.TextTableMaster as TextTableSO, data.CrashObjective);
             CH01OutdoorSceneBuilder.AddExit(env, new Vector3(11f, 0.9f, 22f), SceneTransitionManager.SCENE_CH01_PURSUIT,
                 "ch01_s5_crash_exit", data.CrashObjective.ObjectiveId);
+            CH01V2RoadAndS4ArtPass.ApplyCrash(env, mats, null);
             SaveScene(scene, CrashPath);
         }
 
@@ -89,6 +90,7 @@ namespace MUUKIA.BuildTools
             var finish = CH01OutdoorSceneBuilder.Box(env, "Trigger_PursuitEscape", new Vector3(0f, 1f, 41f), new Vector3(12f, 2.5f, 2f), null, true);
             finish.AddComponent<ChaseFinishTrigger>().Configure(director);
             AddKinematicTriggerBody(finish);
+            CH01V2RoadAndS4ArtPass.ApplyPursuit(env, mats, null);
             BuildReflect.AssignSceneAudioMixerGroups();
             SaveScene(scene, PursuitPath);
         }
@@ -121,6 +123,7 @@ namespace MUUKIA.BuildTools
             AddBatteryPickup(env, "BatteryPickup_Crypts_B", new Vector3(2f, 0.7f, 23f), so, mats);
             CH01OutdoorSceneBuilder.AddExit(env, new Vector3(0f, 0.9f, 34f), SceneTransitionManager.SCENE_CH01_END,
                 "ch01_s7_crypts_exit", data.CryptsObjective.ObjectiveId);
+            CH01V2RoadAndS4ArtPass.ApplyCrypts(env, mats);
             SaveScene(scene, CryptsPath);
         }
 
@@ -141,6 +144,7 @@ namespace MUUKIA.BuildTools
             sound.loop = true; sound.playOnAwake = false;
             var end = new GameObject("[CH01_End] Sequence").AddComponent<ChapterEndSequence>();
             end.Configure(data.SofiVoice, sound, PrologueAudioFactory.BuildAll().TenabarisLoop, black, credits, so.TextTableMaster as TextTableSO);
+            CH01V2RoadAndS4ArtPass.ApplyEnd(env, mats);
             BuildReflect.AssignSceneAudioMixerGroups();
             SaveScene(scene, EndPath);
         }

@@ -44,6 +44,7 @@ namespace MUUKIA.BuildTools
             BuildGameplayUI(so.TextTableMaster as TextTableSO, s3.RoadObjective);
             AddExit(env, new Vector3(0f, 0.9f, 61f), SceneTransitionManager.SCENE_CH01_OBREGON,
                 "ch01_03_road_end", s3.RoadObjective.ObjectiveId);
+            CH01V2RoadAndS4ArtPass.ApplyRoad(env, mats, null);
             BuildReflect.AssignSceneAudioMixerGroups();
             EditorSceneManager.SaveScene(scene, RoadPath);
         }
@@ -80,6 +81,7 @@ namespace MUUKIA.BuildTools
             Collider victimCollider = victimPlaceholder.GetComponent<Collider>();
             if (victimCollider != null) victimCollider.isTrigger = true;
             configHost.AddComponent<ObregonSceneConfigHolder>().Configure(config, accessBarrier, victimPlaceholder);
+            CH01V2RoadAndS4ArtPass.ApplyObregon(env, mats, props);
             BuildReflect.AssignSceneAudioMixerGroups();
             EditorSceneManager.SaveScene(scene, ObregonPath);
         }
@@ -120,6 +122,7 @@ namespace MUUKIA.BuildTools
             volume.size = new Vector3(11f, 8f, 13f);
             volume.isTrigger = true;
             var visible = Spawn(place.transform, "BlockoutVolume_Visual", new Vector3(0f, 3.5f, 0f), new Vector3(11f, 7f, 13f), mats.MetalRustCorrugated);
+            visible.transform.localPosition = new Vector3(0f, 3.5f, 0f);
             foreach (Collider collider in place.GetComponentsInChildren<Collider>())
                 if (collider.gameObject != place) Object.DestroyImmediate(collider);
             BuildReflect.SetBool(place.AddComponent<PlaceholderLocationMarker>(), "isReplaceable", true);
@@ -249,6 +252,13 @@ namespace MUUKIA.BuildTools
             if (trigger)
             {
                 BoxCollider box = go.GetComponent<BoxCollider>(); if (box != null) box.isTrigger = true;
+                if (mat == null)
+                {
+                    Renderer mr = go.GetComponent<Renderer>();
+                    if (mr != null) Object.DestroyImmediate(mr);
+                    MeshFilter mf = go.GetComponent<MeshFilter>();
+                    if (mf != null) Object.DestroyImmediate(mf);
+                }
             }
             return go;
         }

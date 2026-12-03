@@ -80,6 +80,7 @@ namespace MUUKIA.BuildTools
             GameObject player = BuildPlayerForScene(audio, chars, so, actions, out Camera mainCam);
             BuildUIAndDirector(tex, audio, so, extSo, momComp, player.GetComponent<HoldInteractionController>(), mainCam);
             ApplyClinicLighting(env);
+            CH01V2ClinicAndMontageArtPass.ApplyClinic(env, mats, props);
 
             var ambGo = new GameObject("AMB_Clinic_Morning");
             var ambSrc = ambGo.AddComponent<AudioSource>();

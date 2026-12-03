@@ -90,6 +90,7 @@ namespace MUUKIA.BuildTools
             BuildReflect.SetEnum(ambCh, "channel", 2); // Ambience
 
             BuildMontageUIAndDirector(tex, audio, so, pd, cam, pose1, pose2, pose3, beat1Set, beat2Set, beat3Set, musicSrc, ambSrc);
+            CH01V2ClinicAndMontageArtPass.ApplyMontage(envRoot, mats, props);
 
             BuildReflect.AssignSceneAudioMixerGroups();
             EditorSceneManager.SaveScene(scene, ScenePath);

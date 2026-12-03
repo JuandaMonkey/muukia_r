@@ -205,7 +205,7 @@ namespace MUUKIA.BuildTools
                 float aL = sumL / cnt, aR = sumR / cnt, aC = sumC / cnt, aF = sumF / cnt, aV = sumV / cnt, aG = sumG / cnt;
 
                 var flags = new List<string>();
-                if (!isRef && sceneName != "CH01_End")
+                if (!isRef)
                 {
                     if (aF > Mathf.Min(0.72f, refFlat + 0.14f) || aC < refContrast * 0.65f) flags.Add("PLANA");
                     if (aR < 0.24f || (minP05 > 0.14f && aC < 0.13f)) flags.Add("LAVADA");
