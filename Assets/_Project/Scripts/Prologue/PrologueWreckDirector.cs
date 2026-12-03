@@ -145,15 +145,15 @@ namespace MUUKIA
             InventoryFlags.SetFlag(PrologueMetrics.FlagPrologueCompleted, true);
             InventoryFlags.SetFlag(PrologueMetrics.FlagObstacle2Cleared, false);
             // HasMirror y MirrorGivenToSofi permanecen persistidos en NarrativeFlags para el resto del juego
-            SaveSystem.SaveCheckpoint(SceneTransitionManager.SCENE_CH01_CASA, "SpawnPoint_Casa");
+            SaveSystem.SaveCheckpoint(SceneTransitionManager.SCENE_MONTAGE_01, "SpawnPoint_Montage");
 
             if (SceneTransitionManager.Instance != null)
             {
-                SceneTransitionManager.Instance.TransitionToScene(SceneTransitionManager.SCENE_CH01_CASA, 0.3f);
+                SceneTransitionManager.Instance.TransitionToScene(SceneTransitionManager.SCENE_MONTAGE_01, 0.3f);
             }
             else
             {
-                UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_CH01_CASA);
+                UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_MONTAGE_01);
             }
         }
     }

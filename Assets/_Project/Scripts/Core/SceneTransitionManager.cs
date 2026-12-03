@@ -21,15 +21,37 @@ namespace MUUKIA
         [SerializeField] private float defaultFadeDuration = 1.0f;
 
         [Header("Configuración de Flujo")]
+        public const string SCENE_BOOTSTRAP = "Bootstrap";
         public const string SCENE_MAIN_MENU = "MainMenu";
         public const string SCENE_PR01_CASA = "PR01_Casa";
         public const string SCENE_PR02_AUTOBUS = "PR02_Autobus";
         public const string SCENE_PR03_RESTOS = "PR03_Restos";
-        public const string SCENE_CH01_CASA = "CH01_Casa";
-        public const string SCENE_CH01_CLINICA = "CH01_Clinica";
-        public const string SCENE_CH01_OBREGON = "CH01_Obregon";
-        public const string SCENE_CH01_CARRETERA = "CH01_Carretera";
-        public const string SCENE_CH01_CRIPTAS = "CH01_Criptas";
+        public const string SCENE_MONTAGE_01 = "MONTAGE_01";
+        public const string SCENE_CH01_HOME = "CH01_01_Home";
+        public const string SCENE_CH01_CLINIC = "CH01_02_Clinic";
+        public const string SCENE_CH01_ROAD = "CH01_03_Road";
+        public const string SCENE_CH01_OBREGON = "CH01_04_Obregon";
+        public const string SCENE_CH01_CRASH = "CH01_05_Crash";
+        public const string SCENE_CH01_PURSUIT = "CH01_06_Pursuit";
+        public const string SCENE_CH01_CRYPTS = "CH01_07_Crypts";
+        public const string SCENE_CH01_END = "CH01_End";
+
+        public static readonly string[] CanonicalFlow =
+        {
+            SCENE_MAIN_MENU,
+            SCENE_PR01_CASA,
+            SCENE_PR02_AUTOBUS,
+            SCENE_PR03_RESTOS,
+            SCENE_MONTAGE_01,
+            SCENE_CH01_HOME,
+            SCENE_CH01_CLINIC,
+            SCENE_CH01_ROAD,
+            SCENE_CH01_OBREGON,
+            SCENE_CH01_CRASH,
+            SCENE_CH01_PURSUIT,
+            SCENE_CH01_CRYPTS,
+            SCENE_CH01_END
+        };
 
         public bool IsTransitioning { get; private set; }
 
@@ -197,12 +219,16 @@ namespace MUUKIA
                 case SCENE_MAIN_MENU: return SCENE_PR01_CASA;
                 case SCENE_PR01_CASA: return SCENE_PR02_AUTOBUS;
                 case SCENE_PR02_AUTOBUS: return SCENE_PR03_RESTOS;
-                case SCENE_PR03_RESTOS: return SCENE_CH01_CASA;
-                case SCENE_CH01_CASA: return SCENE_CH01_CLINICA;
-                case SCENE_CH01_CLINICA: return SCENE_CH01_CARRETERA;
-                case SCENE_CH01_CARRETERA: return SCENE_CH01_OBREGON;
-                case SCENE_CH01_OBREGON: return SCENE_CH01_CRIPTAS;
-                case SCENE_CH01_CRIPTAS: return SCENE_MAIN_MENU;
+                case SCENE_PR03_RESTOS: return SCENE_MONTAGE_01;
+                case SCENE_MONTAGE_01: return SCENE_CH01_HOME;
+                case SCENE_CH01_HOME: return SCENE_CH01_CLINIC;
+                case SCENE_CH01_CLINIC: return SCENE_CH01_ROAD;
+                case SCENE_CH01_ROAD: return SCENE_CH01_OBREGON;
+                case SCENE_CH01_OBREGON: return SCENE_CH01_CRASH;
+                case SCENE_CH01_CRASH: return SCENE_CH01_PURSUIT;
+                case SCENE_CH01_PURSUIT: return SCENE_CH01_CRYPTS;
+                case SCENE_CH01_CRYPTS: return SCENE_CH01_END;
+                case SCENE_CH01_END: return SCENE_MAIN_MENU;
                 default: return SCENE_MAIN_MENU;
             }
         }

@@ -1,0 +1,179 @@
+#if UNITY_EDITOR
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+
+namespace MUUKIA.BuildTools
+{
+    /// <summary>
+    /// Extiende SO_TextTable_Master y crea los ScriptableObjects de Montaje, Clínica y Capítulo 1
+    /// manteniendo ScriptableObjectFactory por debajo de 500 líneas.
+    /// </summary>
+    public static class Chapter1SoFactory
+    {
+        public const string NarrativeSoDir = "Assets/_Project/ScriptableObjects/Narrative";
+        public const string ClinicDir = "Assets/_Project/Scenes/Chapter1/CH01_02_Clinic";
+
+        public sealed class ExtendedSoLibrary
+        {
+            public ScriptableObject StatuePresentState;
+            public ScriptableObject ObjClinicAccompany;
+            public ScriptableObject ObjClinicCar;
+            public ScriptableObject PhoneMsgRamirez;
+        }
+
+        public static ExtendedSoLibrary BuildAll(AudioFactory.AudioLibrary audio, ScriptableObject masterTable)
+        {
+            BuildReflect.EnsureDir(NarrativeSoDir);
+            BuildReflect.EnsureDir(ClinicDir);
+
+            AppendChapterTextEntries(masterTable);
+
+            var statueState = BuildReflect.LoadOrCreateSO(
+                NarrativeSoDir + "/SO_StatuePresentState.asset",
+                "MUUKIA.StatuePresentStateSO");
+            BuildReflect.SetEnum(statueState, "mode", (int)StatuePresentMode.RestoredNewStatue);
+            BuildReflect.SetBool(statueState, "fallsDuringCrashScene", true);
+            BuildReflect.SetStr(statueState, "descriptionKey", "ch01.s5.statue_state");
+            EditorUtility.SetDirty(statueState);
+
+            var objClinicCar = MakeObjective(
+                ClinicDir + "/SO_Objective_CH01_S2_BoardCar.asset",
+                "ch01_s2_board_car",
+                "obj.ch01.s2.car.title",
+                "obj.ch01.s2.car.desc",
+                null,
+                masterTable);
+
+            var objClinicMom = MakeObjective(
+                ClinicDir + "/SO_Objective_CH01_S2_AccompanyMom.asset",
+                "ch01_s2_accompany_mom",
+                "obj.ch01.s2.mom.title",
+                "obj.ch01.s2.mom.desc",
+                objClinicCar,
+                masterTable);
+
+            var ramirezMsg = BuildReflect.LoadOrCreateSO(
+                ClinicDir + "/SO_PhoneMsg_Ramirez.asset",
+                "MUUKIA.PhoneMessageSO");
+            BuildReflect.SetStr(ramirezMsg, "messageId", "msg_ch01_s2_ramirez");
+            BuildReflect.SetObj(ramirezMsg, "textTable", masterTable);
+            BuildReflect.SetStr(ramirezMsg, "senderKey", "speaker.ramirez");
+            BuildReflect.SetStr(ramirezMsg, "bodyKey", "dlg.ch01.s2.ramirez");
+            BuildReflect.SetStr(ramirezMsg, "timestampText", "09:42");
+            BuildReflect.SetFloat(ramirezMsg, "displayDuration", 6.5f);
+            BuildReflect.SetObj(ramirezMsg, "vibrateClip", audio != null ? audio.CamcorderRecBeep : null);
+            EditorUtility.SetDirty(ramirezMsg);
+
+            AssetDatabase.SaveAssets();
+
+            return new ExtendedSoLibrary
+            {
+                StatuePresentState = statueState,
+                ObjClinicAccompany = objClinicMom,
+                ObjClinicCar = objClinicCar,
+                PhoneMsgRamirez = ramirezMsg
+            };
+        }
+
+        public static void UpsertTextEntries(ScriptableObject table, IReadOnlyList<(string key, string es)> newEntries)
+        {
+            if (table == null || newEntries == null) return;
+
+            var so = new SerializedObject(table);
+            SerializedProperty prop = so.FindProperty("entries");
+            var existingIndex = new Dictionary<string, int>();
+            for (int i = 0; i < prop.arraySize; i++)
+            {
+                string k = prop.GetArrayElementAtIndex(i).FindPropertyRelative("key").stringValue;
+                if (!string.IsNullOrEmpty(k) && !existingIndex.ContainsKey(k))
+                {
+                    existingIndex[k] = i;
+                }
+            }
+
+            for (int i = 0; i < newEntries.Count; i++)
+            {
+                var item = newEntries[i];
+                if (existingIndex.TryGetValue(item.key, out int idx))
+                {
+                    SerializedProperty el = prop.GetArrayElementAtIndex(idx);
+                    el.FindPropertyRelative("es").stringValue = item.es;
+                }
+                else
+                {
+                    int newIdx = prop.arraySize;
+                    prop.InsertArrayElementAtIndex(newIdx);
+                    SerializedProperty el = prop.GetArrayElementAtIndex(newIdx);
+                    el.FindPropertyRelative("key").stringValue = item.key;
+                    el.FindPropertyRelative("es").stringValue = item.es;
+                    el.FindPropertyRelative("en").stringValue = string.Empty;
+                    existingIndex[item.key] = newIdx;
+                }
+            }
+
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(table);
+        }
+
+        public static ScriptableObject MakeObjective(string assetPath, string id, string titleK, string descK, ScriptableObject nextObj, ScriptableObject table)
+        {
+            var o = BuildReflect.LoadOrCreateSO(assetPath, "MUUKIA.ObjectiveDefinitionSO");
+            BuildReflect.SetStr(o, "objectiveId", id);
+            BuildReflect.SetStr(o, "titleKey", titleK);
+            BuildReflect.SetStr(o, "descriptionKey", descK);
+            BuildReflect.SetObj(o, "nextObjective", nextObj);
+            BuildReflect.SetObj(o, "textTable", table);
+            EditorUtility.SetDirty(o);
+            return o;
+        }
+
+        private static void AppendChapterTextEntries(ScriptableObject masterTable)
+        {
+            var entries = new List<(string key, string es)>
+            {
+                // Nombres de sección en SaveSystem
+                ("scene.montage.01", "Montaje · Años posteriores"),
+                ("scene.ch01.home", "CH01 · Hermosillo"),
+                ("scene.ch01.clinic", "CH01 · Clínica"),
+                ("scene.ch01.road", "CH01 · Carretera"),
+                ("scene.ch01.obregon", "CH01 · Ciudad Obregón"),
+                ("scene.ch01.crash", "CH01 · Accidente"),
+                ("scene.ch01.pursuit", "CH01 · Persecución"),
+                ("scene.ch01.crypts", "CH01 · Las criptas"),
+                ("scene.ch01.end", "CH01 · Cierre"),
+
+                // Prompts nuevos
+                ("ui.prompt.pickup_battery", "Tomar batería"),
+                ("ui.prompt.start_car", "Mantener [E] Encender automóvil"),
+                ("ui.prompt.clinic_wait_mom", "Acompaña a mamá a la entrada"),
+                ("ui.prompt.talk_neighbor", "Hablar con vecino [PENDIENTE DE GUION]"),
+
+                // Montaje literal §3
+                ("montage.beat1.caption", "MONTAJE — AÑOS POSTERIORES AL ACCIDENTE"),
+                ("montage.beat2.caption", "Búsqueda sin resultados — Fotografía y carteles de Sofía"),
+                ("montage.beat3.missing", "La desaparición de Sofía y de los demás niños nunca fue esclarecida."),
+                ("montage.beat3.mother", "Con el paso de los años, la madre de Gustavo comienza a presentar problemas psicológicos severos como consecuencia del trauma, el duelo y la incertidumbre que nunca pudo resolver. Su estado deteriora su vida cotidiana y necesita atención psiquiátrica."),
+                ("montage.beat3.grows", "Gustavo crece."),
+                ("montage.beat3.guilt", "Y con él, la culpa."),
+                ("montage.beat3.chapter", "CAPÍTULO 1 — EL REGRESO"),
+                ("montage.prompt.continue", "[E] Continuar"),
+
+                // CH01_02_Clinic literal §4
+                ("ch01.s2.location", "Clínica Psiquiátrica · Hermosillo — Mañana"),
+                ("speaker.ramirez", "RAMÍREZ"),
+                ("dlg.ch01.s2.ramirez", "Llegando a Obregón te vas directamente a Fernando Montes de Oca. Hay un asesinato. Necesito el reportaje hoy."),
+                ("obj.ch01.s2.mom.title", "Acompañar a mamá"),
+                ("obj.ch01.s2.mom.desc", "Camina con tu madre hasta la entrada de la clínica psiquiátrica."),
+                ("obj.ch01.s2.car.title", "Partir a Ciudad Obregón"),
+                ("obj.ch01.s2.car.desc", "Regresa al sedán y enciende el automóvil."),
+
+                // Estado provisional de estatua
+                ("ch01.s5.statue_state", "Estatua ceremonial repuesta sobre el pedestal tras el accidente [PROVISIONAL]")
+            };
+
+            UpsertTextEntries(masterTable, entries);
+        }
+    }
+}
+#endif

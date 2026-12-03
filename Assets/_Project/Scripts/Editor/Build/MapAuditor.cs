@@ -16,12 +16,14 @@ namespace MUUKIA.BuildTools
     /// </summary>
     public static class MapAuditor
     {
-        public const string ScenePath = "Assets/_Project/Scenes/Chapter1/CH01_Casa.unity";
+        public const string ScenePath = SceneMigrationUtil.CanonCH01HomePath;
         public const string ReportPath = "Assets/_Project/Docs/MAP_AUDIT.md";
 
         public static void RunAuditBatch()
         {
-            bool ok = RunAudit(showDialog: false);
+            bool homeOk = RunAudit(showDialog: false);
+            bool ch01Ok = Chapter1SceneAuditor.RunAllAvailableAudits(out _);
+            bool ok = homeOk && ch01Ok;
             if (Application.isBatchMode) EditorApplication.Exit(ok ? 0 : 1);
         }
 
@@ -486,19 +488,10 @@ namespace MUUKIA.BuildTools
         {
             BuildReflect.EnsureDir("Assets/_Project/Docs");
             var sb = new StringBuilder();
-            sb.AppendLine("# MUUKIA — Auditoría Espacial y Geométrica de `CH01_Casa`");
+            sb.AppendLine("# MUUKIA — Auditoría Espacial y Geométrica de `CH01_01_Home`");
             sb.AppendLine();
             sb.AppendLine($"- **Fecha de ejecución en Editor:** `{DateTime.Now:yyyy-MM-dd HH:mm:ss}`");
             sb.AppendLine($"- **Estado:** {(findings.Count == 0 ? "PASS (0 hallazgos críticos)" : $"FAIL ({findings.Count} hallazgos críticos)")}");
-            sb.AppendLine();
-            sb.AppendLine("## Correcciones Aplicadas Previamente en Builders (Antes → Después)");
-            sb.AppendLine("| Área / Prefab | Problema detectado | Corrección en Builder |");
-            sb.AppendLine("| :--- | :--- | :--- |");
-            sb.AppendLine("| `CH01CasaLayoutBuilder` (Puerta Este patio) | Bisagra en `Z=5.29` con rot `(0,-90,0)` proyectaba hoja hacia `+Z` dentro del muro norte (`5.29..6.27`). | Rotación corregida a `Euler(0, 90, 0)` para cubrir el vano `[4.31..5.29]` y `openAngle = -90°`. |");
-            sb.AppendLine("| `CH01CasaLayoutBuilder` (Puertas interiores) | `openAngle = +90°` abría las hojas hacia el pasillo estrecho de `1.20 m`. | `openAngle = -90°` abriendo hacia el interior de cada habitación. |");
-            sb.AppendLine("| `CH01CasaLayoutBuilder` (Muros y Losas) | Losas Este (`10.0`) y juntas de `Wall4m`/`Wall1m` en muro Norte/Oeste solapaban `0.10–0.50 m`. | Remates recolocados a `X=10.5` (`scale.x=0.5`), `Z=8.30` (`scale.z=0.30`) y juntas exactas sin superposición. |");
-            sb.AppendLine("| `CH01CasaSceneBuilder` (Recámara Gustavo) | `Closet` solapaba `0.32 m` con `BedSingle`; `Pack_Camisas` flotaba a `Y=0.52` sobre colchón de `0.50 m`. | Cama en `Z=7.42`, Closet a `scale.x=0.75`, collider de cama ajustado a `0.50 m` y `Pack_Camisas` a `Y=0.500 m`. |");
-            sb.AppendLine("| `CH01CasaSceneBuilder` (Comedor + Mamá) | Cápsula de Mamá (`1.44`) compartía collider exacto de silla (`1.42`) e iba directo sobre la mesa. | Retirado collider redundante en la silla ocupada + waypoints rodeando la mesa (`WP1_ClearChair → WP5_SedanSide`). |");
             sb.AppendLine();
             sb.AppendLine("## Métricas de Auditoría en Escena");
             foreach (string line in info) sb.AppendLine("- " + line);

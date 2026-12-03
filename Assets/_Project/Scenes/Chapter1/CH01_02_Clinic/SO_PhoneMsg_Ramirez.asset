@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1307ade35ccb9e4d97335b7813fe792, type: 3}
+  m_Name: SO_PhoneMsg_Ramirez
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.PhoneMessageSO
+  messageId: msg_ch01_s2_ramirez
+  textTable: {fileID: 11400000, guid: 6f9e743d670b6cd4b93c8a94850dc72f, type: 2}
+  senderKey: speaker.ramirez
+  bodyKey: dlg.ch01.s2.ramirez
+  timestampText: 09:42
+  displayDuration: 6.5
+  vibrateClip: {fileID: 8300000, guid: e30684bedb9322d41932bbd1a25a0b33, type: 3}

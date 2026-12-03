@@ -39,7 +39,10 @@ namespace MUUKIA.BuildTools
                 ValidateBootstrap(errors);
                 ValidateMainMenu(errors, warnings);
                 ValidatePrologueBlockout(errors);
-                ValidateCH01Casa(errors, warnings);
+                ValidateMontage01(errors, warnings);
+                ValidateCH01Home(errors, warnings);
+                ValidateCH01Clinic(errors, warnings);
+                ScriptCompletenessValidator.Run(failOnPending: false, out _);
             }
             finally
             {
@@ -131,12 +134,14 @@ namespace MUUKIA.BuildTools
                 PrologueScene1BlockoutBuilder.ScenePath,
                 PrologueScene2BlockoutBuilder.ScenePath,
                 PrologueScene3BlockoutBuilder.ScenePath,
-                "Assets/_Project/Scenes/Chapter1/CH01_Casa.unity"
+                MontageSceneBuilder.ScenePath,
+                CH01CasaSceneBuilder.ScenePath,
+                CH01ClinicSceneBuilder.ScenePath
             };
             EditorBuildSettingsScene[] scenes = EditorBuildSettings.scenes;
             if (scenes == null || scenes.Length < expected.Length)
             {
-                errors.Add("EditorBuildSettings debe tener Bootstrap(0) -> MainMenu(1) -> PR01_Casa(2) -> PR02_Autobus(3) -> PR03_Restos(4) -> CH01_Casa(5).");
+                errors.Add("EditorBuildSettings debe incluir Bootstrap -> MainMenu -> PR01..PR03 -> MONTAGE_01 -> CH01_01_Home -> CH01_02_Clinic.");
             }
             else
             {
@@ -187,11 +192,20 @@ namespace MUUKIA.BuildTools
             }
         }
 
-        private static void ValidateCH01Casa(List<string> errors, List<string> warnings)
+        private static void ValidateMontage01(List<string> errors, List<string> warnings)
         {
-            const string p = "Assets/_Project/Scenes/Chapter1/CH01_Casa.unity";
-            if (!OpenScene(p, "CH01_Casa", errors)) return;
-            CheckMissingScriptsAndPinkMaterials("CH01_Casa", errors);
+            string p = MontageSceneBuilder.ScenePath;
+            if (!OpenScene(p, "MONTAGE_01", errors)) return;
+            CheckMissingScriptsAndPinkMaterials("MONTAGE_01", errors);
+            RequireComp("MONTAGE_01", "MUUKIA.MontageDirector", errors);
+            CheckFontsAndAudio("MONTAGE_01", errors, warnings);
+        }
+
+        private static void ValidateCH01Home(List<string> errors, List<string> warnings)
+        {
+            string p = CH01CasaSceneBuilder.ScenePath;
+            if (!OpenScene(p, "CH01_01_Home", errors)) return;
+            CheckMissingScriptsAndPinkMaterials("CH01_01_Home", errors);
 
             Component player = RequireComp("CH01_Casa", "PlayerMovement", errors);
             if (player != null)
@@ -239,7 +253,21 @@ namespace MUUKIA.BuildTools
             if (shadowCount > 4)
                 errors.Add($"CH01_Casa excede máximo de luces con sombra activas ({shadowCount} > 4).");
 
-            CheckFontsAndAudio("CH01_Casa", errors, warnings);
+            CheckFontsAndAudio("CH01_01_Home", errors, warnings);
+        }
+
+        private static void ValidateCH01Clinic(List<string> errors, List<string> warnings)
+        {
+            string p = CH01ClinicSceneBuilder.ScenePath;
+            if (!OpenScene(p, "CH01_02_Clinic", errors)) return;
+            CheckMissingScriptsAndPinkMaterials("CH01_02_Clinic", errors);
+            RequireComp("CH01_02_Clinic", "PlayerMovement", errors);
+            RequireComp("CH01_02_Clinic", "MUUKIA.CH01ClinicDirector", errors);
+            RequireComp("CH01_02_Clinic", "MUUKIA.PhoneMessageUI", errors);
+            RequireComp("CH01_02_Clinic", "MUUKIA.CamcorderController", errors);
+            RequireComp("CH01_02_Clinic", "MUUKIA.BatterySystem", errors);
+            RequireComp("CH01_02_Clinic", "MUUKIA.ClinicCarInteractable", errors);
+            CheckFontsAndAudio("CH01_02_Clinic", errors, warnings);
         }
 
         private static bool OpenScene(string path, string label, List<string> errors)

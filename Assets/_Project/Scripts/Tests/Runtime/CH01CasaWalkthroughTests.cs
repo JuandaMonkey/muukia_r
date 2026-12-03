@@ -16,11 +16,11 @@ namespace MUUKIA.Tests.PlayMode
         [UnityTest]
         public IEnumerator CH01Casa_FullEndToEndWalkthrough_SavesCheckpointAndSetsFatherFlag()
         {
-            Assert.IsTrue(Application.CanStreamedLevelBeLoaded("CH01_Casa"),
-                "CH01_Casa debe estar incluida en Build Settings.");
+            Assert.IsTrue(Application.CanStreamedLevelBeLoaded(SceneTransitionManager.SCENE_CH01_HOME),
+                "CH01_01_Home debe estar incluida en Build Settings.");
 
             CheckpointSystem.EnsureInstance().ResetAllProgress();
-            AsyncOperation op = SceneManager.LoadSceneAsync("CH01_Casa", LoadSceneMode.Single);
+            AsyncOperation op = SceneManager.LoadSceneAsync(SceneTransitionManager.SCENE_CH01_HOME, LoadSceneMode.Single);
             while (!op.isDone) yield return null;
             yield return null;
             yield return new WaitForSecondsRealtime(0.2f);

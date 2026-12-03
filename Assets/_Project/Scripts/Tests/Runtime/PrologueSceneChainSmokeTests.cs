@@ -9,14 +9,14 @@ namespace MUUKIA.Tests.PlayMode
 {
     /// <summary>
     /// Integración básica del recorrido lineal en el orden de Build Settings:
-    /// Menú, tres escenas del Prólogo y entrega a CH01_Casa.
+    /// Menú, tres escenas del Prólogo, Montaje y entrega a CH01_01_Home.
     /// </summary>
     public sealed class PrologueSceneChainSmokeTests
     {
         [UnityTest]
         public IEnumerator MainMenuToPrologueAndChapter1_ScenesLoadWithTheirDirectors()
         {
-            string[] scenes = { "MainMenu", "PR01_Casa", "PR02_Autobus", "PR03_Restos", "CH01_Casa" };
+            string[] scenes = { "MainMenu", "PR01_Casa", "PR02_Autobus", "PR03_Restos", SceneTransitionManager.SCENE_MONTAGE_01, SceneTransitionManager.SCENE_CH01_HOME };
             foreach (string sceneName in scenes)
             {
                 Assert.IsTrue(Application.CanStreamedLevelBeLoaded(sceneName),
@@ -83,10 +83,10 @@ namespace MUUKIA.Tests.PlayMode
                         wreck.NotifyObstacle2Cleared();
                         wreck.TriggerDancerEncounter();
                         float endDeadline = Time.realtimeSinceStartup + 10f;
-                        while (SceneManager.GetActiveScene().name != "CH01_Casa" && Time.realtimeSinceStartup < endDeadline)
+                        while (SceneManager.GetActiveScene().name != SceneTransitionManager.SCENE_MONTAGE_01 && Time.realtimeSinceStartup < endDeadline)
                             yield return null;
-                        Assert.AreEqual("CH01_Casa", SceneManager.GetActiveScene().name,
-                            "El encuentro final de PR03 debe cerrar el Prólogo y entregar a CH01.");
+                        Assert.AreEqual(SceneTransitionManager.SCENE_MONTAGE_01, SceneManager.GetActiveScene().name,
+                            "El encuentro final de PR03 debe cerrar el Prólogo y entregar al Montaje canónico.");
                         Assert.IsTrue(InventoryFlags.HasFlag(PrologueMetrics.FlagPrologueCompleted));
                         Assert.IsTrue(InventoryFlags.HasMirror);
                         Assert.IsTrue(InventoryFlags.MirrorGivenToSofi);

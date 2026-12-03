@@ -92,6 +92,22 @@ namespace MUUKIA
             return pad != null && pad.buttonWest.wasPressedThisFrame;
         }
 
+        public static bool IsInteractHeld()
+        {
+            Keyboard kb = Keyboard.current;
+            if (kb != null && kb.eKey.isPressed) return true;
+            Gamepad pad = Gamepad.current;
+            return pad != null && pad.buttonWest.isPressed;
+        }
+
+        public static bool WasReloadBatteryPressedThisFrame()
+        {
+            Keyboard kb = Keyboard.current;
+            if (kb != null && kb.bKey.wasPressedThisFrame) return true;
+            Gamepad pad = Gamepad.current;
+            return pad != null && pad.dpad.up.wasPressedThisFrame;
+        }
+
         public static bool WasCameraPressedThisFrame()
         {
             Keyboard kb = Keyboard.current;

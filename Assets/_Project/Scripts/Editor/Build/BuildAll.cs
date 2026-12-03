@@ -33,6 +33,12 @@ namespace MUUKIA
                 if (Application.isBatchMode) EditorApplication.Exit(1);
                 return;
             }
+            if (!MUUKIA.BuildTools.ScriptCompletenessValidator.Run(failOnPending: true, out _))
+            {
+                Debug.LogError("[MUUKIA Build] Abortando BuildPlayer por textos pendientes de guion ([PENDIENTE DE GUION]).");
+                if (Application.isBatchMode) EditorApplication.Exit(1);
+                return;
+            }
 
             string outDir = "Build/MUUKIA_Playable";
             MUUKIA.BuildTools.BuildReflect.EnsureDir(outDir);
@@ -114,12 +120,16 @@ namespace MUUKIA.BuildTools
         {
             try
             {
+                SceneMigrationUtil.EnsureCanonicalSceneLocations();
                 SharedAssets assets = PrepareSharedAssets();
+                var extSo = Chapter1SoFactory.BuildAll(assets.Audio, assets.So.TextTableMaster);
                 BootstrapSceneBuilder.BuildBootstrapScene(assets.So);
                 MainMenuSceneBuilder.BuildMainMenuScene(assets.Textures, assets.Materials, assets.Audio, assets.House, assets.Props, assets.So);
                 PrologueArtStyleBuilder.SyncMainMenuVolumeOnProfile();
                 PrologueBlockoutAuditor.BuildAllPrologueBlockoutScenes();
+                MontageSceneBuilder.BuildMontageScene(assets.Textures, assets.Materials, assets.Audio, assets.House, assets.Props, assets.Chars, assets.So);
                 CH01CasaSceneBuilder.BuildCH01CasaScene(assets.Textures, assets.Materials, assets.Audio, assets.House, assets.Props, assets.Chars, assets.So);
+                CH01ClinicSceneBuilder.BuildClinicScene(assets.Textures, assets.Materials, assets.Audio, assets.House, assets.Props, assets.Chars, assets.So, extSo);
                 ConfigureBuildSettings();
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
@@ -166,7 +176,9 @@ namespace MUUKIA.BuildTools
                 new EditorBuildSettingsScene(PrologueScene1BlockoutBuilder.ScenePath, true),
                 new EditorBuildSettingsScene(PrologueScene2BlockoutBuilder.ScenePath, true),
                 new EditorBuildSettingsScene(PrologueScene3BlockoutBuilder.ScenePath, true),
-                new EditorBuildSettingsScene("Assets/_Project/Scenes/Chapter1/CH01_Casa.unity", true)
+                new EditorBuildSettingsScene(MontageSceneBuilder.ScenePath, true),
+                new EditorBuildSettingsScene(CH01CasaSceneBuilder.ScenePath, true),
+                new EditorBuildSettingsScene(CH01ClinicSceneBuilder.ScenePath, true)
             };
         }
 

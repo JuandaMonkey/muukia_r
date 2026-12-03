@@ -54,6 +54,7 @@ namespace MUUKIA
             if (NarrativeFlags.Instance != null) NarrativeFlags.Instance.ClearAll();
             if (ObjectiveSystem.Instance != null) ObjectiveSystem.Instance.ClearAll();
             if (ClueSystem.Instance != null) ClueSystem.Instance.ClearAll();
+            if (DiarySystem.Instance != null) DiarySystem.Instance.ClearAll();
         }
 
         public void QueueRestore(SaveData data)
@@ -113,6 +114,24 @@ namespace MUUKIA
                 data.discoveredClueIds = ClueSystem.Instance.ExportDiscoveredIds();
             }
 
+            if (DiarySystem.Instance != null)
+            {
+                data.diaryEntryIds = DiarySystem.Instance.ExportEntryIds();
+            }
+
+            EvidenceRecorder recorder = FindAnyObjectByType<EvidenceRecorder>();
+            if (recorder != null)
+            {
+                data.recordedEvidenceIds = recorder.ExportRecordedIds();
+            }
+
+            BatterySystem battery = FindAnyObjectByType<BatterySystem>();
+            if (battery != null)
+            {
+                data.batteryLevel = battery.CurrentCharge;
+                data.reserveBatteries = battery.ReserveBatteries;
+            }
+
             return data;
         }
 
@@ -126,6 +145,19 @@ namespace MUUKIA
                 data.activeObjectiveIds,
                 data.completedObjectiveIds);
             ClueSystem.EnsureInstance().ImportDiscoveredIds(data.discoveredClueIds);
+            DiarySystem.EnsureInstance().ImportEntryIds(data.diaryEntryIds);
+
+            EvidenceRecorder recorder = FindAnyObjectByType<EvidenceRecorder>();
+            if (recorder != null)
+            {
+                recorder.ImportRecordedIds(data.recordedEvidenceIds);
+            }
+
+            BatterySystem battery = FindAnyObjectByType<BatterySystem>();
+            if (battery != null && data.version >= 3)
+            {
+                battery.ImportState(data.batteryLevel, data.reserveBatteries);
+            }
         }
 
         private static void TryPlacePlayerAtSavedSpawn(string spawnPointId, Transform playerTransform)

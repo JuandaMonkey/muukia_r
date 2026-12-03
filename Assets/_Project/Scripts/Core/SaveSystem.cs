@@ -22,6 +22,10 @@ namespace MUUKIA
         public string[] activeObjectiveIds;
         public string[] completedObjectiveIds;
         public string[] discoveredClueIds;
+        public string[] recordedEvidenceIds;
+        public string[] diaryEntryIds;
+        public float batteryLevel = 0.85f;
+        public int reserveBatteries = 1;
     }
 
     /// <summary>
@@ -29,7 +33,7 @@ namespace MUUKIA
     /// </summary>
     public static class SaveSystem
     {
-        public const int CurrentVersion = 2;
+        public const int CurrentVersion = 3;
         private const string FileName = "muukia_checkpoint.json";
 
         public static string SavePath => Path.Combine(Application.persistentDataPath, FileName);
@@ -40,11 +44,14 @@ namespace MUUKIA
             SceneTransitionManager.SCENE_PR01_CASA,
             SceneTransitionManager.SCENE_PR02_AUTOBUS,
             SceneTransitionManager.SCENE_PR03_RESTOS,
-            SceneTransitionManager.SCENE_CH01_CASA,
-            SceneTransitionManager.SCENE_CH01_CLINICA,
-            SceneTransitionManager.SCENE_CH01_CARRETERA,
+            SceneTransitionManager.SCENE_MONTAGE_01,
+            SceneTransitionManager.SCENE_CH01_HOME,
+            SceneTransitionManager.SCENE_CH01_CLINIC,
+            SceneTransitionManager.SCENE_CH01_ROAD,
             SceneTransitionManager.SCENE_CH01_OBREGON,
-            SceneTransitionManager.SCENE_CH01_CRIPTAS
+            SceneTransitionManager.SCENE_CH01_CRASH,
+            SceneTransitionManager.SCENE_CH01_PURSUIT,
+            SceneTransitionManager.SCENE_CH01_CRYPTS
         };
 
         public static bool IsCheckpointScene(string sceneName)
@@ -52,18 +59,34 @@ namespace MUUKIA
             return Array.IndexOf(CheckpointScenes, sceneName) >= 0;
         }
 
-        public static string GetSectionTitle(string sceneName)
+        public static string NormalizeLegacySceneName(string sceneName)
         {
             switch (sceneName)
+            {
+                case "CH01_Casa": return SceneTransitionManager.SCENE_CH01_HOME;
+                case "CH01_Clinica": return SceneTransitionManager.SCENE_CH01_CLINIC;
+                case "CH01_Carretera": return SceneTransitionManager.SCENE_CH01_ROAD;
+                case "CH01_Criptas": return SceneTransitionManager.SCENE_CH01_CRYPTS;
+                default: return sceneName;
+            }
+        }
+
+        public static string GetSectionTitle(string sceneName)
+        {
+            switch (NormalizeLegacySceneName(sceneName))
             {
                 case SceneTransitionManager.SCENE_PR01_CASA: return TextLookup.Resolve("scene.pr01.casa", fallbackIfMissing: "Prólogo · Casa");
                 case SceneTransitionManager.SCENE_PR02_AUTOBUS: return TextLookup.Resolve("scene.pr02.autobus", fallbackIfMissing: "Prólogo · Carretera");
                 case SceneTransitionManager.SCENE_PR03_RESTOS: return TextLookup.Resolve("scene.pr03.restos", fallbackIfMissing: "Prólogo · Restos");
-                case SceneTransitionManager.SCENE_CH01_CASA: return TextLookup.Resolve("scene.ch01.casa", fallbackIfMissing: "CH01 · Hermosillo");
-                case SceneTransitionManager.SCENE_CH01_CLINICA: return TextLookup.Resolve("scene.ch01.clinica", fallbackIfMissing: "CH01 · Clínica");
-                case SceneTransitionManager.SCENE_CH01_CARRETERA: return TextLookup.Resolve("scene.ch01.carretera", fallbackIfMissing: "CH01 · Carretera");
+                case SceneTransitionManager.SCENE_MONTAGE_01: return TextLookup.Resolve("scene.montage.01", fallbackIfMissing: "Montaje · Años posteriores");
+                case SceneTransitionManager.SCENE_CH01_HOME: return TextLookup.Resolve("scene.ch01.home", fallbackIfMissing: "CH01 · Hermosillo");
+                case SceneTransitionManager.SCENE_CH01_CLINIC: return TextLookup.Resolve("scene.ch01.clinic", fallbackIfMissing: "CH01 · Clínica");
+                case SceneTransitionManager.SCENE_CH01_ROAD: return TextLookup.Resolve("scene.ch01.road", fallbackIfMissing: "CH01 · Carretera");
                 case SceneTransitionManager.SCENE_CH01_OBREGON: return TextLookup.Resolve("scene.ch01.obregon", fallbackIfMissing: "CH01 · Ciudad Obregón");
-                case SceneTransitionManager.SCENE_CH01_CRIPTAS: return TextLookup.Resolve("scene.ch01.criptas", fallbackIfMissing: "CH01 · Las criptas");
+                case SceneTransitionManager.SCENE_CH01_CRASH: return TextLookup.Resolve("scene.ch01.crash", fallbackIfMissing: "CH01 · Accidente");
+                case SceneTransitionManager.SCENE_CH01_PURSUIT: return TextLookup.Resolve("scene.ch01.pursuit", fallbackIfMissing: "CH01 · Persecución");
+                case SceneTransitionManager.SCENE_CH01_CRYPTS: return TextLookup.Resolve("scene.ch01.crypts", fallbackIfMissing: "CH01 · Las criptas");
+                case SceneTransitionManager.SCENE_CH01_END: return TextLookup.Resolve("scene.ch01.end", fallbackIfMissing: "CH01 · Cierre");
                 default: return TextLookup.Resolve("scene.ch01.default", fallbackIfMissing: "CH01");
             }
         }
@@ -82,6 +105,7 @@ namespace MUUKIA
                 if (!File.Exists(SavePath)) return false;
                 SaveData parsed = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
                 if (parsed == null || string.IsNullOrEmpty(parsed.sceneName)) return false;
+                parsed.sceneName = NormalizeLegacySceneName(parsed.sceneName);
                 if (!IsCheckpointScene(parsed.sceneName)) return false;
                 if (!Application.CanStreamedLevelBeLoaded(parsed.sceneName)) return false;
                 data = parsed;

@@ -47,10 +47,10 @@ namespace MUUKIA.Tests.PlayMode
         public IEnumerator CH01Casa_LoadsWithPlayerMotherObjectivesAndDialogues()
         {
             Assert.IsTrue(
-                Application.CanStreamedLevelBeLoaded("CH01_Casa"),
-                "CH01_Casa no está en Build Settings. Ejecuta primero en Unity: MUUKIA -> Build -> Construir TODO.");
+                Application.CanStreamedLevelBeLoaded(SceneTransitionManager.SCENE_CH01_HOME),
+                "CH01_01_Home no está en Build Settings. Ejecuta primero en Unity: MUUKIA -> Build -> Construir Juego.");
 
-            AsyncOperation loadOp = SceneManager.LoadSceneAsync("CH01_Casa", LoadSceneMode.Single);
+            AsyncOperation loadOp = SceneManager.LoadSceneAsync(SceneTransitionManager.SCENE_CH01_HOME, LoadSceneMode.Single);
             Assert.NotNull(loadOp);
             while (!loadOp.isDone) yield return null;
 

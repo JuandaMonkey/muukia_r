@@ -218,15 +218,29 @@ namespace MUUKIA
             yield return StartCoroutine(FadeGroup(fadeOverlayGroup, 1f, 1.4f));
 
             CheckpointSystem.EnsureInstance().SaveCheckpoint("SpawnPoint_Casa");
-            SaveSystem.SaveCheckpoint(SceneTransitionManager.SCENE_CH01_CASA, "SpawnPoint_Casa");
+            SaveSystem.SaveCheckpoint(SceneTransitionManager.SCENE_CH01_HOME, "SpawnPoint_Casa");
 
             yield return StartCoroutine(ShowBannerRoutine(TextLookup.Resolve("ch01.s1.chapter_card", masterTextTable), 3.4f));
             yield return new WaitForSeconds(0.4f);
 
-            // Regresa suavemente al menú principal (con Continuar ya activo por el guardado)
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_MAIN_MENU);
+            string nextScene = SceneTransitionManager.SCENE_CH01_CLINIC;
+            if (Application.CanStreamedLevelBeLoaded(nextScene))
+            {
+                if (SceneTransitionManager.Instance != null)
+                {
+                    SceneTransitionManager.Instance.TransitionToScene(nextScene, 0.8f);
+                }
+                else
+                {
+                    UnityEngine.SceneManagement.SceneManager.LoadScene(nextScene);
+                }
+            }
+            else
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+                UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_MAIN_MENU);
+            }
         }
 
         private void HandleDialogueBeatCue(string cueId)

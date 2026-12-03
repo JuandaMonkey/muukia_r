@@ -18,22 +18,19 @@ namespace MUUKIA.BuildTools
     /// </summary>
     public static class CH01CasaSceneBuilder
     {
-        public const string ScenePath = "Assets/_Project/Scenes/Chapter1/CH01_Casa.unity";
+        public const string ScenePath = SceneMigrationUtil.CanonCH01HomePath;
 
         public static void BuildCH01CasaScene(
-            TextureFactory.TextureLibrary tex,
-            MaterialFactory.MaterialLibrary mats,
-            AudioFactory.AudioLibrary audio,
-            PrefabFactory_House.HousePrefabLibrary house,
-            PrefabFactory_Props.PropsPrefabLibrary props,
-            CharacterFactory.CharacterLibrary chars,
-            ScriptableObjectFactory.SoLibrary so)
+            TextureFactory.TextureLibrary tex, MaterialFactory.MaterialLibrary mats, AudioFactory.AudioLibrary audio,
+            PrefabFactory_House.HousePrefabLibrary house, PrefabFactory_Props.PropsPrefabLibrary props,
+            CharacterFactory.CharacterLibrary chars, ScriptableObjectFactory.SoLibrary so)
         {
-            BuildReflect.EnsureDir("Assets/_Project/Scenes/Chapter1");
+            BuildReflect.EnsureDir(SceneMigrationUtil.CanonCH01HomeDir);
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             so = ScriptableObjectFactory.LoadExistingLibrary();
 
             var layout = CH01CasaLayoutBuilder.BuildHouseShell(mats, house, props);
+            SceneMigrationUtil.CreateMetricReferenceGauges(null, new Vector3(24f, 0f, -4f), mats.ConcreteBlock);
             var actions = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/_Project/Settings/Input/InputSystem_Actions.inputactions");
             UIBuilderUtil.EnsureInputSystemEventSystem(actions);
 
@@ -47,9 +44,7 @@ namespace MUUKIA.BuildTools
             var progMon = BuildReflect.AddComp(uneaseGo, "MUUKIA.ProgressUneaseMonitor");
 
             // Mobiliario, pistas, equipaje, medicamentos, Mamá y Auto
-            PopulateRoomsAndInteractables(layout, mats, audio, house, props, chars, so, progMon,
-                out Component momComp, out GameObject medsObj, out GameObject carObj,
-                out AudioSource clockAudio, out AudioSource fridgeAudio);
+            PopulateRoomsAndInteractables(layout, mats, audio, house, props, chars, so, progMon, out Component momComp, out GameObject medsObj, out GameObject carObj, out AudioSource clockAudio, out AudioSource fridgeAudio);
 
             BuildRoomVisitTriggers(progMon);
             BuildPlayerAndCamera(mats, audio, chars, so, actions, out Camera mainCam, out Component hudComp);
@@ -286,6 +281,7 @@ namespace MUUKIA.BuildTools
             var inter = BuildReflect.AddComp(p, "PlayerInteraction");
             BuildReflect.SetObj(inter, "playerCamera", mainCam);
             BuildReflect.SetFloat(inter, "interactionDistance", 2.2f);
+            BuildReflect.AddComp(p, "MUUKIA.HoldInteractionController");
 
             var foot = BuildReflect.AddComp(p, "MUUKIA.FootstepAudioController");
             BuildReflect.SetObj(foot, "characterAnimator", gAnim);
@@ -307,6 +303,13 @@ namespace MUUKIA.BuildTools
             BuildReflect.SetObj(rig, "fpArmsAnimator", fpArms.GetComponent<Animator>());
             BuildReflect.SetObj(rig, "cameraAudioSource", srcSteps);
             BuildReflect.SetObj(rig, "equipCameraClip", audio.CamcorderPowerOn);
+
+            var bat = BuildReflect.AddComp(p, "MUUKIA.BatterySystem");
+            var rec = BuildReflect.AddComp(p, "MUUKIA.EvidenceRecorder");
+            BuildReflect.SetObj(rec, "aimCamera", mainCam); BuildReflect.SetObj(rec, "cameraRig", rig);
+            var ccCtrl = BuildReflect.AddComp(p, "MUUKIA.CamcorderController");
+            BuildReflect.SetObj(ccCtrl, "videoCameraRig", rig); BuildReflect.SetObj(ccCtrl, "batterySystem", bat);
+            BuildReflect.SetObj(ccCtrl, "evidenceRecorder", rec); BuildReflect.SetBool(ccCtrl, "enabledOnSceneStart", false);
 
             var nv = BuildReflect.AddComp(p, "MUUKIA.NightVisionCameraController");
             var irGo = new GameObject("Camcorder_IR_Spot");

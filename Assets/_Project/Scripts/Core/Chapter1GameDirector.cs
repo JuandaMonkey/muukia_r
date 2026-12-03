@@ -82,11 +82,11 @@ namespace MUUKIA
 
             // Detectar automáticamente la etapa según el nombre de la escena activa
             string activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-            if (activeScene == SceneTransitionManager.SCENE_CH01_CASA)
+            if (activeScene == SceneTransitionManager.SCENE_CH01_HOME)
             {
                 StartScene1_House();
             }
-            else if (activeScene == SceneTransitionManager.SCENE_CH01_CLINICA)
+            else if (activeScene == SceneTransitionManager.SCENE_CH01_CLINIC)
             {
                 StartScene2_Clinic();
             }
@@ -94,11 +94,11 @@ namespace MUUKIA
             {
                 StartScene3_Obregon();
             }
-            else if (activeScene == SceneTransitionManager.SCENE_CH01_CARRETERA)
+            else if (activeScene == SceneTransitionManager.SCENE_CH01_ROAD)
             {
                 StartScene5_HighwayDriving();
             }
-            else if (activeScene == SceneTransitionManager.SCENE_CH01_CRIPTAS)
+            else if (activeScene == SceneTransitionManager.SCENE_CH01_CRYPTS)
             {
                 StartScene7_Crypts();
             }
@@ -171,15 +171,15 @@ namespace MUUKIA
         {
             yield return new WaitForSeconds(1.0f);
 
-            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == SceneTransitionManager.SCENE_CH01_CASA)
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == SceneTransitionManager.SCENE_CH01_HOME)
             {
                 if (SceneTransitionManager.Instance != null)
                 {
-                    SceneTransitionManager.Instance.TransitionToScene(SceneTransitionManager.SCENE_CH01_CLINICA);
+                    SceneTransitionManager.Instance.TransitionToScene(SceneTransitionManager.SCENE_CH01_CLINIC);
                 }
                 else
                 {
-                    UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_CH01_CLINICA);
+                    UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_CH01_CLINIC);
                 }
                 yield break;
             }
@@ -258,7 +258,7 @@ namespace MUUKIA
         {
             yield return new WaitForSeconds(1.0f);
 
-            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == SceneTransitionManager.SCENE_CH01_CLINICA)
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == SceneTransitionManager.SCENE_CH01_CLINIC)
             {
                 if (SceneTransitionManager.Instance != null)
                 {
@@ -443,11 +443,11 @@ namespace MUUKIA
             {
                 if (SceneTransitionManager.Instance != null)
                 {
-                    SceneTransitionManager.Instance.TransitionToScene(SceneTransitionManager.SCENE_CH01_CARRETERA);
+                    SceneTransitionManager.Instance.TransitionToScene(SceneTransitionManager.SCENE_CH01_ROAD);
                 }
                 else
                 {
-                    UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_CH01_CARRETERA);
+                    UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_CH01_ROAD);
                 }
                 yield break;
             }
@@ -548,15 +548,15 @@ namespace MUUKIA
 
         public void NotifyPlayerArrivedAtCrypts()
         {
-            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == SceneTransitionManager.SCENE_CH01_CARRETERA)
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == SceneTransitionManager.SCENE_CH01_ROAD)
             {
                 if (SceneTransitionManager.Instance != null)
                 {
-                    SceneTransitionManager.Instance.TransitionToScene(SceneTransitionManager.SCENE_CH01_CRIPTAS);
+                    SceneTransitionManager.Instance.TransitionToScene(SceneTransitionManager.SCENE_CH01_CRYPTS);
                 }
                 else
                 {
-                    UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_CH01_CRIPTAS);
+                    UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_CH01_CRYPTS);
                 }
                 return;
             }
