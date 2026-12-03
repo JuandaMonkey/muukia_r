@@ -5,7 +5,9 @@ using System.IO;
 using System.Text;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using Unity.AI.Navigation;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 
 namespace MUUKIA.BuildTools
@@ -30,6 +32,10 @@ namespace MUUKIA.BuildTools
                 AuditClinicIfExists(findings, info);
                 AuditRoadIfExists(findings, info);
                 AuditObregonIfExists(findings, info);
+                AuditCrashIfExists(findings, info);
+                AuditPursuitIfExists(findings, info);
+                AuditCryptsIfExists(findings, info);
+                AuditEndIfExists(findings, info);
             }
             finally
             {
@@ -124,12 +130,88 @@ namespace MUUKIA.BuildTools
             }, findings, info);
         }
 
+        private static void AuditCrashIfExists(List<string> findings, List<string> info)
+        {
+            if (!File.Exists(CH01S4SceneBuilder.CrashPath)) return;
+            EditorSceneManager.OpenScene(CH01S4SceneBuilder.CrashPath, OpenSceneMode.Single); Physics.SyncTransforms();
+            CheckBaseScene("CH01_05_Crash", findings, info);
+            RequireSceneObject("CH01_05_Crash", "SpawnPoint_Crash", findings);
+            RequireSceneObject("CH01_05_Crash", "Statue_Pivot_Restored", findings);
+            RequireSceneObject("CH01_05_Crash", "Trigger_StatueFall", findings);
+            if (UnityEngine.Object.FindAnyObjectByType<StatueFallSequence>() == null) findings.Add("CH01_05_Crash: falta StatueFallSequence.");
+            AuditWaypointChain("CH01_05_Crash", new[]
+            {
+                new Vector3(-12f, 0.05f, -13f), new Vector3(-12f, 0.05f, 4f), new Vector3(-12f, 0.05f, 19f), new Vector3(8f, 0.05f, 19f)
+            }, findings, info);
+        }
+
+        private static void AuditPursuitIfExists(List<string> findings, List<string> info)
+        {
+            if (!File.Exists(CH01S4SceneBuilder.PursuitPath)) return;
+            EditorSceneManager.OpenScene(CH01S4SceneBuilder.PursuitPath, OpenSceneMode.Single); Physics.SyncTransforms();
+            CheckBaseScene("CH01_06_Pursuit", findings, info);
+            RequireSceneObject("CH01_06_Pursuit", "SpawnPoint_Pursuit", findings);
+            RequireSceneObject("CH01_06_Pursuit", "Trigger_PursuitStart", findings);
+            RequireSceneObject("CH01_06_Pursuit", "Trigger_PursuitEscape", findings);
+            ChaseDirector chase = UnityEngine.Object.FindAnyObjectByType<ChaseDirector>();
+            if (chase == null) findings.Add("CH01_06_Pursuit: falta ChaseDirector.");
+            NavMeshSurface surface = UnityEngine.Object.FindAnyObjectByType<NavMeshSurface>();
+            if (surface == null || surface.navMeshData == null) findings.Add("CH01_06_Pursuit: falta NavMeshSurface/NavMeshData bakeado.");
+            else AuditNavMeshRoute("CH01_06_Pursuit", new Vector3(0f, 0.05f, -17f), new Vector3(0f, 0.05f, 36f), findings, info);
+            AuditWaypointChain("CH01_06_Pursuit", new[]
+            {
+                new Vector3(0f, 0.05f, -17f), new Vector3(0f, 0.05f, -1f), new Vector3(0f, 0.05f, 9f), new Vector3(0f, 0.05f, 19f), new Vector3(0f, 0.05f, 29f), new Vector3(0f, 0.05f, 36f)
+            }, findings, info);
+        }
+
+        private static void AuditCryptsIfExists(List<string> findings, List<string> info)
+        {
+            if (!File.Exists(CH01S4SceneBuilder.CryptsPath)) return;
+            EditorSceneManager.OpenScene(CH01S4SceneBuilder.CryptsPath, OpenSceneMode.Single); Physics.SyncTransforms();
+            CheckBaseScene("CH01_07_Crypts", findings, info);
+            RequireSceneObject("CH01_07_Crypts", "SpawnPoint_Crypts", findings);
+            if (UnityEngine.Object.FindAnyObjectByType<CryptsExplorer>() == null) findings.Add("CH01_07_Crypts: falta CryptsExplorer.");
+            if (UnityEngine.Object.FindObjectsByType<BatteryPickupInteractable>(FindObjectsInactive.Include).Length < 2)
+                findings.Add("CH01_07_Crypts: faltan pickups de baterías de respaldo.");
+            AuditWaypointChain("CH01_07_Crypts", new[]
+            {
+                new Vector3(0f, 0.05f, -15f), new Vector3(0f, 0.05f, -5f), new Vector3(0f, 0.05f, 5f), new Vector3(0f, 0.05f, 15f), new Vector3(0f, 0.05f, 25f), new Vector3(0f, 0.05f, 30f)
+            }, findings, info);
+        }
+
+        private static void AuditEndIfExists(List<string> findings, List<string> info)
+        {
+            if (!File.Exists(CH01S4SceneBuilder.EndPath)) return;
+            EditorSceneManager.OpenScene(CH01S4SceneBuilder.EndPath, OpenSceneMode.Single); Physics.SyncTransforms();
+            CheckBaseScene("CH01_End", findings, info);
+            RequireSceneObject("CH01_End", "SpawnPoint_ChapterEnd", findings);
+            if (UnityEngine.Object.FindAnyObjectByType<ChapterEndSequence>() == null) findings.Add("CH01_End: falta ChapterEndSequence.");
+            if (UnityEngine.Object.FindAnyObjectByType<DialogueManager>() == null) findings.Add("CH01_End: falta DialogueManager/subtítulos para la VO placeholder de Sofi.");
+        }
+
         private static void RequireSceneObject(string scene, string name, List<string> findings)
         {
             GameObject[] objects = UnityEngine.Object.FindObjectsByType<GameObject>(FindObjectsInactive.Include);
             for (int i = 0; i < objects.Length; i++)
                 if (objects[i].name == name) return;
             findings.Add($"{scene}: falta '{name}'.");
+        }
+
+        private static void AuditNavMeshRoute(string label, Vector3 start, Vector3 end, List<string> findings, List<string> info)
+        {
+            if (!NavMesh.SamplePosition(start, out NavMeshHit startHit, 1.0f, NavMesh.AllAreas)
+                || !NavMesh.SamplePosition(end, out NavMeshHit endHit, 1.0f, NavMesh.AllAreas))
+            {
+                findings.Add($"{label}: el NavMesh no cubre spawn y salida de la persecución.");
+                return;
+            }
+            var path = new NavMeshPath();
+            if (!NavMesh.CalculatePath(startHit.position, endHit.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete)
+            {
+                findings.Add($"{label}: NavMesh sin ruta completa entre spawn y salida.");
+                return;
+            }
+            info.Add($"{label}: NavMeshPath completo ({path.corners.Length} corners).");
         }
 
         public static void CheckBaseScene(string label, List<string> findings, List<string> info)
@@ -197,6 +279,7 @@ namespace MUUKIA.BuildTools
                     if (hitGo.CompareTag("Player")) continue;
                     if (hitGo.GetComponentInParent<MotherNPC>() != null) continue;
                     if (hitGo.GetComponentInParent<GustavoController>() != null) continue;
+                    if (hitGo.GetComponentInParent<ChaseDirector>() != null) continue;
                     findings.Add($"{label}: CapsuleCast bloqueado por '{hitGo.name}' entre WP{i} ({a:F1}) y WP{i + 1} ({b:F1}).");
                     break;
                 }

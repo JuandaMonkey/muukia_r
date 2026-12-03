@@ -463,7 +463,7 @@ namespace MUUKIA.BuildTools
             }
         }
 
-        private static void BuildYaquiDancerSilhouette(Transform root, float totalH, Material bodyMat, Material eyeMat, bool glowingEyes, bool isStatic = false)
+        public static void BuildYaquiDancerSilhouette(Transform root, float totalH, Material bodyMat, Material eyeMat, bool glowingEyes, bool isStatic = false)
         {
             float s = totalH / 2.20f;
             CreateCylinder(root, "Leg_L", new Vector3(-0.18f * s, 0.45f * s, 0f), Vector3.zero, new Vector3(0.16f * s, 0.45f * s, 0.16f * s), bodyMat, false, isStatic);

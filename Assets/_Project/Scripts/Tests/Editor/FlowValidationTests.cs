@@ -49,7 +49,12 @@ namespace MUUKIA.Tests.EditMode
                     SceneTransitionManager.SCENE_MONTAGE_01,
                     SceneTransitionManager.SCENE_CH01_HOME,
                     SceneTransitionManager.SCENE_CH01_CLINIC,
-                    SceneTransitionManager.SCENE_CH01_ROAD
+                    SceneTransitionManager.SCENE_CH01_ROAD,
+                    SceneTransitionManager.SCENE_CH01_OBREGON,
+                    SceneTransitionManager.SCENE_CH01_CRASH,
+                    SceneTransitionManager.SCENE_CH01_PURSUIT,
+                    SceneTransitionManager.SCENE_CH01_CRYPTS,
+                    SceneTransitionManager.SCENE_CH01_END
                 };
 
                 for (int i = 0; i < activeChain.Length; i++)

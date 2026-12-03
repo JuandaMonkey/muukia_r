@@ -1,6 +1,6 @@
 # MUUKIA — Auditoría de Escenas de Capítulo 1 (S2–S4)
 
-- **Fecha:** `2026-12-03 06:52:16`
+- **Fecha:** `2026-12-03 07:17:36`
 - **Estado:** PASS (0 hallazgos)
 
 ## Métricas
@@ -12,6 +12,14 @@
 - CH01_03_Road: ruta CapsuleCast (4 waypoints) despejada, maxDeltaY=0.000m.
 - CH01_04_Obregon: luces=2, sombras=1/4, missing=0.
 - CH01_04_Obregon: ruta CapsuleCast (4 waypoints) despejada, maxDeltaY=0.000m.
+- CH01_05_Crash: luces=2, sombras=1/4, missing=0.
+- CH01_05_Crash: ruta CapsuleCast (4 waypoints) despejada, maxDeltaY=0.000m.
+- CH01_06_Pursuit: luces=2, sombras=1/4, missing=0.
+- CH01_06_Pursuit: NavMeshPath completo (2 corners).
+- CH01_06_Pursuit: ruta CapsuleCast (6 waypoints) despejada, maxDeltaY=0.000m.
+- CH01_07_Crypts: luces=8, sombras=1/4, missing=0.
+- CH01_07_Crypts: ruta CapsuleCast (6 waypoints) despejada, maxDeltaY=0.000m.
+- CH01_End: luces=2, sombras=1/4, missing=0.
 
 ## Hallazgos
 - Ninguno (0).

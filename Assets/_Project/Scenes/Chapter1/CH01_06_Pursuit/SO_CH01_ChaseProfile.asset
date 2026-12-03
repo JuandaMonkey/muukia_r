@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f00b16ff79f56a348b32db97bb26ad5a, type: 3}
+  m_Name: SO_CH01_ChaseProfile
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.ChaseProfileSO
+  pursuerSpeed: 2.65
+  acceleration: 7
+  waypointRadius: 0.8
+  catchBuffer: 1.25
+  disorientationSeconds: 1.25

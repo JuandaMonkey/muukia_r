@@ -132,7 +132,7 @@ namespace MUUKIA.BuildTools
             Box(root, "Sign_Hermosillo_Obregon", new Vector3(4.5f, 2.3f, 53f), new Vector3(2.4f, 1.2f, 0.22f), mats.WoodDark);
         }
 
-        private static void BuildGameplayUI(TextTableSO table, ObjectiveDefinitionSO objective)
+        public static void BuildGameplayUI(TextTableSO table, ObjectiveDefinitionSO objective)
         {
             Canvas canvas = UIBuilderUtil.CreateOverlayCanvas("Canvas_CH01_OutdoorHUD", 20);
             canvas.gameObject.AddComponent<PlayerHUD>();
@@ -178,7 +178,7 @@ namespace MUUKIA.BuildTools
             return tmp;
         }
 
-        private static void AddExit(Transform root, Vector3 pos, string target, string checkpoint, string objectiveId)
+        public static void AddExit(Transform root, Vector3 pos, string target, string checkpoint, string objectiveId)
         {
             var exit = new GameObject("Exit_To_" + target);
             exit.transform.SetParent(root, false);
@@ -204,7 +204,7 @@ namespace MUUKIA.BuildTools
             return go;
         }
 
-        private static void PlacePlayer(GameObject player, Vector3 position, Vector3 forward, string spawnName)
+        public static void PlacePlayer(GameObject player, Vector3 position, Vector3 forward, string spawnName)
         {
             player.transform.position = position;
             if (forward.sqrMagnitude > 0.01f) player.transform.rotation = Quaternion.LookRotation(forward.normalized);
@@ -215,7 +215,7 @@ namespace MUUKIA.BuildTools
             }
         }
 
-        private static void ApplyOutdoorLighting(string profileName, Color sunColor)
+        public static void ApplyOutdoorLighting(string profileName, Color sunColor)
         {
             RenderSettings.ambientMode = AmbientMode.Trilight;
             RenderSettings.ambientSkyColor = new Color(0.19f, 0.16f, 0.13f);
@@ -235,7 +235,7 @@ namespace MUUKIA.BuildTools
             Box(parent, name, pos, new Vector3(2.2f, 0.55f, 0.15f), mat);
         }
 
-        private static GameObject Spawn(Transform parent, string name, Vector3 pos, Vector3 scale, Material mat)
+        public static GameObject Spawn(Transform parent, string name, Vector3 pos, Vector3 scale, Material mat)
         {
             GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
             go.name = name; go.transform.SetParent(parent, false); go.transform.position = pos; go.transform.localScale = scale;
@@ -243,7 +243,7 @@ namespace MUUKIA.BuildTools
             return go;
         }
 
-        private static GameObject Box(Transform parent, string name, Vector3 pos, Vector3 scale, Material mat, bool trigger = false)
+        public static GameObject Box(Transform parent, string name, Vector3 pos, Vector3 scale, Material mat, bool trigger = false)
         {
             GameObject go = Spawn(parent, name, pos, scale, mat);
             if (trigger)

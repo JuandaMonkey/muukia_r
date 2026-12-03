@@ -135,6 +135,11 @@ namespace MUUKIA.BuildTools
                 InputActionAsset actions = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/_Project/Settings/Input/InputSystem_Actions.inputactions");
                 CH01OutdoorSceneBuilder.BuildRoad(assets.Materials, assets.Audio, assets.Chars, assets.So, actions, s3So);
                 CH01OutdoorSceneBuilder.BuildObregon(assets.Materials, assets.Audio, assets.Chars, assets.Props, assets.So, actions, s3So);
+                var s4So = Chapter1S4SoFactory.BuildAll(assets.So.TextTableMaster as TextTableSO);
+                CH01S4SceneBuilder.BuildCrash(assets.Materials, assets.Chars, assets.Audio, assets.So, actions, s4So);
+                CH01S4SceneBuilder.BuildPursuit(assets.Materials, assets.Audio, assets.Chars, assets.So, actions, s4So);
+                CH01S4SceneBuilder.BuildCrypts(assets.Materials, assets.Audio, assets.Chars, assets.So, actions, s4So);
+                CH01S4SceneBuilder.BuildEnd(assets.Materials, assets.Audio, assets.Chars, assets.So, actions, s4So);
                 ConfigureBuildSettings();
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
@@ -185,7 +190,11 @@ namespace MUUKIA.BuildTools
                 new EditorBuildSettingsScene(CH01CasaSceneBuilder.ScenePath, true),
                 new EditorBuildSettingsScene(CH01ClinicSceneBuilder.ScenePath, true),
                 new EditorBuildSettingsScene(CH01OutdoorSceneBuilder.RoadPath, true),
-                new EditorBuildSettingsScene(CH01OutdoorSceneBuilder.ObregonPath, true)
+                new EditorBuildSettingsScene(CH01OutdoorSceneBuilder.ObregonPath, true),
+                new EditorBuildSettingsScene(CH01S4SceneBuilder.CrashPath, true),
+                new EditorBuildSettingsScene(CH01S4SceneBuilder.PursuitPath, true),
+                new EditorBuildSettingsScene(CH01S4SceneBuilder.CryptsPath, true),
+                new EditorBuildSettingsScene(CH01S4SceneBuilder.EndPath, true)
             };
         }
 
