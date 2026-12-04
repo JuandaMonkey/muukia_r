@@ -159,7 +159,7 @@ namespace MUUKIA.BuildTools
             EditorUtility.SetDirty(m); return m;
         }
 
-        private static Material UnlitOrLit(string path, Shader sh, Texture2D tex, Color col, float smooth)
+        public static Material UnlitOrLit(string path, Shader sh, Texture2D tex, Color col, float smooth)
         {
             Material m = LoadMat(path, sh); m.SetTexture("_BaseMap", tex); m.SetColor("_BaseColor", col); m.SetFloat("_Smoothness", smooth);
             m.enableInstancing = true; EditorUtility.SetDirty(m); return m;

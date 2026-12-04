@@ -66,33 +66,7 @@ namespace MUUKIA.BuildTools
         public static void BuildCrypts(MaterialFactory.MaterialLibrary mats, AudioFactory.AudioLibrary audio,
             CharacterFactory.CharacterLibrary chars, ScriptableObjectFactory.SoLibrary so, InputActionAsset actions, Chapter1S4SoFactory.SoSet data)
         {
-            BuildReflect.EnsureDir(CryptsDir);
-            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            Transform env = Root("[CH01_07_Crypts] Criptas blockout", mats, new Vector3(-8f, 0f, -15f));
-            CH01OutdoorSceneBuilder.Box(env, "Crypts_Floor", new Vector3(0f, -0.18f, 10f), new Vector3(10f, 0.35f, 58f), mats.ConcretePatio);
-            CH01OutdoorSceneBuilder.Box(env, "Crypts_Wall_W", new Vector3(-5.8f, 2.2f, 10f), new Vector3(0.5f, 4.4f, 58f), mats.PlasterHallway);
-            CH01OutdoorSceneBuilder.Box(env, "Crypts_Wall_E", new Vector3(5.8f, 2.2f, 10f), new Vector3(0.5f, 4.4f, 58f), mats.PlasterHallway);
-            for (int i = 0; i < 5; i++)
-            {
-                float z = -12f + i * 11f;
-                CH01OutdoorSceneBuilder.Box(env, "Crypt_Niche_W_" + i, new Vector3(-3.9f, 1.55f, z), new Vector3(1.5f, 3.1f, 2.4f), mats.ConcreteBlock);
-                CH01OutdoorSceneBuilder.Box(env, "Crypt_Niche_E_" + i, new Vector3(3.9f, 1.55f, z + 5f), new Vector3(1.5f, 3.1f, 2.4f), mats.ConcreteBlock);
-            }
-            for (int i = 0; i < 6; i++)
-                CH01OutdoorSceneBuilder.Box(env, "Crypts_Ceiling_" + i, new Vector3(0f, 5.05f, -12f + i * 9.4f), new Vector3(10f, 0.35f, 6f), mats.ConcreteBlock);
-            CH01OutdoorSceneBuilder.ApplyOutdoorLighting("Crypts_AmberGuide", new Color(0.54f, 0.43f, 0.29f));
-            GameObject player = CH01ClinicSceneBuilder.BuildPlayerForScene(audio, chars, so, actions, out _);
-            CH01OutdoorSceneBuilder.PlacePlayer(player, new Vector3(0f, 0.05f, -15f), Vector3.forward, "SpawnPoint_Crypts");
-            CH01OutdoorSceneBuilder.BuildGameplayUI(so.TextTableMaster as TextTableSO, data.CryptsObjective);
-            Light[] routeLights = CreateRouteLights(env, mats, 6);
-            var explorer = new GameObject("[CH01_07_Crypts] Explorer").AddComponent<CryptsExplorer>();
-            explorer.Configure(data.CryptsLighting, routeLights);
-            AddBatteryPickup(env, "BatteryPickup_Crypts_A", new Vector3(-2f, 0.7f, 1f), so, mats);
-            AddBatteryPickup(env, "BatteryPickup_Crypts_B", new Vector3(2f, 0.7f, 23f), so, mats);
-            CH01OutdoorSceneBuilder.AddExit(env, new Vector3(0f, 0.9f, 34f), SceneTransitionManager.SCENE_CH01_END,
-                "ch01_s7_crypts_exit", data.CryptsObjective.ObjectiveId);
-            CH01V2RoadAndS4ArtPass.ApplyCrypts(env, mats);
-            SaveScene(scene, CryptsPath);
+            CryptsSceneBuilder.BuildCryptsScene(mats, audio, chars, so, actions, data);
         }
 
         public static void BuildEnd(MaterialFactory.MaterialLibrary mats, AudioFactory.AudioLibrary audio,

@@ -87,7 +87,7 @@ namespace MUUKIA.BuildTools
             eyeGlow.transform.SetParent(dFinal.transform, false);
             eyeGlow.transform.localPosition = new Vector3(0f, 1.82f, 0.35f);
             Light rl = eyeGlow.AddComponent<Light>();
-            rl.type = LightType.Point; rl.color = new Color(1f, 0.09f, 0.06f); rl.intensity = 2.4f; rl.range = 5.5f; rl.shadows = LightShadows.None;
+            rl.type = LightType.Point; rl.color = new Color(1f, 0.09f, 0.06f); rl.intensity = 4.6f; rl.range = 8.5f; rl.shadows = LightShadows.None;
             refs.FinalDancerRedLight = rl;
             dFinal.SetActive(false);
             refs.FinalDancerRoot = dFinal.transform;
@@ -273,7 +273,7 @@ namespace MUUKIA.BuildTools
             amberObj.transform.localPosition = new Vector3(4.1f, 1.25f, 111.0f);
             cryptAmber = amberObj.AddComponent<Light>();
             cryptAmber.type = LightType.Point; cryptAmber.color = new Color(1.0f, 0.64f, 0.24f);
-            cryptAmber.intensity = 4.6f; cryptAmber.range = 11f; cryptAmber.shadows = LightShadows.Soft;
+            cryptAmber.intensity = 7.8f; cryptAmber.range = 15f; cryptAmber.shadows = LightShadows.Soft;
             cryptAmber.enabled = false; // se enciende al abrir/entreabrir tras el apagón
         }
 

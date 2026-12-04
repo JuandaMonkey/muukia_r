@@ -163,13 +163,10 @@ namespace MUUKIA.BuildTools
             EditorSceneManager.OpenScene(CH01S4SceneBuilder.CryptsPath, OpenSceneMode.Single); Physics.SyncTransforms();
             CheckBaseScene("CH01_07_Crypts", findings, info);
             RequireSceneObject("CH01_07_Crypts", "SpawnPoint_Crypts", findings);
-            if (UnityEngine.Object.FindAnyObjectByType<CryptsExplorer>() == null) findings.Add("CH01_07_Crypts: falta CryptsExplorer.");
-            if (UnityEngine.Object.FindObjectsByType<BatteryPickupInteractable>(FindObjectsInactive.Include).Length < 2)
-                findings.Add("CH01_07_Crypts: faltan pickups de baterías de respaldo.");
-            AuditWaypointChain("CH01_07_Crypts", new[]
-            {
-                new Vector3(0f, 0.05f, -15f), new Vector3(0f, 0.05f, -5f), new Vector3(0f, 0.05f, 5f), new Vector3(0f, 0.05f, 15f), new Vector3(0f, 0.05f, 25f), new Vector3(0f, 0.05f, 30f)
-            }, findings, info);
+            if (!CryptsReachabilityAuditor.RunAudit(out string auditMsg))
+                findings.Add("CH01_07_Crypts: " + auditMsg);
+            else
+                info.Add(auditMsg);
         }
 
         private static void AuditEndIfExists(List<string> findings, List<string> info)

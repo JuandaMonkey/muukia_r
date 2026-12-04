@@ -44,6 +44,7 @@ namespace MUUKIA.BuildTools
                 ValidateCH01Clinic(errors, warnings);
                 ValidateCH01Obregon(errors, warnings);
                 ValidateCH01Pursuit(errors, warnings);
+                ValidateCH01Crypts(errors, warnings);
                 ScriptCompletenessValidator.Run(failOnPending: false, out _);
             }
             finally
@@ -300,6 +301,18 @@ namespace MUUKIA.BuildTools
             RequireComp("CH01_06_Pursuit", "MUUKIA.PursuitSequenceDirector", errors);
             RequireComp("CH01_06_Pursuit", "MUUKIA.PursuitExitDoorInteractable", errors);
             CheckFontsAndAudio("CH01_06_Pursuit", errors, warnings);
+        }
+
+        private static void ValidateCH01Crypts(List<string> errors, List<string> warnings)
+        {
+            string p = CryptsSceneBuilder.ScenePath;
+            if (!OpenScene(p, "CH01_07_Crypts", errors)) return;
+            CheckMissingScriptsAndPinkMaterials("CH01_07_Crypts", errors);
+            RequireComp("CH01_07_Crypts", "PlayerMovement", errors);
+            RequireComp("CH01_07_Crypts", "MUUKIA.CryptsExplorer", errors);
+            RequireComp("CH01_07_Crypts", "MUUKIA.CryptsSequenceDirector", errors);
+            RequireComp("CH01_07_Crypts", "MUUKIA.CryptsMaderosEvidenceInteractable", errors);
+            CheckFontsAndAudio("CH01_07_Crypts", errors, warnings);
         }
 
         private static bool OpenScene(string path, string label, List<string> errors)

@@ -134,11 +134,11 @@ namespace MUUKIA.BuildTools
             lightGo.transform.localEulerAngles = new Vector3(1.5f, 1.5f, 0f);
             spot = lightGo.AddComponent<Light>();
             spot.type = LightType.Spot;
-            spot.color = new Color(1.0f, 0.89f, 0.72f);
-            spot.spotAngle = 50f;
-            spot.innerSpotAngle = 24f;
-            spot.range = data != null ? data.flashlightRange : 19f;
-            spot.intensity = data != null ? data.flashlightIntensity : 3.4f;
+            spot.color = new Color(1.0f, 0.84f, 0.62f);
+            spot.spotAngle = 56f;
+            spot.innerSpotAngle = 28f;
+            spot.range = data != null ? data.flashlightRange : 24f;
+            spot.intensity = data != null ? data.flashlightIntensity : 8.2f;
             spot.shadows = LightShadows.Soft;
         }
 

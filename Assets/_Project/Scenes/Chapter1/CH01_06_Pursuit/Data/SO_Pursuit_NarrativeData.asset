@@ -1,0 +1,164 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aac9099f539e5f4a9395aabadf471ff, type: 3}
+  m_Name: SO_Pursuit_NarrativeData
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.PursuitVoiceCueSO
+  textTable: {fileID: 11400000, guid: 6f9e743d670b6cd4b93c8a94850dc72f, type: 2}
+  objFollowDancer: {fileID: 11400000, guid: 3bbb360dcf901bf4f8790b1eb5bab763, type: 2}
+  objFollowVoices: {fileID: 11400000, guid: 80656ef813fe3084689aa37cb09861fb, type: 2}
+  objReachExit: {fileID: 11400000, guid: ec75e3ebe3db3234ebacbee02eb1f3bd, type: 2}
+  cues:
+  - cueId: kike_1
+    speakerKey: speaker.pursuit.kike
+    textKey: dlg.ch01.s6.kike_1
+    fallbackSpeaker: KIKE (V.O.)
+    fallbackText: "\xA1Gustavo! \xA1Ap\xFArate, g\xFCey!"
+    normalClip: {fileID: 8300000, guid: 80a6c8a8ee3a9d0438e57a931e35f1ce, type: 3}
+    distortedClip: {fileID: 8300000, guid: d144ea628400c9042874e30d1d94c07f, type: 3}
+    displaySeconds: 2.4
+    isThought: 0
+    briefMovementFreeze: 0
+  - cueId: carlitos_1
+    speakerKey: speaker.pursuit.carlitos
+    textKey: dlg.ch01.s6.carlitos_1
+    fallbackSpeaker: CARLITOS (V.O.)
+    fallbackText: "\xA1Nos van a dejar!"
+    normalClip: {fileID: 8300000, guid: 80a6c8a8ee3a9d0438e57a931e35f1ce, type: 3}
+    distortedClip: {fileID: 8300000, guid: d144ea628400c9042874e30d1d94c07f, type: 3}
+    displaySeconds: 2.2
+    isThought: 0
+    briefMovementFreeze: 0
+  - cueId: gus_what
+    speakerKey: speaker.pursuit.gustavo
+    textKey: dlg.ch01.s6.gus_what
+    fallbackSpeaker: GUSTAVO
+    fallbackText: "\xBFQu\xE9\u2026? No puede ser."
+    normalClip: {fileID: 0}
+    distortedClip: {fileID: 0}
+    displaySeconds: 2.2
+    isThought: 0
+    briefMovementFreeze: 1
+  - cueId: alexito_1
+    speakerKey: speaker.pursuit.alexito
+    textKey: dlg.ch01.s6.alexito_1
+    fallbackSpeaker: ALEXITO (V.O.)
+    fallbackText: "\xA1Por ac\xE1, Gus!"
+    normalClip: {fileID: 8300000, guid: 80a6c8a8ee3a9d0438e57a931e35f1ce, type: 3}
+    distortedClip: {fileID: 8300000, guid: d144ea628400c9042874e30d1d94c07f, type: 3}
+    displaySeconds: 2.2
+    isThought: 0
+    briefMovementFreeze: 0
+  - cueId: juanda_1
+    speakerKey: speaker.pursuit.juanda
+    textKey: dlg.ch01.s6.juanda_1
+    fallbackSpeaker: JUANDA (V.O.)
+    fallbackText: "\xA1JAJAJA! \xA1Te gan\xE9!"
+    normalClip: {fileID: 8300000, guid: 53c7534e229ddd9498ff547b736b12c0, type: 3}
+    distortedClip: {fileID: 8300000, guid: d144ea628400c9042874e30d1d94c07f, type: 3}
+    displaySeconds: 2.3
+    isThought: 0
+    briefMovementFreeze: 0
+  - cueId: gus_thought_them
+    speakerKey: 
+    textKey: dlg.ch01.s6.gus_thought_them
+    fallbackSpeaker: 
+    fallbackText: "Son ellos\u2026 \xBFpor qu\xE9 estoy escuch\xE1ndolos?"
+    normalClip: {fileID: 0}
+    distortedClip: {fileID: 0}
+    displaySeconds: 2.7
+    isThought: 1
+    briefMovementFreeze: 0
+  - cueId: sofi_gus
+    speakerKey: speaker.pursuit.sofi
+    textKey: dlg.ch01.s6.sofi_gus
+    fallbackSpeaker: SOFI (V.O.)
+    fallbackText: "Gus\u2026"
+    normalClip: {fileID: 8300000, guid: 2adc212c877390f418589cd229a4c21d, type: 3}
+    distortedClip: {fileID: 8300000, guid: f6f36b4c37819c44cbee76a5e330293b, type: 3}
+    displaySeconds: 2
+    isThought: 0
+    briefMovementFreeze: 1
+  - cueId: gus_sofi
+    speakerKey: speaker.pursuit.gustavo
+    textKey: dlg.ch01.s6.gus_sofi
+    fallbackSpeaker: GUSTAVO
+    fallbackText: "\xBFSofi?"
+    normalClip: {fileID: 0}
+    distortedClip: {fileID: 0}
+    displaySeconds: 1.9
+    isThought: 0
+    briefMovementFreeze: 0
+  - cueId: sofi_where
+    speakerKey: speaker.pursuit.sofi
+    textKey: dlg.ch01.s6.sofi_where
+    fallbackSpeaker: SOFI (V.O.)
+    fallbackText: "\xBFD\xF3nde est\xE1s?"
+    normalClip: {fileID: 8300000, guid: 2adc212c877390f418589cd229a4c21d, type: 3}
+    distortedClip: {fileID: 8300000, guid: f6f36b4c37819c44cbee76a5e330293b, type: 3}
+    displaySeconds: 2.2
+    isThought: 0
+    briefMovementFreeze: 0
+  - cueId: sofi_promise
+    speakerKey: speaker.pursuit.sofi
+    textKey: dlg.ch01.s6.sofi_promise
+    fallbackSpeaker: SOFI (V.O.)
+    fallbackText: "Me dijiste que me ibas a cuidar\u2026"
+    normalClip: {fileID: 8300000, guid: f6f36b4c37819c44cbee76a5e330293b, type: 3}
+    distortedClip: {fileID: 8300000, guid: f6f36b4c37819c44cbee76a5e330293b, type: 3}
+    displaySeconds: 2.8
+    isThought: 0
+    briefMovementFreeze: 0
+  - cueId: gus_looked
+    speakerKey: speaker.pursuit.gustavo
+    textKey: dlg.ch01.s6.gus_looked
+    fallbackSpeaker: GUSTAVO
+    fallbackText: "\xA1Yo te busqu\xE9!"
+    normalClip: {fileID: 0}
+    distortedClip: {fileID: 0}
+    displaySeconds: 2.2
+    isThought: 0
+    briefMovementFreeze: 0
+  - cueId: gus_thought_leave
+    speakerKey: 
+    textKey: dlg.ch01.s6.gus_thought_leave
+    fallbackSpeaker: 
+    fallbackText: "Tengo que salir de aqu\xED\u2026"
+    normalClip: {fileID: 0}
+    distortedClip: {fileID: 0}
+    displaySeconds: 2.4
+    isThought: 1
+    briefMovementFreeze: 0
+  - cueId: sofi_here
+    speakerKey: speaker.pursuit.sofi
+    textKey: dlg.ch01.s6.sofi_here
+    fallbackSpeaker: SOFI (V.O.)
+    fallbackText: "Gus\u2026 por aqu\xED."
+    normalClip: {fileID: 8300000, guid: 2adc212c877390f418589cd229a4c21d, type: 3}
+    distortedClip: {fileID: 8300000, guid: f6f36b4c37819c44cbee76a5e330293b, type: 3}
+    displaySeconds: 2.4
+    isThought: 0
+    briefMovementFreeze: 0
+  undergroundAmbience: {fileID: 8300000, guid: 36ca3fe8b18c6f54f8dcb8c205c225be, type: 3}
+  fluorescentBuzz: {fileID: 8300000, guid: 7fac448e82f7d884597c83ee4891696b, type: 3}
+  waterDrip: {fileID: 8300000, guid: a5dcdbf4af19aab429e23dd5945fa2ff, type: 3}
+  wallShiftGrind: {fileID: 8300000, guid: e87fe9f96a8a85848beffe741e87f137, type: 3}
+  tenabarisShk: {fileID: 8300000, guid: 17bbea8c6c5a73b4eaf12a69dbe1d690, type: 3}
+  powerOut: {fileID: 8300000, guid: fad46d45dd25b0e4895a8e330ca142fc, type: 3}
+  powerRestore: {fileID: 8300000, guid: 393f015e87622e248adf4ee8c27e092e, type: 3}
+  metalDoorOpen: {fileID: 8300000, guid: 7b8348a6b40984f498cc183bbd091c92, type: 3}
+  concreteStep: {fileID: 8300000, guid: 068253ccc77d83b469a956c504131964, type: 3}
+  friendFreezeSeconds: 1.5
+  sofiFreezeSeconds: 2
+  dancerRedEyesStareSeconds: 2.2
+  lightsOutDurationSeconds: 2.4
+  flashlightRange: 24
+  flashlightIntensity: 8.2

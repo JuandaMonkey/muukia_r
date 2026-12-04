@@ -32,7 +32,7 @@
 | CH01 | `CH01_04_Obregon` | Jugable | Reportaje del asesinato, castillo y conversación con el vecino. | **Pendiente de guion** |
 | CH01 | `CH01_05_Crash` | Cinemática/jugable | Regreso al lugar del accidente y caída de la estatua. | **Pendiente de guion** |
 | CH01 | `CH01_06_Pursuit` | Jugable | Laberinto subterráneo siguiendo al danzante entre voces de sus amigos y Sofi. | Literal en §4 |
-| CH01 | `CH01_07_Crypts` | Jugable | Exploración de las criptas y descubrimiento de la entrada subterránea. | **Pendiente de guion** |
+| CH01 | `CH01_07_Crypts` | Jugable | Exploración de las criptas antiguas, documentos de Miguel Maderos y pozo final con voz de Sofi. | Literal en §4 |
 | CH01 | `CH01_End` | Cierre | Voz de Sofi, pantalla negra, tenábaris, créditos del capítulo. | **Pendiente de guion** |
 
 ---
@@ -202,7 +202,54 @@ TRANSICIÓN A `CH01_07_Crypts`.
 
 ---
 
-## 5. CAPÍTULO 1 — Escenas restantes sin guion literal (`CH01_03_Road`, `CH01_04_Obregon`, `CH01_05_Crash`, `CH01_07_Crypts`, `CH01_End`)
+### ESCENA — LAS CRIPTAS (`CH01_07_Crypts`)
+
+Objetivo: Explorar las criptas y descubrir el origen de los pasadizos subterráneos.
+
+Gustavo atraviesa la puerta y llega a una zona diferente del laberinto.
+
+El lugar parece mucho más antiguo. Hay nichos, estructuras de piedra, restos de herramientas y paredes con marcas extrañas.
+
+El jugador recupera el control y puede explorar.
+
+Gustavo encuentra algunos documentos deteriorados y fotografías relacionadas con las construcciones de Miguel Maderos.
+
+GUSTAVO (PENSAMIENTO): ¿Qué hacía este lugar debajo de las criptas?
+
+Continúa explorando.
+
+A lo lejos vuelve a escuchar los tenábaris, pero esta vez no escucha las voces de sus amigos.
+
+Encuentra una habitación con una abertura en el suelo y una escalera que desciende hacia una zona todavía más profunda.
+
+Se acerca y apunta su cámara.
+
+La imagen presenta interferencia.
+
+GUSTAVO: No… esto no puede ser.
+
+Desde abajo escucha una voz infantil.
+
+SOFI (V.O.): Gus…
+
+Gustavo retrocede.
+
+GUSTAVO: ¿Sofi? ¿Eres tú?
+
+Silencio.
+
+La cámara enfoca la oscuridad.
+
+SOFI (V.O.): Ya te encontré.
+
+La imagen se distorsiona violentamente.
+
+CORTE A NEGRO.
+FIN DE `CH01_07` — `CH01_End`
+
+---
+
+## 5. CAPÍTULO 1 — Escenas restantes sin guion literal (`CH01_03_Road`, `CH01_04_Obregon`, `CH01_05_Crash`, `CH01_End`)
 
 Solo existen las descripciones de la §2 y el cierre de la §1. **No inventar diálogos, personajes, nombres ni giros de trama** para estas escenas. Hasta que el autor entregue el guion: construir estructura, flujo, objetivos genéricos y blockout; marcar todo texto o diálogo pendiente con `[PENDIENTE DE GUION]`.
 

@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093500fee559ca6479644c40ca256539, type: 3}
+  m_Name: SO_Crypts_NarrativeData
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.CryptsNarrativeDataSO
+  textTable: {fileID: 11400000, guid: 6f9e743d670b6cd4b93c8a94850dc72f, type: 2}
+  objExploreCrypts: {fileID: 11400000, guid: 58eab9a56d1664546a74becb8d35d694, type: 2}
+  objInvestigateAbyss: {fileID: 11400000, guid: e5da479d6f27a2548b51ee8cb38a8d8c, type: 2}
+  diaryMaderosOrigin: {fileID: 11400000, guid: a61b4507d20e59e4c8ca4d438c9b975d, type: 2}
+  cues:
+  - cueId: gus_thought_maderos
+    speakerKey: 
+    textKey: dlg.ch01.s7.gus_thought_maderos
+    fallbackSpeaker: 
+    fallbackText: "\xBFQu\xE9 hac\xEDa este lugar debajo de las criptas?"
+    clip: {fileID: 0}
+    displaySeconds: 2.8
+    isThought: 1
+  - cueId: gus_impossible
+    speakerKey: speaker.crypts.gustavo
+    textKey: dlg.ch01.s7.gus_impossible
+    fallbackSpeaker: GUSTAVO
+    fallbackText: "No\u2026 esto no puede ser."
+    clip: {fileID: 0}
+    displaySeconds: 2.3
+    isThought: 0
+  - cueId: sofi_gus
+    speakerKey: speaker.crypts.sofi
+    textKey: dlg.ch01.s7.sofi_gus
+    fallbackSpeaker: SOFI (V.O.)
+    fallbackText: "Gus\u2026"
+    clip: {fileID: 8300000, guid: 4497fe2f946972f448977606976b5938, type: 3}
+    displaySeconds: 2
+    isThought: 0
+  - cueId: gus_sofi_ask
+    speakerKey: speaker.crypts.gustavo
+    textKey: dlg.ch01.s7.gus_sofi_ask
+    fallbackSpeaker: GUSTAVO
+    fallbackText: "\xBFSofi? \xBFEres t\xFA?"
+    clip: {fileID: 0}
+    displaySeconds: 2.2
+    isThought: 0
+  - cueId: sofi_found
+    speakerKey: speaker.crypts.sofi
+    textKey: dlg.ch01.s7.sofi_found
+    fallbackSpeaker: SOFI (V.O.)
+    fallbackText: "Ya te encontr\xE9."
+    clip: {fileID: 8300000, guid: c0b316ad85cd2cf4cb82583ec0d6c116, type: 3}
+    displaySeconds: 2.3
+    isThought: 0
+  deepCryptAmbience: {fileID: 8300000, guid: 6420d930820044949912a7294698c6fe, type: 3}
+  distantTenabarisShk: {fileID: 8300000, guid: e01a26c4b97538847b10ddea3d1ad2e7, type: 3}
+  waterDrip: {fileID: 8300000, guid: 01a15f731f6021247ac14e7315060273, type: 3}
+  paperInspect: {fileID: 8300000, guid: ed20f3aa7ebfb834ea4e24bfe0ba503e, type: 3}
+  cameraInterference: {fileID: 8300000, guid: 246fa0fce027eee4f8268b0ca4e85a39, type: 3}
+  violentStaticCut: {fileID: 8300000, guid: b964d662ed768da45a942e6c2037e609, type: 3}
+  concreteStep: {fileID: 8300000, guid: ca9e20b32d8a9984fa882bc7684de121, type: 3}
+  preSilencePauseSeconds: 2.3
+  pitStareFocusSeconds: 2
+  blackoutHoldSeconds: 1.6

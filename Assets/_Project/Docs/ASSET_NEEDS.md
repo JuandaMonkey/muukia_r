@@ -34,3 +34,7 @@
 ## Sustitución futura específica de `CH01_04_Obregon`
 - **Barrio, castillo y vehículos policiales/prensa:** ladrillo/cantera del castillo (20 m), casas de 1 piso, patrullas genéricas sin emblemas, camioneta de prensa y perro/árboles usan geometría procedural biselada y LOD; sustituibles por kits arquitectónicos mexicanos y patrullas genéricas CC0.
 - **Audio de Obregón y tenábaris:** pulsos posicionales *"shk… shk… shk…"*, radio policial distante, murmullo de barrio y zumbido analógico de cámara sintetizados por código; sustituibles por grabación limpia respetuosa de tenábaris reales y ambiente vespertino de Sonora.
+
+## Sustitución futura específica de `CH01_06_Pursuit` y `CH01_07_Crypts`
+- **Obra negra subterránea y criptas antiguas:** muros de cimbra de concreto, rejas/portones ornamentales de hierro forjado, candelabros, veladoras derramadas, ánforas de barro, herramientas oxidadas y grabados crípticos usan mallas biseladas/texturas procedurales PBR; sustituibles por kits modulares subterráneos y mobiliario de catacumbas CC0 (Poly Haven / AmbientCG / Quaternius, sin emblemas reales ni indígenas).
+- **Actuación de voces V.O. y foley:** líneas posicionales de Kike, Carlitos, Alexito, Juanda y Sofi (normal y distorsionada), eco de pasos en túnel/piedra, apagón eléctrico y estática de videocámara usan placeholders WAV sintetizados; sustituibles por voces grabadas en estudio y diseño sonoro dedicado.

@@ -51,8 +51,8 @@ namespace MUUKIA
         public float sofiFreezeSeconds = 2.0f;
         public float dancerRedEyesStareSeconds = 2.2f;
         public float lightsOutDurationSeconds = 2.4f;
-        public float flashlightRange = 19f;
-        public float flashlightIntensity = 3.4f;
+        public float flashlightRange = 24f;
+        public float flashlightIntensity = 8.2f;
 
         public PursuitVoiceEntry FindCue(string id)
         {

@@ -104,6 +104,8 @@ namespace MUUKIA.BuildTools
             data.powerRestore = clipPowerOn;
             data.metalDoorOpen = clipDoor;
             data.concreteStep = clipStep;
+            data.flashlightRange = 24f;
+            data.flashlightIntensity = 8.2f;
             data.cues.Clear();
 
             AddCue(data, "kike_1", "speaker.pursuit.kike", "dlg.ch01.s6.kike_1", "KIKE (V.O.)", "¡Gustavo! ¡Apúrate, güey!", voBoy, voBoyWarp, 2.4f, false, false);

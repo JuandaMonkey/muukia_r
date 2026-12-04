@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8732d13aee91e09409adc5d1699334a7, type: 3}
+  m_Name: SO_Objective_CH01_06_FollowVoices
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.ObjectiveDefinitionSO
+  objectiveId: ch01_06_follow_voices
+  isOptional: 0
+  textTable: {fileID: 0}
+  headerKey: ui.objective.header
+  titleKey: obj.ch01.s6.follow_voices.title
+  descriptionKey: obj.ch01.s6.follow_voices.desc
+  triggersCheckpointOnComplete: 0
+  nextObjective: {fileID: 11400000, guid: ec75e3ebe3db3234ebacbee02eb1f3bd, type: 2}
