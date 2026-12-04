@@ -8,6 +8,22 @@ using TMPro;
 
 namespace MUUKIA
 {
+    public readonly struct DialogueLineInfo
+    {
+        public readonly string SpeakerKey;
+        public readonly string SpeakerName;
+        public readonly bool IsOffscreen;
+        public readonly bool IsUiOnly;
+
+        public DialogueLineInfo(string speakerKey, string speakerName, bool isOffscreen, bool isUiOnly)
+        {
+            SpeakerKey = speakerKey ?? string.Empty;
+            SpeakerName = speakerName ?? string.Empty;
+            IsOffscreen = isOffscreen;
+            IsUiOnly = isUiOnly;
+        }
+    }
+
     /// <summary>
     /// Administrador de subtítulos y diálogos cinematográficos de MUUKIA.
     /// Soporta efecto máquina de escribir, avance manual con tecla o temporizador automático,
@@ -33,6 +49,9 @@ namespace MUUKIA
         public bool IsDialogueActive { get; private set; }
 
         public event Action<string> OnBeatCueTriggered;
+        public event Action<DialogueLineInfo> OnLineStarted;
+        public event Action OnLineEnded;
+        public event Action OnDialogueEnded;
 
         private readonly Queue<DialogueLine> currentLineQueue = new Queue<DialogueLine>();
         private DialogueLine currentLine;
@@ -174,6 +193,7 @@ namespace MUUKIA
                         break;
 
                     case DialogueStepType.WaitForInteraction:
+                        OnLineEnded?.Invoke();
                         HideDialogueBox();
                         IsDialogueActive = false;
                         if (!string.IsNullOrEmpty(step.actionId))
@@ -208,6 +228,7 @@ namespace MUUKIA
             string speaker = !string.IsNullOrEmpty(step.speakerKey)
                 ? TextLookup.Resolve(step.speakerKey, table, step.fallbackSpeaker)
                 : step.fallbackSpeaker;
+            OnLineStarted?.Invoke(new DialogueLineInfo(step.speakerKey, speaker, false, string.IsNullOrEmpty(speaker) && string.IsNullOrEmpty(step.speakerKey)));
             fullTextTarget = (!string.IsNullOrEmpty(step.textKey)
                 ? TextLookup.Resolve(step.textKey, table, step.fallbackText)
                 : step.fallbackText) ?? string.Empty;
@@ -257,6 +278,7 @@ namespace MUUKIA
                 yield return null;
             }
             advanceRequested = false;
+            OnLineEnded?.Invoke();
         }
 
         public void PlaySequenceAsset(DialogueSequenceAsset sequenceAsset, Action onComplete = null)
@@ -315,6 +337,8 @@ namespace MUUKIA
             }
 
             string speaker = currentLine.ResolveSpeaker(activeSequenceTable);
+            bool uiOnly = string.IsNullOrEmpty(currentLine.speakerKey) && string.IsNullOrEmpty(speaker);
+            OnLineStarted?.Invoke(new DialogueLineInfo(currentLine.speakerKey, speaker, currentLine.isOffscreen, uiOnly));
             string offscreenTag = TextLookup.Resolve("ui.dialogue.offscreen", activeSequenceTable, "[FUERA DE PANTALLA]");
             string speakerDisplay = string.IsNullOrEmpty(speaker)
                 ? string.Empty
@@ -380,19 +404,12 @@ namespace MUUKIA
 
         private void CommitCurrentLineAndAdvance()
         {
+            OnLineEnded?.Invoke();
             if (currentLine != null && !string.IsNullOrEmpty(currentLine.setFlagOnComplete))
             {
                 NarrativeFlags.EnsureInstance().SetFlag(currentLine.setFlagOnComplete, true);
             }
-
-            if (currentLine != null && currentLine.pauseAfterLine > 0.05f && !isInDramaticPause && isTyping == false && currentLineQueue.Count > 0)
-            {
-                DisplayNextLine();
-            }
-            else
-            {
-                DisplayNextLine();
-            }
+            DisplayNextLine();
         }
 
         private void CompleteTypewriterInstantly()
@@ -438,8 +455,10 @@ namespace MUUKIA
 
         private void EndDialogue()
         {
+            OnLineEnded?.Invoke();
             IsDialogueActive = false;
             HideDialogueBox();
+            OnDialogueEnded?.Invoke();
 
             Action callback = onSequenceCompletedCallback;
             onSequenceCompletedCallback = null;

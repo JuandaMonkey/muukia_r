@@ -57,6 +57,14 @@ namespace MUUKIA.BuildTools
             var momComp = momGo.GetComponent<MotherNPC>();
             var momLook = momGo.GetComponent<MotherLookAtController>();
             if (momLook != null) momLook.SetSeated(false);
+
+            // Personal de clínica estilizado en recepción usando la misma fábrica compartida
+            var staffGo = new GameObject("NPC_ClinicStaff");
+            staffGo.transform.SetParent(env, false);
+            staffGo.transform.SetPositionAndRotation(new Vector3(5.20f, 0.15f, 13.0f), Quaternion.Euler(0f, 180f, 0f));
+            var staffSpec = CharacterStyleKit.GetPreset("ClinicStaff");
+            CharacterRigHierarchy staffRig = CharacterStyleKit.BuildRiggedHierarchy(staffGo.transform, "Visual", staffSpec);
+            CharacterStyleKit.AttachControllerAndAnchor(staffGo, staffRig, staffSpec, allowHeadLook: true);
             var momSo = new SerializedObject(momComp);
             momSo.FindProperty("isInClinicScene").boolValue = true;
             var wps = momSo.FindProperty("walkToCarWaypoints");

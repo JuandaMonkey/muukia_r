@@ -67,6 +67,10 @@ namespace MUUKIA
                 case "CH01_Clinica": return SceneTransitionManager.SCENE_CH01_CLINIC;
                 case "CH01_Carretera": return SceneTransitionManager.SCENE_CH01_ROAD;
                 case "CH01_Criptas": return SceneTransitionManager.SCENE_CH01_CRYPTS;
+                case SceneTransitionManager.SCENE_MONTAGE_01:
+                    return FlowConfigSO.IsMontageEnabledActive()
+                        ? SceneTransitionManager.SCENE_MONTAGE_01
+                        : SceneTransitionManager.SCENE_CH01_HOME;
                 default: return sceneName;
             }
         }
@@ -105,7 +109,16 @@ namespace MUUKIA
                 if (!File.Exists(SavePath)) return false;
                 SaveData parsed = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
                 if (parsed == null || string.IsNullOrEmpty(parsed.sceneName)) return false;
-                parsed.sceneName = NormalizeLegacySceneName(parsed.sceneName);
+                string rawScene = parsed.sceneName;
+                parsed.sceneName = NormalizeLegacySceneName(rawScene);
+                if (rawScene == SceneTransitionManager.SCENE_MONTAGE_01 && parsed.sceneName == SceneTransitionManager.SCENE_CH01_HOME)
+                {
+                    if (string.IsNullOrEmpty(parsed.spawnPointId) || parsed.spawnPointId == "SpawnPoint_Montage")
+                    {
+                        parsed.spawnPointId = "SpawnPoint_Casa";
+                    }
+                    parsed.sectionTitle = GetSectionTitle(parsed.sceneName);
+                }
                 if (!IsCheckpointScene(parsed.sceneName)) return false;
                 if (!Application.CanStreamedLevelBeLoaded(parsed.sceneName)) return false;
                 data = parsed;

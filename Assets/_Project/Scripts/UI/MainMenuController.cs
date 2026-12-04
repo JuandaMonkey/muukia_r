@@ -284,7 +284,7 @@ namespace MUUKIA
             }
             else if (PlayerPrefs.HasKey("MUUKIA_SavedScene"))
             {
-                string savedScene = PlayerPrefs.GetString("MUUKIA_SavedScene", firstPlayableSceneName);
+                string savedScene = SaveSystem.NormalizeLegacySceneName(PlayerPrefs.GetString("MUUKIA_SavedScene", firstPlayableSceneName));
                 ShowStatusMessage("Cargando partida guardada...");
                 ExecuteLoadScene(savedScene);
             }

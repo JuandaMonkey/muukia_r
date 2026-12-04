@@ -19,6 +19,7 @@ namespace MUUKIA.BuildTools
         public const string ClueDir = "Assets/_Project/ScriptableObjects/Clues";
         public const string CamDir = "Assets/_Project/ScriptableObjects/Camera";
         public const string ArtSoDir = "Assets/_Project/ScriptableObjects/Art";
+        public const string FlowConfigPath = "Assets/_Project/Resources/SO_FlowConfig.asset";
 
         public sealed class SoLibrary
         {
@@ -55,6 +56,15 @@ namespace MUUKIA.BuildTools
 
         public static SoLibrary BuildAllScriptableObjects(AudioFactory.AudioLibrary audio)
         {
+            BuildReflect.EnsureDir("Assets/_Project/Resources");
+            if (AssetDatabase.LoadAssetAtPath<FlowConfigSO>(FlowConfigPath) == null)
+            {
+                var flowCfg = ScriptableObject.CreateInstance<FlowConfigSO>();
+                flowCfg.name = "SO_FlowConfig";
+                AssetDatabase.CreateAsset(flowCfg, FlowConfigPath);
+                EditorUtility.SetDirty(flowCfg);
+            }
+
             var textTable = BuildReflect.LoadOrCreateSO(TextDir + "/SO_TextTable_Master.asset", "MUUKIA.TextTableSO");
             PopulateTextTable(textTable);
 

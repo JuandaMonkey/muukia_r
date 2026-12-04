@@ -19,6 +19,7 @@ namespace MUUKIA
         [Header("Referencias Visuales")]
         [SerializeField] private CanvasGroup screenFadeCanvasGroup;
         [SerializeField] private float defaultFadeDuration = 1.0f;
+        [SerializeField] private FlowConfigSO flowConfig = null;
 
         [Header("Configuración de Flujo")]
         public const string SCENE_BOOTSTRAP = "Bootstrap";
@@ -164,7 +165,13 @@ namespace MUUKIA
                 yield return null;
             }
 
-            yield return new WaitForSeconds(0.2f);
+            yield return null;
+            Time.timeScale = 1f;
+            foreach (PlayerLook look in FindObjectsByType<PlayerLook>(FindObjectsInactive.Include))
+            {
+                look.ReleaseAllLookLocks();
+                look.ClearSoftFocusTarget();
+            }
 
             // 4. Ubicar al jugador en el SpawnPoint de la escena cargada
             SpawnPoint spawn = FindAnyObjectByType<SpawnPoint>();
@@ -211,15 +218,24 @@ namespace MUUKIA
 
         /// <summary>
         /// Determina la escena siguiente en el flujo canónico del Capítulo 1.
+        /// Respeta FlowConfigSO.MontageEnabled (por defecto false: PR03 -> CH01_01_Home directo).
         /// </summary>
         public string GetNextSceneName(string currentSceneName)
         {
+            return GetNextSceneName(currentSceneName, null);
+        }
+
+        public string GetNextSceneName(string currentSceneName, FlowConfigSO overrideConfig)
+        {
+            FlowConfigSO cfg = overrideConfig != null ? overrideConfig : (flowConfig != null ? flowConfig : FlowConfigSO.LoadActive());
+            bool useMontage = cfg != null && cfg.MontageEnabled;
+
             switch (currentSceneName)
             {
                 case SCENE_MAIN_MENU: return SCENE_PR01_CASA;
                 case SCENE_PR01_CASA: return SCENE_PR02_AUTOBUS;
                 case SCENE_PR02_AUTOBUS: return SCENE_PR03_RESTOS;
-                case SCENE_PR03_RESTOS: return SCENE_MONTAGE_01;
+                case SCENE_PR03_RESTOS: return useMontage ? SCENE_MONTAGE_01 : SCENE_CH01_HOME;
                 case SCENE_MONTAGE_01: return SCENE_CH01_HOME;
                 case SCENE_CH01_HOME: return SCENE_CH01_CLINIC;
                 case SCENE_CH01_CLINIC: return SCENE_CH01_ROAD;

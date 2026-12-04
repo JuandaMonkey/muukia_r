@@ -126,7 +126,7 @@ namespace MUUKIA.BuildTools
             panel.transform.SetParent(canvasRoot, false);
             var rt = panel.GetComponent<RectTransform>();
             rt.anchorMin = new Vector2(0.5f, 0.5f); rt.anchorMax = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2(640f, 560f);
+            rt.sizeDelta = new Vector2(660f, 600f);
             panel.GetComponent<Image>().color = new Color(0.05f, 0.05f, 0.05f, 0.92f);
 
             optionsCtrl = BuildReflect.AddComp(panel, "MUUKIA.OptionsMenuController");
@@ -140,30 +140,31 @@ namespace MUUKIA.BuildTools
             BuildReflect.SetEnum(ch, "channel", 4); // UI
             BuildReflect.SetObj(optionsCtrl, "uiAudioSource", src);
 
-            AddHeader(panel.transform, "OPCIONES", font, new Vector2(0f, 245f), 26f);
+            AddHeader(panel.transform, "OPCIONES", font, new Vector2(0f, 265f), 26f);
 
-            AddSliderRow(panel.transform, "Volumen Maestro", "Master", font, 200f, 0f, 1f, out Slider sM, out TMP_Text tM);
-            AddSliderRow(panel.transform, "Volumen Música", "Music", font, 162f, 0f, 1f, out Slider sMu, out TMP_Text tMu);
-            AddSliderRow(panel.transform, "Volumen SFX", "SFX", font, 124f, 0f, 1f, out Slider sSfx, out TMP_Text tSfx);
-            AddSliderRow(panel.transform, "Volumen Ambiente", "Ambience", font, 86f, 0f, 1f, out Slider sAmb, out TMP_Text tAmb);
-            AddSliderRow(panel.transform, "Volumen Voz", "Voice", font, 48f, 0f, 1f, out Slider sVoi, out TMP_Text tVoi);
-            AddSliderRow(panel.transform, "Volumen UI", "UI", font, 10f, 0f, 1f, out Slider sUi, out TMP_Text tUi);
-            AddSliderRow(panel.transform, "Brillo", "Brightness", font, -28f, 0f, 1f, out Slider sBr, out TMP_Text tBr);
-            AddSliderRow(panel.transform, "Sensibilidad", "Sensitivity", font, -66f, 0.1f, 5.0f, out Slider sSens, out TMP_Text tSens);
-            AddSliderRow(panel.transform, "FOV", "FOV", font, -104f, 50f, 90f, out Slider sFov, out TMP_Text tFov);
+            AddSliderRow(panel.transform, "Volumen Maestro", "Master", font, 218f, 0f, 1f, out Slider sM, out TMP_Text tM);
+            AddSliderRow(panel.transform, "Volumen Música", "Music", font, 180f, 0f, 1f, out Slider sMu, out TMP_Text tMu);
+            AddSliderRow(panel.transform, "Volumen SFX", "SFX", font, 142f, 0f, 1f, out Slider sSfx, out TMP_Text tSfx);
+            AddSliderRow(panel.transform, "Volumen Ambiente", "Ambience", font, 104f, 0f, 1f, out Slider sAmb, out TMP_Text tAmb);
+            AddSliderRow(panel.transform, "Volumen Voz", "Voice", font, 66f, 0f, 1f, out Slider sVoi, out TMP_Text tVoi);
+            AddSliderRow(panel.transform, "Volumen UI", "UI", font, 28f, 0f, 1f, out Slider sUi, out TMP_Text tUi);
+            AddSliderRow(panel.transform, "Brillo", "Brightness", font, -10f, 0f, 1f, out Slider sBr, out TMP_Text tBr);
+            AddSliderRow(panel.transform, "Sensibilidad", "Sensitivity", font, -48f, 0.1f, 5.0f, out Slider sSens, out TMP_Text tSens);
+            AddSliderRow(panel.transform, "FOV", "FOV", font, -86f, 50f, 90f, out Slider sFov, out TMP_Text tFov);
 
-            Toggle invY = AddToggleRow(panel.transform, "Invertir Eje Y", font, new Vector2(-140f, -146f));
-            Toggle subs = AddToggleRow(panel.transform, "Subtítulos", font, new Vector2(130f, -146f));
+            Toggle invY = AddToggleRow(panel.transform, "Invertir Eje Y", font, new Vector2(-140f, -128f));
+            Toggle subs = AddToggleRow(panel.transform, "Subtítulos", font, new Vector2(130f, -128f));
+            Toggle autoFocus = AddToggleRow(panel.transform, "Enfoque automático en diálogos", font, new Vector2(0f, -162f));
 
             Button langBtn = CreateMenuButton(panel.transform, "Btn_Language", "Idioma: ESPAÑOL", font, roundedSprite, 18f, new Vector2(280f, 36f), TextAlignmentOptions.Center);
-            langBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -188f);
+            langBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -206f);
 
             Button defBtn = CreateMenuButton(panel.transform, "Btn_Defaults", "Restablecer", font, roundedSprite, 18f, new Vector2(170f, 38f), TextAlignmentOptions.Center);
-            defBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(-190f, -240f);
+            defBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(-190f, -258f);
             Button appBtn = CreateMenuButton(panel.transform, "Btn_Apply", "Aplicar", font, roundedSprite, 18f, new Vector2(160f, 38f), TextAlignmentOptions.Center);
-            appBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -240f);
+            appBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -258f);
             Button backBtn = CreateMenuButton(panel.transform, "Btn_Back", "Volver", font, roundedSprite, 18f, new Vector2(160f, 38f), TextAlignmentOptions.Center);
-            backBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(190f, -240f);
+            backBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(190f, -258f);
 
             BuildReflect.SetObj(optionsCtrl, "masterVolumeSlider", sM); BuildReflect.SetObj(optionsCtrl, "masterVolumeTMP", tM);
             BuildReflect.SetObj(optionsCtrl, "musicVolumeSlider", sMu); BuildReflect.SetObj(optionsCtrl, "musicVolumeTMP", tMu);
@@ -176,6 +177,7 @@ namespace MUUKIA.BuildTools
             BuildReflect.SetObj(optionsCtrl, "fovSlider", sFov); BuildReflect.SetObj(optionsCtrl, "fovTMP", tFov);
             BuildReflect.SetObj(optionsCtrl, "invertYToggle", invY);
             BuildReflect.SetObj(optionsCtrl, "subtitlesToggle", subs);
+            BuildReflect.SetObj(optionsCtrl, "autoFocusDialogueToggle", autoFocus);
             BuildReflect.SetObj(optionsCtrl, "languageButton", langBtn);
             BuildReflect.SetObj(optionsCtrl, "languageValueTMP", langBtn.GetComponentInChildren<TMP_Text>());
             BuildReflect.SetObj(optionsCtrl, "restoreDefaultsButton", defBtn);

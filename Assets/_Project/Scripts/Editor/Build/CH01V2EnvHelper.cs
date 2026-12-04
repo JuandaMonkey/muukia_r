@@ -151,20 +151,13 @@ namespace MUUKIA.BuildTools
 
         public static void AddSedanVisual(Transform parent, string name, Vector3 pos, float yaw, Material bodyMat, Material rubberMat)
         {
-            Mesh body = PrologueArtPassUtil.LoadMesh("Assets/_Project/Art/Meshes/Vehicles/MESH_Sedan_LOD0.asset");
-            Mesh wheel = PrologueArtPassUtil.LoadMesh("Assets/_Project/Art/Meshes/Vehicles/MESH_Sedan_Wheel.asset");
-            if (body == null) return;
             var root = new GameObject(VisualName(name)).transform;
             root.SetParent(parent, false);
             root.localPosition = pos;
             root.localEulerAngles = new Vector3(0f, yaw, 0f);
-            PrologueArtPassUtil.AddVisualMesh(root, "Body", body, Vector3.zero, Vector3.zero, Vector3.one, bodyMat, true);
-            if (wheel != null)
-            {
-                foreach (float wx in new[] { -0.84f, 0.84f })
-                foreach (float wz in new[] { 1.38f, -1.38f })
-                    PrologueArtPassUtil.AddVisualMesh(root, $"Wheel_{wx:F1}_{wz:F1}", wheel, new Vector3(wx, 0.32f, wz), Vector3.zero, Vector3.one, rubberMat, true);
-            }
+            bool isPolice = name.IndexOf("Police", System.StringComparison.OrdinalIgnoreCase) >= 0
+                         || name.IndexOf("Patrol", System.StringComparison.OrdinalIgnoreCase) >= 0;
+            VehicleStyleKit.BuildDetailedSedanVisual(root, bodyMat, rubberMat, null, null, isPolicePatrol: isPolice, isStatic: true);
         }
 
         public static void AddPalmVisual(Transform parent, string name, Vector3 pos, float height, Material trunkMat, Material foliageMat)
@@ -215,12 +208,11 @@ namespace MUUKIA.BuildTools
             root.SetParent(parent, false);
             root.localPosition = pos;
             root.localEulerAngles = new Vector3(0f, yaw, 0f);
-            float s = height / 1.75f;
-            PrologueArtPassUtil.AddVisualPrim(root, "LegL", PrimitiveType.Capsule, new Vector3(-0.10f * s, 0.44f * s, 0f), Vector3.zero, new Vector3(0.14f, 0.44f, 0.14f) * s, pants, true);
-            PrologueArtPassUtil.AddVisualPrim(root, "LegR", PrimitiveType.Capsule, new Vector3(0.10f * s, 0.44f * s, 0f), Vector3.zero, new Vector3(0.14f, 0.44f, 0.14f) * s, pants, true);
-            PrologueArtPassUtil.AddVisualPrim(root, "Torso", PrimitiveType.Cube, new Vector3(0f, 1.08f * s, 0f), Vector3.zero, new Vector3(0.38f, 0.52f, 0.22f) * s, shirt, true);
-            PrologueArtPassUtil.AddVisualPrim(root, "Head", PrimitiveType.Sphere, new Vector3(0f, 1.52f * s, 0f), Vector3.zero, new Vector3(0.20f, 0.23f, 0.21f) * s, skin, true);
-            PrologueArtPassUtil.AddVisualPrim(root, "Hair", PrimitiveType.Sphere, new Vector3(0f, 1.58f * s, -0.02f * s), Vector3.zero, new Vector3(0.21f, 0.14f, 0.21f) * s, hair, true);
+            string key = name.Contains("Staff") || name.Contains("Doctor") ? "ClinicStaff" : (name.Contains("Rescuer") ? "Rescuer" : "Neighbor");
+            CharacterVisualSpec spec = CharacterStyleKit.GetPreset(key);
+            spec.HeightMeters = height;
+            CharacterRigHierarchy rig = CharacterStyleKit.BuildRiggedHierarchy(root, "Visual", spec, skin, hair, shirt, pants);
+            CharacterStyleKit.AttachControllerAndAnchor(root.gameObject, rig, spec, allowHeadLook: true);
         }
 
         public static void AddOverheadWireSpan(Transform parent, Vector3 a, Vector3 b, Material wireMat)

@@ -21,6 +21,7 @@ namespace MUUKIA
         public const bool DefaultInvertY = false;
         public const float DefaultFov = 60f;
         public const bool DefaultSubtitlesEnabled = true;
+        public const bool DefaultDialogueAutoFocus = true;
         public const LanguageCode DefaultLanguage = LanguageCode.ES;
 
         public const float MinMouseSensitivity = 0.1f;
@@ -39,6 +40,7 @@ namespace MUUKIA
         private const string KeyInvertY = "MUUKIA_InvertY";
         private const string KeyFov = "MUUKIA_Fov";
         private const string KeySubtitles = "MUUKIA_Subtitles";
+        private const string KeyDialogueAutoFocus = "MUUKIA_DialogueAutoFocus";
         private const string KeyLanguage = "MUUKIA_Language";
 
         private static bool loaded;
@@ -53,6 +55,7 @@ namespace MUUKIA
         private static bool invertY;
         private static float fov;
         private static bool subtitlesEnabled;
+        private static bool dialogueAutoFocus;
         private static LanguageCode language;
 
         /// <summary>Se dispara cada vez que cambia cualquier valor (aplicado en vivo, no necesariamente guardado).</summary>
@@ -69,6 +72,7 @@ namespace MUUKIA
         public static bool InvertY { get { EnsureLoaded(); return invertY; } }
         public static float Fov { get { EnsureLoaded(); return fov; } }
         public static bool SubtitlesEnabled { get { EnsureLoaded(); return subtitlesEnabled; } }
+        public static bool DialogueAutoFocus { get { EnsureLoaded(); return dialogueAutoFocus; } }
         public static LanguageCode Language { get { EnsureLoaded(); return language; } }
 
         /// <summary>True si hay valores aplicados que todavía no se han guardado en disco.</summary>
@@ -88,6 +92,7 @@ namespace MUUKIA
                        invertY != (PlayerPrefs.GetInt(KeyInvertY, DefaultInvertY ? 1 : 0) != 0) ||
                        !Mathf.Approximately(fov, PlayerPrefs.GetFloat(KeyFov, DefaultFov)) ||
                        subtitlesEnabled != (PlayerPrefs.GetInt(KeySubtitles, DefaultSubtitlesEnabled ? 1 : 0) != 0) ||
+                       dialogueAutoFocus != (PlayerPrefs.GetInt(KeyDialogueAutoFocus, DefaultDialogueAutoFocus ? 1 : 0) != 0) ||
                        (int)language != PlayerPrefs.GetInt(KeyLanguage, (int)DefaultLanguage);
             }
         }
@@ -102,6 +107,7 @@ namespace MUUKIA
         public static void SetInvertY(bool value) { EnsureLoaded(); invertY = value; RaiseChanged(); }
         public static void SetFov(float value) { EnsureLoaded(); fov = Mathf.Clamp(value, MinFov, MaxFov); RaiseChanged(); }
         public static void SetSubtitlesEnabled(bool value) { EnsureLoaded(); subtitlesEnabled = value; RaiseChanged(); }
+        public static void SetDialogueAutoFocus(bool value) { EnsureLoaded(); dialogueAutoFocus = value; RaiseChanged(); }
 
         public static void SetLanguage(LanguageCode lang)
         {
@@ -133,6 +139,7 @@ namespace MUUKIA
             PlayerPrefs.SetInt(KeyInvertY, invertY ? 1 : 0);
             PlayerPrefs.SetFloat(KeyFov, fov);
             PlayerPrefs.SetInt(KeySubtitles, subtitlesEnabled ? 1 : 0);
+            PlayerPrefs.SetInt(KeyDialogueAutoFocus, dialogueAutoFocus ? 1 : 0);
             PlayerPrefs.SetInt(KeyLanguage, (int)language);
             PlayerPrefs.Save();
         }
@@ -159,6 +166,7 @@ namespace MUUKIA
             invertY = DefaultInvertY;
             fov = DefaultFov;
             subtitlesEnabled = DefaultSubtitlesEnabled;
+            dialogueAutoFocus = DefaultDialogueAutoFocus;
             language = DefaultLanguage;
             TextLookup.CurrentLanguage = language;
             Save();
@@ -190,6 +198,7 @@ namespace MUUKIA
             invertY = PlayerPrefs.GetInt(KeyInvertY, DefaultInvertY ? 1 : 0) != 0;
             fov = Mathf.Clamp(PlayerPrefs.GetFloat(KeyFov, DefaultFov), MinFov, MaxFov);
             subtitlesEnabled = PlayerPrefs.GetInt(KeySubtitles, DefaultSubtitlesEnabled ? 1 : 0) != 0;
+            dialogueAutoFocus = PlayerPrefs.GetInt(KeyDialogueAutoFocus, DefaultDialogueAutoFocus ? 1 : 0) != 0;
             int rawLang = PlayerPrefs.GetInt(KeyLanguage, (int)DefaultLanguage);
             language = Enum.IsDefined(typeof(LanguageCode), rawLang) ? (LanguageCode)rawLang : DefaultLanguage;
             TextLookup.CurrentLanguage = language;

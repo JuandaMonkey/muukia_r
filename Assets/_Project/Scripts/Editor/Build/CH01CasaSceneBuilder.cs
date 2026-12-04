@@ -51,6 +51,12 @@ namespace MUUKIA.BuildTools
             CH01HomeArtPassBuilder.Apply(layout.EnvRoot, furnishingsRoot, keysObj, familyPhotoObj, mats, props);
             CH01HomeArtPassBuilder.BuildRoomVisitTriggers(progMon);
             BuildPlayerAndCamera(mats, audio, chars, so, actions, out Camera mainCam, out Component hudComp);
+            var spGo = new GameObject("SpawnPoint_Casa");
+            spGo.transform.SetPositionAndRotation(new Vector3(1.80f, 0.05f, 6.80f), Quaternion.Euler(0f, 35f, 0f));
+            var sp = BuildReflect.AddComp(spGo, "MUUKIA.SpawnPoint");
+            BuildReflect.SetStr(sp, "spawnId", "SpawnPoint_Casa");
+            BuildReflect.SetBool(sp, "snapToGroundRaycast", false);
+            BuildReflect.SetFloat(sp, "safetyOffset", 0.02f);
 
             BuildReflect.SetObj(uneaseMgr, "playerCamera", mainCam);
             BuildReflect.SetObj(progMon, "clockAudioSource", clockAudio);

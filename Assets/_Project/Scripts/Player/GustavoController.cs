@@ -42,7 +42,12 @@ namespace MUUKIA
             IsCutsceneLocked = locked;
 
             if (movement != null) movement.enabled = !locked;
-            if (playerLook != null) playerLook.enabled = !locked;
+            if (playerLook != null)
+            {
+                if (locked) playerLook.AcquireLookLock("cutscene");
+                else playerLook.ReleaseLookLock("cutscene");
+                playerLook.enabled = !locked;
+            }
             if (interaction != null) interaction.enabled = !locked;
 
             if (characterController != null)

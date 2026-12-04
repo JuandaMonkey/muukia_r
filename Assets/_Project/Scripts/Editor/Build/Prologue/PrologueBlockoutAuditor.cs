@@ -152,7 +152,8 @@ namespace MUUKIA.BuildTools
             float footOffset = bounds.min.y - root.transform.position.y;
             string posture = seated ? " (postura sentada)" : string.Empty;
             info.Add($"{label}: esperada={expected:F2} m, bounds Renderer={measured:F3} m{posture}, base vs pivote={footOffset:+0.000;-0.000;0.000} m.");
-            Transform head = root.transform.Find("Visual_Character/Visual_Head");
+            Transform head = root.transform.Find("Visual_Character/Visual_Head")
+                          ?? root.transform.Find("Visual_Character/Hips/Spine/Chest/Neck/Head/HeadMesh");
             Renderer headRenderer = head != null ? head.GetComponent<Renderer>() : null;
             if (headRenderer != null && objectName == "NPC_Mama_1p64")
             {

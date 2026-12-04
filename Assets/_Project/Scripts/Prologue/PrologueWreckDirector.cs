@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 namespace MUUKIA
@@ -6,7 +7,7 @@ namespace MUUKIA
     /// <summary>
     /// Director de Escena 3 del Prólogo (PR03_Restos):
     /// despertar borroso ("¡Sofi!"), exploración lineal por restos (gateo 0.64 m y obstáculo apartable),
-    /// salida por rampa de parabrisas y encuentro en Punto C (ojos rojos + tenábaris + desmayo -> CH01_Casa).
+    /// salida por rampa de parabrisas y encuentro en Punto C (ojos rojos + tenábaris + desmayo -> CH01_01_Home / MONTAGE_01 según FlowConfigSO).
     /// </summary>
     public sealed class PrologueWreckDirector : MonoBehaviour
     {
@@ -15,6 +16,8 @@ namespace MUUKIA
         [SerializeField] private ObjectiveDefinitionSO objFindSofi;
         [SerializeField] private PrologueEffectsController effects;
         [SerializeField] private Transform frontCabinSafeCheckpoint;
+        [SerializeField] private FlowConfigSO flowConfig;
+        [SerializeField] private TMP_FontAsset bridgeTitleFont;
 
         [Header("Danzante Yaqui (Punto C)")]
         [SerializeField] private GameObject dancerEyeLeft;
@@ -38,6 +41,12 @@ namespace MUUKIA
             dancerEyeRight = eyeR;
             dancerFocusTarget = focusTarget;
             tenabarisSource = tenabaris;
+        }
+
+        public void SetBridgeConfig(FlowConfigSO cfg, TMP_FontAsset titleFont)
+        {
+            flowConfig = cfg;
+            bridgeTitleFont = titleFont;
         }
 
         private void Start()
@@ -145,16 +154,22 @@ namespace MUUKIA
             InventoryFlags.SetFlag(PrologueMetrics.FlagPrologueCompleted, true);
             InventoryFlags.SetFlag(PrologueMetrics.FlagObstacle2Cleared, false);
             // HasMirror y MirrorGivenToSofi permanecen persistidos en NarrativeFlags para el resto del juego
-            SaveSystem.SaveCheckpoint(SceneTransitionManager.SCENE_MONTAGE_01, "SpawnPoint_Montage");
+            FlowConfigSO cfg = flowConfig != null ? flowConfig : FlowConfigSO.LoadActive();
+            if (cfg != null && cfg.MontageEnabled)
+            {
+                SaveSystem.SaveCheckpoint(SceneTransitionManager.SCENE_MONTAGE_01, "SpawnPoint_Montage");
+                if (SceneTransitionManager.Instance != null)
+                {
+                    SceneTransitionManager.Instance.TransitionToScene(SceneTransitionManager.SCENE_MONTAGE_01, 0.3f);
+                }
+                else
+                {
+                    UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_MONTAGE_01);
+                }
+                return;
+            }
 
-            if (SceneTransitionManager.Instance != null)
-            {
-                SceneTransitionManager.Instance.TransitionToScene(SceneTransitionManager.SCENE_MONTAGE_01, 0.3f);
-            }
-            else
-            {
-                UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_MONTAGE_01);
-            }
+            ChapterBridgeSequence.RunBridgeAndLoadHome(this, cfg, textTable, bridgeTitleFont);
         }
     }
 }

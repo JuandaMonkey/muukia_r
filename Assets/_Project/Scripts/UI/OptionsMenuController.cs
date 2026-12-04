@@ -44,6 +44,7 @@ namespace MUUKIA
         [SerializeField] private TMP_Text fovTMP;
         [SerializeField] private Toggle invertYToggle;
         [SerializeField] private Toggle subtitlesToggle;
+        [SerializeField] private Toggle autoFocusDialogueToggle;
 
         [Header("Idioma (ES / EN)")]
         [SerializeField] private Button languageButton;
@@ -115,6 +116,7 @@ namespace MUUKIA
             if (brightnessSlider != null) brightnessSlider.value = bright;
             if (invertYToggle != null) invertYToggle.SetIsOnWithoutNotify(GameSettings.InvertY);
             if (subtitlesToggle != null) subtitlesToggle.SetIsOnWithoutNotify(GameSettings.SubtitlesEnabled);
+            if (autoFocusDialogueToggle != null) autoFocusDialogueToggle.SetIsOnWithoutNotify(GameSettings.DialogueAutoFocus);
             if (fovSlider != null)
             {
                 fovSlider.minValue = GameSettings.MinFov;
@@ -248,6 +250,11 @@ namespace MUUKIA
             {
                 subtitlesToggle.onValueChanged.RemoveAllListeners();
                 subtitlesToggle.onValueChanged.AddListener(GameSettings.SetSubtitlesEnabled);
+            }
+            if (autoFocusDialogueToggle != null)
+            {
+                autoFocusDialogueToggle.onValueChanged.RemoveAllListeners();
+                autoFocusDialogueToggle.onValueChanged.AddListener(GameSettings.SetDialogueAutoFocus);
             }
 
             EnsureButtonRaycastable(languageButton, OnLanguageToggleClicked);

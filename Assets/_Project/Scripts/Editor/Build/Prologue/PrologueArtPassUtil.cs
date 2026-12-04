@@ -207,53 +207,49 @@ namespace MUUKIA.BuildTools
             bool seated, bool addCap = false, bool hasSkirt = false, bool isMother = false)
         {
             if (npcRoot == null) return;
-            HideRendererKeepCollider(npcRoot.transform.Find("Body")?.gameObject, topMat);
-            HideRendererKeepCollider(npcRoot.transform.Find("Head")?.gameObject, skinMat);
+            CharacterVisualSpec spec = InferSpecFromNpcName(npcRoot.name, heightMeters, seated, addCap, hasSkirt, isMother);
+            string speakerKey = isMother ? "speaker.mother" : (npcRoot.name.Contains("Sofi") ? "speaker.sofi" : string.Empty);
+            string fallbackSpeaker = isMother ? "MAMÁ" : (npcRoot.name.Contains("Sofi") ? "SOFÍ" : string.Empty);
+            DressPrologueCharacter(npcRoot, spec, speakerKey, fallbackSpeaker);
+        }
+
+        public static void DressPrologueCharacter(
+            GameObject npcRoot, CharacterVisualSpec spec,
+            string speakerKey = "", string fallbackSpeaker = "")
+        {
+            if (npcRoot == null) return;
+            HideRendererKeepCollider(npcRoot.transform.Find("Body")?.gameObject, null);
+            HideRendererKeepCollider(npcRoot.transform.Find("Head")?.gameObject, null);
 
             Transform oldVis = npcRoot.transform.Find("Visual_Character");
             if (oldVis != null) Object.DestroyImmediate(oldVis.gameObject);
 
-            var vis = new GameObject("Visual_Character").transform;
-            vis.SetParent(npcRoot.transform, false);
-            vis.gameObject.isStatic = false;
+            CharacterRigHierarchy rig = CharacterStyleKit.BuildRiggedHierarchy(npcRoot.transform, "Visual_Character", spec);
+            CharacterStyleKit.AttachControllerAndAnchor(npcRoot, rig, spec, speakerKey, fallbackSpeaker, allowHeadLook: true);
+        }
 
-            float h = Mathf.Max(0.8f, heightMeters);
-            float w = h / 1.60f;
-            // Sentado sobre cojín 0.44 m: la pelvis apoya en 0.42 m y el tronco+cabeza conservan proporción real (0.53*h).
-            float yOff = seated ? (0.42f - 0.47f * h) : 0f;
+        private static CharacterVisualSpec InferSpecFromNpcName(
+            string objName, float height, bool seated, bool addCap, bool hasSkirt, bool isMother)
+        {
+            string key = "GustavoChild";
+            if (isMother || objName.Contains("Mama")) key = "MotherPrologue";
+            else if (objName.Contains("Sofi")) key = "Sofi";
+            else if (objName.Contains("Kike")) key = "Kike";
+            else if (objName.Contains("Carlitos")) key = "Carlitos";
+            else if (objName.Contains("Alexito")) key = "Alexito";
+            else if (objName.Contains("Juanda")) key = "Juanda";
+            else if (objName.Contains("Driver")) key = "BusDriver";
 
-            if (!seated)
+            CharacterVisualSpec spec = CharacterStyleKit.GetPreset(key);
+            spec.HeightMeters = height;
+            if (addCap) spec.HairStyle = CharacterHairStyle.Cap;
+            if (hasSkirt) spec.GarmentLayer = CharacterGarmentLayer.SkirtHem;
+            if (seated)
             {
-                AddVisualPrim(vis, "Visual_ShoeL", PrimitiveType.Cube, new Vector3(-0.065f * h, 0.025f * h, 0.02f * h), Vector3.zero, new Vector3(0.065f * h, 0.05f * h, 0.135f * h), hairMat, false);
-                AddVisualPrim(vis, "Visual_ShoeR", PrimitiveType.Cube, new Vector3(0.065f * h, 0.025f * h, 0.02f * h), Vector3.zero, new Vector3(0.065f * h, 0.05f * h, 0.135f * h), hairMat, false);
-                AddVisualPrim(vis, "Visual_LegL", PrimitiveType.Cylinder, new Vector3(-0.065f * h, 0.26f * h, 0f), Vector3.zero, new Vector3(0.072f * h, 0.22f * h, 0.072f * h), bottomMat, false);
-                AddVisualPrim(vis, "Visual_LegR", PrimitiveType.Cylinder, new Vector3(0.065f * h, 0.26f * h, 0f), Vector3.zero, new Vector3(0.072f * h, 0.22f * h, 0.072f * h), bottomMat, false);
-                if (hasSkirt)
-                    AddVisualPrim(vis, "Visual_Skirt", PrimitiveType.Cylinder, new Vector3(0f, 0.51f * h, 0f), Vector3.zero, new Vector3(0.195f * h, 0.12f * h, 0.16f * h), bottomMat, false);
+                spec.DefaultPose = CharacterPoseId.SeatedBus;
+                spec.SeatHeight = 0.44f;
             }
-            else
-            {
-                AddVisualPrim(vis, "Visual_Thighs", PrimitiveType.Cube, new Vector3(0f, 0.46f, 0.10f * w), Vector3.zero, new Vector3(0.18f * h, 0.08f, 0.18f * w), bottomMat, false);
-                AddVisualPrim(vis, "Visual_LegL", PrimitiveType.Cylinder, new Vector3(-0.065f * h, 0.24f, 0.19f * w), Vector3.zero, new Vector3(0.065f * h, 0.22f, 0.065f * h), bottomMat, false);
-                AddVisualPrim(vis, "Visual_LegR", PrimitiveType.Cylinder, new Vector3(0.065f * h, 0.24f, 0.19f * w), Vector3.zero, new Vector3(0.065f * h, 0.22f, 0.065f * h), bottomMat, false);
-                AddVisualPrim(vis, "Visual_ShoeL", PrimitiveType.Cube, new Vector3(-0.065f * h, 0.025f, 0.21f * w), Vector3.zero, new Vector3(0.065f * h, 0.05f, 0.13f * w), hairMat, false);
-                AddVisualPrim(vis, "Visual_ShoeR", PrimitiveType.Cube, new Vector3(0.065f * h, 0.025f, 0.21f * w), Vector3.zero, new Vector3(0.065f * h, 0.05f, 0.13f * w), hairMat, false);
-            }
-
-            AddVisualPrim(vis, "Visual_Torso", PrimitiveType.Cylinder, new Vector3(0f, yOff + 0.64f * h, 0f), Vector3.zero, new Vector3(0.185f * h, 0.17f * h, 0.135f * h), topMat, false);
-            AddVisualPrim(vis, "Visual_ArmL", PrimitiveType.Cylinder, new Vector3(-0.125f * h, yOff + 0.635f * h, seated ? 0.06f * w : 0f), new Vector3(seated ? -35f : 0f, 0f, 7f), new Vector3(0.055f * h, 0.155f * h, 0.055f * h), topMat, false);
-            AddVisualPrim(vis, "Visual_ArmR", PrimitiveType.Cylinder, new Vector3(0.125f * h, yOff + 0.635f * h, seated ? 0.06f * w : 0f), new Vector3(seated ? -35f : 0f, 0f, -7f), new Vector3(0.055f * h, 0.155f * h, 0.055f * h), topMat, false);
-            AddVisualPrim(vis, "Visual_Neck", PrimitiveType.Cylinder, new Vector3(0f, yOff + 0.83f * h, 0f), Vector3.zero, new Vector3(0.06f * h, 0.03f * h, 0.06f * h), skinMat, false);
-            AddVisualPrim(vis, "Visual_Head", PrimitiveType.Sphere, new Vector3(0f, yOff + 0.9175f * h, 0f), Vector3.zero, new Vector3(0.115f * h, 0.135f * h, 0.125f * h), skinMat, false);
-            AddVisualPrim(vis, "Visual_Hair", PrimitiveType.Sphere, new Vector3(0f, yOff + 0.94f * h, -0.012f * h), Vector3.zero, new Vector3(0.124f * h, 0.12f * h, 0.132f * h), hairMat, false);
-            if (isMother)
-                AddVisualPrim(vis, "Visual_HairBun", PrimitiveType.Sphere, new Vector3(0f, yOff + 0.925f * h, -0.072f * h), Vector3.zero, new Vector3(0.055f * h, 0.055f * h, 0.055f * h), hairMat, false);
-
-            if (addCap)
-            {
-                AddVisualPrim(vis, "Visual_CapCrown", PrimitiveType.Cylinder, new Vector3(0f, yOff + 0.985f * h, 0f), Vector3.zero, new Vector3(0.128f * h, 0.032f * h, 0.135f * h), bottomMat, false);
-                AddVisualPrim(vis, "Visual_CapVisor", PrimitiveType.Cube, new Vector3(0f, yOff + 0.968f * h, 0.085f * h), new Vector3(8f, 0f, 0f), new Vector3(0.115f * h, 0.012f * h, 0.085f * h), bottomMat, false);
-            }
+            return spec;
         }
 
         private static void ConfigureRenderer(Renderer r, Material mat, bool castShadows)

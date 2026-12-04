@@ -1,4 +1,7 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerLook : MonoBehaviour
 {
@@ -13,10 +16,30 @@ public class PlayerLook : MonoBehaviour
     [SerializeField] private bool clampHorizontal = false;
     [SerializeField] private float minHorizontalAngle = -88f;
     [SerializeField] private float maxHorizontalAngle = 98f;
+
+    private readonly HashSet<string> lockSources = new HashSet<string>(StringComparer.Ordinal);
     private float xRotation = 0f;
     private float yRotation = 0f;
     private Transform softFocusTarget;
     private float softFocusStrength = 0f;
+
+    public bool IsLookLocked => lockSources.Count > 0;
+    public Transform PlayerCameraTransform => playerCamera;
+
+    public void AcquireLookLock(string source)
+    {
+        if (!string.IsNullOrEmpty(source)) lockSources.Add(source);
+    }
+
+    public void ReleaseLookLock(string source)
+    {
+        if (!string.IsNullOrEmpty(source)) lockSources.Remove(source);
+    }
+
+    public void ReleaseAllLookLocks()
+    {
+        lockSources.Clear();
+    }
 
     public void SetSoftFocusTarget(Transform target, float strength = 2.4f)
     {
@@ -32,11 +55,38 @@ public class PlayerLook : MonoBehaviour
 
     void Awake()
     {
+        lockSources.Clear();
+        softFocusTarget = null;
+        softFocusStrength = 0f;
+
         if (playerCamera == null)
         {
             Camera cam = GetComponentInChildren<Camera>();
             if (cam != null) playerCamera = cam.transform;
         }
+
+        if (GetComponent<MUUKIA.SpeakerFocusController>() == null)
+        {
+            gameObject.AddComponent<MUUKIA.SpeakerFocusController>();
+        }
+    }
+
+    void OnEnable()
+    {
+        SceneManager.sceneLoaded += HandleSceneLoaded;
+    }
+
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+        lockSources.Clear();
+        ClearSoftFocusTarget();
+    }
+
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        lockSources.Clear();
+        ClearSoftFocusTarget();
     }
 
     void Start()
@@ -58,7 +108,7 @@ public class PlayerLook : MonoBehaviour
 
     void Update()
     {
-        if (Time.timeScale == 0f) return;
+        if (Time.timeScale == 0f || IsLookLocked) return;
 
         HandleCursor();
 
@@ -91,27 +141,51 @@ public class PlayerLook : MonoBehaviour
             transform.Rotate(Vector3.up * mouseX);
         }
 
-        if (softFocusTarget != null && softFocusStrength > 0.01f && Mathf.Abs(mouseX) < 0.05f && Mathf.Abs(mouseY) < 0.05f)
+        if (lookDelta.sqrMagnitude > 0.02f)
         {
-            ApplySoftTargetFocus();
+            ClearSoftFocusTarget();
+        }
+        else if (softFocusTarget != null && softFocusStrength > 0.01f)
+        {
+            StepTowardWorldTarget(softFocusTarget.position, softFocusStrength * 45f * Time.deltaTime);
         }
     }
 
-    private void ApplySoftTargetFocus()
+    /// <summary>
+    /// Gira suavemente hacia una posición de mundo respetando los límites sentados y de inclinación vertical.
+    /// </summary>
+    public void StepTowardWorldTarget(Vector3 worldTarget, float maxStepDegrees)
     {
-        Vector3 dir = softFocusTarget.position - playerCamera.position;
+        if (playerCamera == null || IsLookLocked || maxStepDegrees <= 0.001f) return;
+
+        Vector3 dir = worldTarget - playerCamera.position;
         if (dir.sqrMagnitude < 0.01f) return;
 
         Vector3 flatDir = new Vector3(dir.x, 0f, dir.z);
-        if (flatDir.sqrMagnitude > 0.001f && !clampHorizontal)
+        if (flatDir.sqrMagnitude > 0.001f)
         {
-            Quaternion targetYaw = Quaternion.LookRotation(flatDir.normalized, Vector3.up);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetYaw, softFocusStrength * Time.deltaTime);
+            if (clampHorizontal)
+            {
+                Vector3 parentLocalDir = transform.parent != null
+                    ? transform.parent.InverseTransformDirection(flatDir.normalized)
+                    : flatDir.normalized;
+                float targetLocalYaw = Mathf.Atan2(parentLocalDir.x, parentLocalDir.z) * Mathf.Rad2Deg;
+                targetLocalYaw = Mathf.Clamp(targetLocalYaw, minHorizontalAngle, maxHorizontalAngle);
+                yRotation = Mathf.MoveTowardsAngle(yRotation, targetLocalYaw, maxStepDegrees);
+                yRotation = Mathf.Clamp(yRotation, minHorizontalAngle, maxHorizontalAngle);
+                transform.localRotation = Quaternion.Euler(0f, yRotation, 0f);
+            }
+            else
+            {
+                Quaternion targetYaw = Quaternion.LookRotation(flatDir.normalized, Vector3.up);
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, targetYaw, maxStepDegrees);
+            }
         }
 
         float desiredPitch = -Mathf.Asin(Mathf.Clamp(dir.normalized.y, -0.95f, 0.95f)) * Mathf.Rad2Deg;
         desiredPitch = Mathf.Clamp(desiredPitch, minVerticalAngle, maxVerticalAngle);
-        xRotation = Mathf.LerpAngle(xRotation, desiredPitch, softFocusStrength * Time.deltaTime);
+        xRotation = Mathf.MoveTowardsAngle(xRotation, desiredPitch, maxStepDegrees * 0.85f);
+        xRotation = Mathf.Clamp(xRotation, minVerticalAngle, maxVerticalAngle);
         playerCamera.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
     }
 

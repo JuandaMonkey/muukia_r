@@ -69,6 +69,9 @@ namespace MUUKIA.BuildTools
                 so.TextTable as TextTableSO,
                 so.ObjFindSofi as ObjectiveDefinitionSO,
                 fx, frontSafeCp, eyeL, eyeR, focusPt, tenabarisSrc);
+            director.SetBridgeConfig(
+                AssetDatabase.LoadAssetAtPath<FlowConfigSO>(ScriptableObjectFactory.FlowConfigPath),
+                UIBuilderUtil.LoadTitleFont());
             if (faintTrg != null) faintTrg.Configure(director);
 
             PrologueArtPassScene2And3Builder.ApplyScene3();

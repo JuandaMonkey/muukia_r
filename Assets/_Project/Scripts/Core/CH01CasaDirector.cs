@@ -133,6 +133,20 @@ namespace MUUKIA
             {
                 if (objPackGear != null) objectives.ActivateObjective(objPackGear, setAsPrimary: true);
             }
+
+            // Garantiza que ningún estado residual de niño persista y registra el checkpoint de inicio de CH01
+            InventoryFlags.SetFlag(PrologueMetrics.FlagObstacle2Cleared, false);
+            bool hasLaterSave = SaveSystem.TryLoad(out SaveData existingSave)
+                             && !string.IsNullOrEmpty(existingSave.sceneName)
+                             && existingSave.sceneName != SceneTransitionManager.SCENE_PR01_CASA
+                             && existingSave.sceneName != SceneTransitionManager.SCENE_PR02_AUTOBUS
+                             && existingSave.sceneName != SceneTransitionManager.SCENE_PR03_RESTOS
+                             && existingSave.sceneName != SceneTransitionManager.SCENE_MONTAGE_01;
+            if (!hasLaterSave)
+            {
+                CheckpointSystem.EnsureInstance().SaveCheckpoint("SpawnPoint_Casa");
+                SaveSystem.SaveCheckpoint(SceneTransitionManager.SCENE_CH01_HOME, "SpawnPoint_Casa");
+            }
         }
 
         public void NotifyPackItemCollected(string flagKey)
@@ -164,15 +178,8 @@ namespace MUUKIA
             ObjectiveSystem objectives = ObjectiveSystem.EnsureInstance();
             if (objGoToMother != null) objectives.CompleteObjective(objGoToMother, autoActivateNext: false);
 
-            AcquirePlayerLook();
-            if (cachedPlayerLook != null)
-            {
-                cachedPlayerLook.SetSoftFocusTarget(motherNPC.LookTargetPoint, 2.2f);
-            }
-
             motherNPC.TriggerFullHouseDialogue(() =>
             {
-                if (cachedPlayerLook != null) cachedPlayerLook.ClearSoftFocusTarget();
                 if (motherNPC != null && motherNPC.LookAt != null) motherNPC.LookAt.SetLookDown(false);
                 if (motherNPC != null) motherNPC.WalkOutToCar();
 
@@ -352,11 +359,6 @@ namespace MUUKIA
 
         private IEnumerator PauseGustavoMovementRoutine(float seconds)
         {
-            AcquirePlayerLook();
-            if (cachedPlayerLook != null && motherNPC != null)
-            {
-                cachedPlayerLook.SetSoftFocusTarget(motherNPC.LookTargetPoint, 3.0f);
-            }
             PlayerMovement move = FindAnyObjectByType<PlayerMovement>();
             if (move != null) move.enabled = false;
             yield return new WaitForSeconds(seconds);

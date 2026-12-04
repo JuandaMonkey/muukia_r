@@ -1,87 +1,97 @@
-using System;
 using System.Collections;
-using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Playables;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 
 namespace MUUKIA
 {
-    [Serializable]
-    public sealed class MontageBeatCue
-    {
-        public string beatId;
-        public float triggerTimeSeconds;
-        public float holdDurationSeconds = 5f;
-        public string textKey;
-        public bool requirePlayerAdvance;
-        public Transform cameraPose;
-        public GameObject activeSetRoot;
-    }
-
     /// <summary>
-    /// Orquesta MONTAGE_01 (85 s objetivo, tolerancia hasta 120 s configurable en Timeline sin recompilar).
-    /// Mixto: reproducción cinematográfica por PlayableDirector con transiciones jugables entre beats.
-    /// No guarda checkpoints intermedios.
+    /// Orquesta MONTAGE_01 (85 s objetivo, tolerancia hasta 120 s configurable en SO_Montage_ShotList).
+    /// Reproducción lineal no bloqueante guiada por ShotListSO + PlayableDirector + CinematicCameraRig.
     /// </summary>
+    [DisallowMultipleComponent]
     public sealed class MontageDirector : MonoBehaviour
     {
+        public const string FlagMontageSeen = "MontageSeen";
+        public const string FlagVisitedSofiRoom = "VisitedSofiRoom";
+        public const string FlagMirrorNeverFound = "MirrorNeverFound";
+        private const string PrefMontageSeen = "MUUKIA_MontageSeen";
+
         public static MontageDirector Instance { get; private set; }
 
         [Header("Timeline y Datos")]
         [SerializeField] private PlayableDirector timelineDirector;
+        [SerializeField] private MontageShotListSO shotList;
         [SerializeField] private TextTableSO textTable;
         [SerializeField] private float minTargetDuration = 80f;
         [SerializeField] private float maxToleratedDuration = 120f;
 
-        [Header("UI y Cámara")]
-        [SerializeField] private Camera montageCamera;
-        [SerializeField] private CanvasGroup fadeOverlayGroup;
-        [SerializeField] private CanvasGroup captionGroup;
-        [SerializeField] private TMP_Text captionText;
-        [SerializeField] private CanvasGroup promptGroup;
-        [SerializeField] private TMP_Text promptText;
+        [Header("Sistemas y Sets")]
+        [SerializeField] private CinematicCameraRig cameraRig;
+        [SerializeField] private MontageTransitionController transitions;
+        [SerializeField] private MontageAudioDirector audioDirector;
+        [SerializeField] private MontageProceduralAnim proceduralAnim;
+        [SerializeField] private MontageWatchdog watchdog;
+        [SerializeField] private Light directionalSun;
+        [SerializeField] private GameObject[] setRoots = System.Array.Empty<GameObject>();
 
-        [Header("Audio")]
-        [SerializeField] private AudioSource musicSource;
-        [SerializeField] private AudioSource ambientSource;
-
-        [Header("Beats y Sets")]
-        [SerializeField] private MontageBeatCue[] beats = Array.Empty<MontageBeatCue>();
-
-        private int currentBeatIndex = -1;
-        private bool waitingPlayerTransition;
+        private int activeShotIndex = -1;
+        private float elapsedSeconds;
+        private float skipHoldSeconds;
         private bool finished;
+        private bool canSkip;
+        private AsyncOperation preloadHomeOp;
+        private GameObject fallbackTransitionHost;
 
-        public float TimelineDuration => timelineDirector != null && timelineDirector.playableAsset != null
-            ? (float)timelineDirector.playableAsset.duration
-            : 85f;
+        public float TimelineDuration
+        {
+            get
+            {
+                if (shotList != null && shotList.shots.Count > 0) return shotList.TotalDuration;
+                return timelineDirector != null && timelineDirector.playableAsset != null
+                    ? (float)timelineDirector.playableAsset.duration
+                    : 85f;
+            }
+        }
 
+        public float ElapsedTime => elapsedSeconds;
+        public int CurrentShotIndex => activeShotIndex;
+        public string CurrentShotId => (shotList != null && activeShotIndex >= 0 && activeShotIndex < shotList.shots.Count)
+            ? shotList.shots[activeShotIndex].shotId
+            : "None";
         public bool IsFinished => finished;
+        public MontageShotListSO ShotList => shotList;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            Instance = null;
+        }
 
         public void Configure(
-            PlayableDirector director,
+            PlayableDirector pd,
+            MontageShotListSO shots,
             TextTableSO table,
-            Camera cam,
-            CanvasGroup fadeGroup,
-            CanvasGroup capGroup,
-            TMP_Text capText,
-            CanvasGroup pGroup,
-            TMP_Text pText,
-            AudioSource music,
-            AudioSource ambient,
-            MontageBeatCue[] beatList)
+            CinematicCameraRig rig,
+            MontageTransitionController transCtrl,
+            MontageAudioDirector audioCtrl,
+            MontageProceduralAnim procAnim,
+            MontageWatchdog wd,
+            Light sun,
+            GameObject[] sets)
         {
-            timelineDirector = director;
+            timelineDirector = pd;
+            shotList = shots;
             textTable = table;
-            montageCamera = cam;
-            fadeOverlayGroup = fadeGroup;
-            captionGroup = capGroup;
-            captionText = capText;
-            promptGroup = pGroup;
-            promptText = pText;
-            musicSource = music;
-            ambientSource = ambient;
-            beats = beatList ?? Array.Empty<MontageBeatCue>();
+            cameraRig = rig;
+            transitions = transCtrl;
+            audioDirector = audioCtrl;
+            proceduralAnim = procAnim;
+            watchdog = wd;
+            directionalSun = sun;
+            setRoots = sets ?? System.Array.Empty<GameObject>();
         }
 
         private void Awake()
@@ -102,53 +112,66 @@ namespace MUUKIA
 
         private IEnumerator Start()
         {
+            // Asegurar estado limpio (incluso con Reload Domain desactivado o escena abierta directo)
             Time.timeScale = 1f;
+            if (PauseMenuController.Instance == null && PauseMenuController.IsPaused)
+            {
+                Debug.LogWarning("[MUUKIA Montage] PauseMenuController.IsPaused estaba activo sin menú de pausa; restableciendo Time.timeScale = 1.");
+            }
+            EnsureDirectOpenFallbacks();
+
             if (AudioSettingsService.Instance != null)
             {
                 AudioSettingsService.Instance.ApplyVolumes();
                 AudioSettingsService.Instance.RouteSceneAudioSources();
             }
 
-            if (fadeOverlayGroup != null) fadeOverlayGroup.alpha = 1f;
-            if (captionGroup != null) captionGroup.alpha = 0f;
-            if (promptGroup != null) promptGroup.alpha = 0f;
-
-            if (beats.Length > 0) ApplyBeatVisual(0);
-
-            yield return FadeGroup(fadeOverlayGroup, 0f, 1.0f);
+            canSkip = PlayerPrefs.GetInt(PrefMontageSeen, 0) != 0 || InventoryFlags.HasFlag(FlagMontageSeen);
+            if (watchdog != null) watchdog.Configure(this, timelineDirector);
 
             if (timelineDirector != null && timelineDirector.playableAsset != null)
             {
+                timelineDirector.timeUpdateMode = DirectorUpdateMode.GameTime;
+                timelineDirector.extrapolationMode = DirectorWrapMode.Hold;
+                timelineDirector.time = 0.0;
                 timelineDirector.Play();
             }
-
-            float duration = Mathf.Clamp(TimelineDuration, minTargetDuration * 0.5f, maxToleratedDuration);
-            float elapsed = 0f;
-            int nextBeat = 0;
-
-            while (!finished && elapsed < duration)
+            else
             {
-                if (Time.timeScale > 0f)
+                Debug.LogWarning("[MUUKIA Montage] PlayableDirector/asset ausente; avanzando con reloj maestro.");
+            }
+
+            float totalDuration = Mathf.Clamp(TimelineDuration, minTargetDuration * 0.5f, maxToleratedDuration);
+            elapsedSeconds = 0f;
+            EvaluateFrame(0f, previewMode: false);
+
+            while (!finished && elapsedSeconds < totalDuration)
+            {
+                bool paused = PauseMenuController.IsPaused || Time.timeScale <= 0.001f;
+                if (audioDirector != null) audioDirector.SetPaused(paused);
+
+                if (!paused)
                 {
-                    float currentTime = timelineDirector != null && timelineDirector.state == PlayState.Playing
-                        ? (float)timelineDirector.time
-                        : elapsed;
-
-                    while (nextBeat < beats.Length && currentTime >= beats[nextBeat].triggerTimeSeconds)
+                    if (timelineDirector != null && timelineDirector.playableAsset != null && timelineDirector.state != PlayState.Playing)
                     {
-                        ApplyBeatVisual(nextBeat);
-                        if (beats[nextBeat].requirePlayerAdvance)
-                        {
-                            yield return WaitForPlayableTransition(beats[nextBeat]);
-                        }
-                        nextBeat++;
+                        timelineDirector.Play();
                     }
 
-                    if (!waitingPlayerTransition)
+                    // Reloj robusto: avanza con deltaTime si Timeline no progresa, o sigue al Timeline
+                    float dt = Time.deltaTime;
+                    float tlTime = timelineDirector != null ? (float)timelineDirector.time : 0f;
+                    elapsedSeconds = Mathf.Max(elapsedSeconds + dt, tlTime);
+
+                    if (timelineDirector != null && Mathf.Abs((float)timelineDirector.time - elapsedSeconds) > 0.15f)
                     {
-                        elapsed = Mathf.Max(elapsed + Time.deltaTime, currentTime);
+                        timelineDirector.time = elapsedSeconds;
+                        timelineDirector.Evaluate();
                     }
+
+                    EvaluateFrame(elapsedSeconds, previewMode: false);
+                    CheckPreloadAndSkip(dt, totalDuration);
                 }
+
                 yield return null;
             }
 
@@ -158,9 +181,37 @@ namespace MUUKIA
             }
         }
 
-        public void AdvancePlayableTransition()
+        public void EvaluateAtTimeForCapture(float timeSec)
         {
-            waitingPlayerTransition = false;
+            if (textTable != null) TextLookup.RegisterTable(textTable);
+            if (timelineDirector != null && timelineDirector.playableAsset != null)
+            {
+                timelineDirector.time = timeSec;
+                timelineDirector.Evaluate();
+            }
+            EvaluateFrame(timeSec, previewMode: true);
+        }
+
+        public void ForceAdvanceToNextShot()
+        {
+            if (shotList == null || shotList.shots.Count == 0 || finished)
+            {
+                CompleteMontageImmediately();
+                return;
+            }
+            int nextIdx = Mathf.Clamp(activeShotIndex + 1, 0, shotList.shots.Count - 1);
+            if (nextIdx == activeShotIndex)
+            {
+                CompleteMontageImmediately();
+                return;
+            }
+            elapsedSeconds = shotList.GetShotStartTime(nextIdx) + 0.05f;
+            if (timelineDirector != null && timelineDirector.playableAsset != null)
+            {
+                timelineDirector.time = elapsedSeconds;
+                timelineDirector.Evaluate();
+            }
+            EvaluateFrame(elapsedSeconds, previewMode: false);
         }
 
         public void CompleteMontageImmediately()
@@ -170,97 +221,141 @@ namespace MUUKIA
             StartCoroutine(FinishMontageRoutine());
         }
 
-        private void ApplyBeatVisual(int index)
+        private void EvaluateFrame(float timeSec, bool previewMode)
         {
-            if (index < 0 || index >= beats.Length || currentBeatIndex == index) return;
-            currentBeatIndex = index;
-            MontageBeatCue beat = beats[index];
+            if (shotList == null || shotList.shots.Count == 0) return;
 
-            for (int i = 0; i < beats.Length; i++)
+            int idx = shotList.GetShotIndexAtTime(timeSec, out float localTime, out float normU);
+            MontageShotData shot = shotList.shots[idx];
+            if (idx != activeShotIndex)
             {
-                if (beats[i].activeSetRoot != null)
-                {
-                    beats[i].activeSetRoot.SetActive(beats[i].activeSetRoot == beat.activeSetRoot);
-                }
+                activeShotIndex = idx;
+                ActivateSetOnly(shot.setIndex);
+                ApplyShotAtmosphere(shot);
             }
 
-            if (montageCamera != null && beat.cameraPose != null)
-            {
-                montageCamera.transform.SetPositionAndRotation(beat.cameraPose.position, beat.cameraPose.rotation);
-            }
+            Transform setRoot = (shot.setIndex >= 0 && shot.setIndex < setRoots.Length && setRoots[shot.setIndex] != null)
+                ? setRoots[shot.setIndex].transform
+                : null;
 
-            if (captionText != null && captionGroup != null)
+            if (cameraRig != null)
             {
-                string resolved = !string.IsNullOrEmpty(beat.textKey) ? TextLookup.Resolve(beat.textKey, textTable) : string.Empty;
-                captionText.text = resolved;
-                captionGroup.alpha = string.IsNullOrEmpty(resolved) ? 0f : 1f;
+                cameraRig.EvaluateShot(shot, setRoot, normU, timeSec, previewMode);
+            }
+            if (proceduralAnim != null)
+            {
+                proceduralAnim.EvaluateAt(timeSec, shot.shotId, localTime, shot.durationSeconds);
+            }
+            if (transitions != null)
+            {
+                transitions.EvaluateAtShotTime(shot, localTime, shot.durationSeconds, textTable, canSkip && !previewMode, skipHoldSeconds / 0.6f);
+            }
+            if (!previewMode && audioDirector != null)
+            {
+                audioDirector.UpdateForShot(shot, localTime, shot.durationSeconds);
             }
         }
 
-        private IEnumerator WaitForPlayableTransition(MontageBeatCue beat)
+        private void ActivateSetOnly(int setIndex)
         {
-            waitingPlayerTransition = true;
-            if (timelineDirector != null && timelineDirector.state == PlayState.Playing)
+            for (int i = 0; i < setRoots.Length; i++)
             {
-                timelineDirector.Pause();
+                if (setRoots[i] != null) setRoots[i].SetActive(i == setIndex);
+            }
+        }
+
+        private void ApplyShotAtmosphere(MontageShotData shot)
+        {
+            if (directionalSun != null)
+            {
+                directionalSun.transform.rotation = Quaternion.Euler(shot.sunPitch, shot.sunYaw, 0f);
+                directionalSun.color = shot.sunColor;
+                directionalSun.intensity = shot.sunIntensity;
+                directionalSun.shadows = shot.sunIntensity > 0.05f ? LightShadows.Soft : LightShadows.None;
+            }
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.ExponentialSquared;
+            RenderSettings.fogColor = shot.fogColor;
+            RenderSettings.fogDensity = shot.fogDensity;
+        }
+
+        private void CheckPreloadAndSkip(float dt, float totalDuration)
+        {
+            // Precarga asíncrona de CH01_01_Home durante P12 (sin bloquear)
+            if (preloadHomeOp == null && elapsedSeconds >= totalDuration - 8.0f && Application.CanStreamedLevelBeLoaded(SceneTransitionManager.SCENE_CH01_HOME))
+            {
+                preloadHomeOp = SceneManager.LoadSceneAsync(SceneTransitionManager.SCENE_CH01_HOME);
+                if (preloadHomeOp != null) preloadHomeOp.allowSceneActivation = false;
             }
 
-            if (promptText != null)
+            if (!canSkip) return;
+            bool held = MUUKIAInput.IsInteractHeld()
+                     || (Keyboard.current != null && Keyboard.current.spaceKey.isPressed)
+                     || (Mouse.current != null && Mouse.current.leftButton.isPressed);
+            if (held)
             {
-                promptText.text = TextLookup.Resolve("montage.prompt.continue", textTable, "[E] Continuar");
-            }
-            if (promptGroup != null) promptGroup.alpha = 1f;
-
-            float autoSafetyTimer = 8f;
-            while (waitingPlayerTransition && autoSafetyTimer > 0f)
-            {
-                if (MUUKIAInput.WasInteractPressedThisFrame() || MUUKIAInput.WasPrimaryMousePressedThisFrame())
+                skipHoldSeconds += dt;
+                if (skipHoldSeconds >= 0.6f)
                 {
-                    waitingPlayerTransition = false;
-                    break;
+                    CompleteMontageImmediately();
                 }
-                autoSafetyTimer -= Time.deltaTime;
-                yield return null;
             }
-
-            waitingPlayerTransition = false;
-            if (promptGroup != null) promptGroup.alpha = 0f;
-
-            if (timelineDirector != null)
+            else
             {
-                timelineDirector.Resume();
+                skipHoldSeconds = Mathf.Max(0f, skipHoldSeconds - dt * 2f);
             }
         }
 
         private IEnumerator FinishMontageRoutine()
         {
             finished = true;
-            if (promptGroup != null) promptGroup.alpha = 0f;
-            yield return FadeGroup(fadeOverlayGroup, 1f, 1.1f);
+            PlayerPrefs.SetInt(PrefMontageSeen, 1);
+            PlayerPrefs.Save();
+            InventoryFlags.SetFlag(FlagMontageSeen, true);
+            InventoryFlags.SetFlag(FlagVisitedSofiRoom, true);
+            InventoryFlags.SetFlag(FlagMirrorNeverFound, true);
+
+            if (transitions != null)
+            {
+                float e = 0f;
+                while (e < 0.75f)
+                {
+                    e += Time.unscaledDeltaTime;
+                    transitions.SetFullBlack(e / 0.75f);
+                    yield return null;
+                }
+                transitions.SetFullBlack(1f);
+            }
+
+            if (preloadHomeOp != null)
+            {
+                preloadHomeOp.allowSceneActivation = true;
+                while (!preloadHomeOp.isDone) yield return null;
+                yield break;
+            }
 
             string target = SceneTransitionManager.SCENE_CH01_HOME;
             if (SceneTransitionManager.Instance != null)
             {
-                SceneTransitionManager.Instance.TransitionToScene(target, 0.5f);
+                SceneTransitionManager.Instance.TransitionToScene(target, 0.35f);
             }
             else
             {
-                UnityEngine.SceneManagement.SceneManager.LoadScene(target);
+                SceneManager.LoadScene(target);
             }
         }
 
-        private static IEnumerator FadeGroup(CanvasGroup group, float target, float duration)
+        private void EnsureDirectOpenFallbacks()
         {
-            if (group == null) yield break;
-            float start = group.alpha;
-            float elapsed = 0f;
-            while (elapsed < duration)
+            if (SceneTransitionManager.Instance == null)
             {
-                elapsed += Time.unscaledDeltaTime;
-                group.alpha = Mathf.Lerp(start, target, elapsed / Mathf.Max(0.01f, duration));
-                yield return null;
+                Debug.LogWarning("[MUUKIA Montage] Escena abierta sin Bootstrap: creando respaldo temporal de SceneTransitionManager.");
+                fallbackTransitionHost = new GameObject("SceneTransitionManager (MontageFallback)");
+                DontDestroyOnLoad(fallbackTransitionHost);
+                fallbackTransitionHost.AddComponent<SceneTransitionManager>();
             }
-            group.alpha = target;
+            NarrativeFlags.EnsureInstance();
+            CheckpointSystem.EnsureInstance();
         }
     }
 }

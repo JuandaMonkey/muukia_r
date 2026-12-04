@@ -67,22 +67,11 @@ namespace MUUKIA.BuildTools
                 if (i > 0) AddOverheadWires(root, polePositions[i - 1], polePositions[i], mats.AsphaltRoad);
             }
 
-            // 5. Auto vecino estacionado en la acera de enfrente (usando MESH_Sedan_LOD0 corregido)
-            Mesh sedanMesh = PrologueArtPassUtil.LoadMesh("Assets/_Project/Art/Meshes/Vehicles/MESH_Sedan_LOD0.asset");
-            Mesh wheelMesh = PrologueArtPassUtil.LoadMesh("Assets/_Project/Art/Meshes/Vehicles/MESH_Sedan_Wheel.asset");
-            if (sedanMesh != null)
-            {
-                var car = new GameObject("Visual_Neighbor_ParkedSedan").transform;
-                car.SetParent(root, false);
-                car.localPosition = new Vector3(24.2f, 0.02f, -1.6f);
-                PrologueArtPassUtil.AddVisualMesh(car, "Body", sedanMesh, Vector3.zero, Vector3.zero, Vector3.one, mats.BusVinylSeat, true);
-                if (wheelMesh != null)
-                {
-                    foreach (float wx in new[] { -0.84f, 0.84f })
-                    foreach (float wz in new[] { 1.38f, -1.38f })
-                        PrologueArtPassUtil.AddVisualMesh(car, $"Wheel_{wx:F1}_{wz:F1}", wheelMesh, new Vector3(wx, 0.32f, wz), Vector3.zero, Vector3.one, mats.AsphaltRoad, true);
-                }
-            }
+            // 5. Auto vecino estacionado en la acera de enfrente (sedán detallado multipieza)
+            var car = new GameObject("Visual_Neighbor_ParkedSedan").transform;
+            car.SetParent(root, false);
+            car.localPosition = new Vector3(24.2f, 0.02f, -1.6f);
+            VehicleStyleKit.BuildDetailedSedanVisual(car, mats.BusVinylSeat, mats.AsphaltRoad, null, null, isPolicePatrol: false, isStatic: true);
         }
 
         private static void BuildNeighborHouse(Transform parent, string name, Vector3 pos, float yaw, Material wallMat, PrologueMaterialLibrarySO mats)

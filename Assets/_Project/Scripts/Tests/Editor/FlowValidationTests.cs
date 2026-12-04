@@ -57,12 +57,22 @@ namespace MUUKIA.Tests.EditMode
                     SceneTransitionManager.SCENE_CH01_END
                 };
 
+                var cfgDefault = ScriptableObject.CreateInstance<FlowConfigSO>();
                 for (int i = 0; i < activeChain.Length; i++)
                 {
-                    string next = stm.GetNextSceneName(activeChain[i]);
+                    if (activeChain[i] == SceneTransitionManager.SCENE_MONTAGE_01) continue;
+                    string next = stm.GetNextSceneName(activeChain[i], cfgDefault);
                     Assert.IsTrue(enabledNames.Contains(next),
-                        $"El flujo desde '{activeChain[i]}' apunta a '{next}', que no existe o no está activa en BuildSettings.");
+                        $"El flujo directo desde '{activeChain[i]}' apunta a '{next}', que no existe o no está activa en BuildSettings.");
                 }
+                Assert.AreEqual(SceneTransitionManager.SCENE_CH01_HOME, stm.GetNextSceneName(SceneTransitionManager.SCENE_PR03_RESTOS, cfgDefault));
+                ScriptableObject.DestroyImmediate(cfgDefault);
+
+                var flowAsset = AssetDatabase.LoadAssetAtPath<FlowConfigSO>("Assets/_Project/Resources/SO_FlowConfig.asset");
+                Assert.NotNull(flowAsset, "Debe existir Assets/_Project/Resources/SO_FlowConfig.asset.");
+                Assert.IsFalse(flowAsset.MontageEnabled, "MontageEnabled debe iniciar false por defecto.");
+                Assert.IsFalse(flowAsset.BridgeCardsEnabled, "BridgeCardsEnabled debe iniciar false por defecto.");
+                Assert.AreEqual(SceneTransitionManager.SCENE_CH01_HOME, SaveSystem.NormalizeLegacySceneName(SceneTransitionManager.SCENE_MONTAGE_01));
             }
             finally
             {

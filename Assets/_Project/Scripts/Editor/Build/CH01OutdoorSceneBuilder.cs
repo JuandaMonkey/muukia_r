@@ -200,7 +200,22 @@ namespace MUUKIA.BuildTools
 
         private static GameObject SpawnCharacter(GameObject prefab, Transform parent, string name, Vector3 position, Vector3 forward)
         {
-            GameObject go = prefab != null ? (GameObject)PrefabUtility.InstantiatePrefab(prefab) : GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            GameObject go;
+            if (prefab != null)
+            {
+                go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            }
+            else
+            {
+                go = new GameObject(name);
+                CharacterVisualSpec spec = CharacterStyleKit.GetPreset("Neighbor");
+                CharacterRigHierarchy rig = CharacterStyleKit.BuildRiggedHierarchy(go.transform, "Visual", spec);
+                CharacterStyleKit.AttachControllerAndAnchor(go, rig, spec, "speaker.neighbor", "VECINO", allowHeadLook: true);
+                CapsuleCollider cap = go.AddComponent<CapsuleCollider>();
+                cap.center = new Vector3(0f, spec.HeightMeters * 0.5f, 0f);
+                cap.radius = 0.28f;
+                cap.height = spec.HeightMeters;
+            }
             go.name = name; go.transform.SetParent(parent, false); go.transform.position = position;
             if (forward.sqrMagnitude > 0.01f) go.transform.rotation = Quaternion.LookRotation(forward.normalized);
             foreach (Collider c in go.GetComponentsInChildren<Collider>()) if (c != null && !c.isTrigger) c.enabled = true;

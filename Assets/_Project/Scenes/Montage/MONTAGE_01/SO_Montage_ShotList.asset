@@ -1,0 +1,449 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15e7c11937f23b9438abb65f29862bc3, type: 3}
+  m_Name: SO_Montage_ShotList
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.MontageShotListSO
+  minTotalDuration: 80
+  maxTotalDuration: 120
+  shots:
+  - shotId: P1
+    beatIndex: 1
+    durationSeconds: 8
+    setIndex: 0
+    moveType: 1
+    camStartLocalPos: {x: -0.35, y: 1.38, z: -3.5}
+    camEndLocalPos: {x: 0.2, y: 1.52, z: 2.2}
+    camStartLocalLook: {x: 1.55, y: 1.25, z: 34}
+    camEndLocalLook: {x: 1.55, y: 1.35, z: 54}
+    fovStart: 44
+    fovEnd: 40
+    focusDistanceStart: 18
+    focusDistanceEnd: 36
+    aperture: 8
+    handheldAmplitude: 0.005
+    breathAmplitude: 0.003
+    reducedMotionStaticHold: 0
+    entryTransition: 1
+    exitTransition: 2
+    transitionDuration: 0.65
+    captionKey: montage.beat1.caption
+    fallbackCaption: "MONTAJE \u2014 A\xD1OS POSTERIORES AL ACCIDENTE"
+    cardDuration: 3
+    useTitleCardComposition: 1
+    showSecondaryTitleAtEnd: 0
+    secondaryTitleKey: 
+    secondaryTitleFallback: 
+    audioCueId: siren
+    totalSilence: 0
+    sunPitch: 16
+    sunYaw: 158
+    sunColor: {r: 1, g: 0.79, b: 0.54, a: 1}
+    sunIntensity: 2.6
+    fogColor: {r: 0.32, g: 0.26, b: 0.2, a: 1}
+    fogDensity: 0.009
+    postProfile: {fileID: 11400000, guid: fe5447d988598b14ca0f985d4ff7b30c, type: 2}
+  - shotId: P2
+    beatIndex: 1
+    durationSeconds: 9
+    setIndex: 1
+    moveType: 1
+    camStartLocalPos: {x: -1.35, y: 1.32, z: -2.05}
+    camEndLocalPos: {x: 0.15, y: 1.22, z: -0.75}
+    camStartLocalLook: {x: 1.85, y: 1.06, z: 0.25}
+    camEndLocalLook: {x: 1.85, y: 1.04, z: 0.28}
+    fovStart: 40
+    fovEnd: 34
+    focusDistanceStart: 3.8
+    focusDistanceEnd: 2.2
+    aperture: 4.2
+    handheldAmplitude: 0.004
+    breathAmplitude: 0.003
+    reducedMotionStaticHold: 0
+    entryTransition: 2
+    exitTransition: 2
+    transitionDuration: 0.55
+    captionKey: 
+    fallbackCaption: 
+    cardDuration: 3
+    useTitleCardComposition: 0
+    showSecondaryTitleAtEnd: 0
+    secondaryTitleKey: 
+    secondaryTitleFallback: 
+    audioCueId: clock
+    totalSilence: 0
+    sunPitch: 26
+    sunYaw: -90
+    sunColor: {r: 1, g: 0.79, b: 0.54, a: 1}
+    sunIntensity: 1.6
+    fogColor: {r: 0.32, g: 0.26, b: 0.2, a: 1}
+    fogDensity: 0.014
+    postProfile: {fileID: 11400000, guid: fe5447d988598b14ca0f985d4ff7b30c, type: 2}
+  - shotId: P3
+    beatIndex: 1
+    durationSeconds: 8
+    setIndex: 2
+    moveType: 5
+    camStartLocalPos: {x: -4.2, y: 1.65, z: -2.1}
+    camEndLocalPos: {x: 3.8, y: 1.72, z: 0.6}
+    camStartLocalLook: {x: 0.8, y: 1.32, z: 13.5}
+    camEndLocalLook: {x: 1.6, y: 1.35, z: 14.5}
+    fovStart: 46
+    fovEnd: 44
+    focusDistanceStart: 14
+    focusDistanceEnd: 13
+    aperture: 7.1
+    handheldAmplitude: 0.01
+    breathAmplitude: 0.005
+    reducedMotionStaticHold: 0
+    entryTransition: 2
+    exitTransition: 3
+    transitionDuration: 0.6
+    captionKey: 
+    fallbackCaption: 
+    cardDuration: 3
+    useTitleCardComposition: 0
+    showSecondaryTitleAtEnd: 0
+    secondaryTitleKey: 
+    secondaryTitleFallback: 
+    audioCueId: radio
+    totalSilence: 0
+    sunPitch: 14
+    sunYaw: 145
+    sunColor: {r: 1, g: 0.79, b: 0.54, a: 1}
+    sunIntensity: 2.2
+    fogColor: {r: 0.32, g: 0.26, b: 0.2, a: 1}
+    fogDensity: 0.01
+    postProfile: {fileID: 11400000, guid: fe5447d988598b14ca0f985d4ff7b30c, type: 2}
+  - shotId: P4
+    beatIndex: 2
+    durationSeconds: 8
+    setIndex: 3
+    moveType: 6
+    camStartLocalPos: {x: -0.92, y: 1.5, z: 2.48}
+    camEndLocalPos: {x: -0.74, y: 1.52, z: 2.58}
+    camStartLocalLook: {x: -0.95, y: 1.48, z: 3.66}
+    camEndLocalLook: {x: 0.3, y: 1.4, z: 34}
+    fovStart: 34
+    fovEnd: 38
+    focusDistanceStart: 1.25
+    focusDistanceEnd: 26
+    aperture: 2.8
+    handheldAmplitude: 0.004
+    breathAmplitude: 0.003
+    reducedMotionStaticHold: 0
+    entryTransition: 3
+    exitTransition: 2
+    transitionDuration: 0.55
+    captionKey: montage.beat2.caption
+    fallbackCaption: "B\xFAsqueda sin resultados \u2014 Fotograf\xEDa y carteles de Sof\xEDa"
+    cardDuration: 3.2
+    useTitleCardComposition: 0
+    showSecondaryTitleAtEnd: 0
+    secondaryTitleKey: 
+    secondaryTitleFallback: 
+    audioCueId: wind
+    totalSilence: 0
+    sunPitch: 28
+    sunYaw: 130
+    sunColor: {r: 0.96, g: 0.86, b: 0.7, a: 1}
+    sunIntensity: 2.7
+    fogColor: {r: 0.32, g: 0.26, b: 0.2, a: 1}
+    fogDensity: 0.008
+    postProfile: {fileID: 11400000, guid: a27ef1328918d5f4181acc818b775565, type: 2}
+  - shotId: P5
+    beatIndex: 2
+    durationSeconds: 9
+    setIndex: 3
+    moveType: 3
+    camStartLocalPos: {x: -1.85, y: 1.58, z: 23.8}
+    camEndLocalPos: {x: 1.65, y: 1.54, z: 24}
+    camStartLocalLook: {x: -1.05, y: 1.52, z: 26.3}
+    camEndLocalLook: {x: 1.15, y: 1.48, z: 26.3}
+    fovStart: 38
+    fovEnd: 36
+    focusDistanceStart: 2.6
+    focusDistanceEnd: 2.4
+    aperture: 4.5
+    handheldAmplitude: 0.006
+    breathAmplitude: 0.003
+    reducedMotionStaticHold: 0
+    entryTransition: 2
+    exitTransition: 4
+    transitionDuration: 0.55
+    captionKey: 
+    fallbackCaption: 
+    cardDuration: 3
+    useTitleCardComposition: 0
+    showSecondaryTitleAtEnd: 0
+    secondaryTitleKey: 
+    secondaryTitleFallback: 
+    audioCueId: wind
+    totalSilence: 0
+    sunPitch: 24
+    sunYaw: 120
+    sunColor: {r: 0.96, g: 0.86, b: 0.7, a: 1}
+    sunIntensity: 2.3
+    fogColor: {r: 0.32, g: 0.26, b: 0.2, a: 1}
+    fogDensity: 0.009
+    postProfile: {fileID: 11400000, guid: a27ef1328918d5f4181acc818b775565, type: 2}
+  - shotId: P6
+    beatIndex: 2
+    durationSeconds: 8
+    setIndex: 4
+    moveType: 1
+    camStartLocalPos: {x: 0.32, y: 1.56, z: -0.35}
+    camEndLocalPos: {x: 0.06, y: 1.24, z: 0.14}
+    camStartLocalLook: {x: 0.02, y: 0.8, z: 0.6}
+    camEndLocalLook: {x: 0.02, y: 0.8, z: 0.62}
+    fovStart: 42
+    fovEnd: 34
+    focusDistanceStart: 1.2
+    focusDistanceEnd: 0.72
+    aperture: 3.5
+    handheldAmplitude: 0.004
+    breathAmplitude: 0.002
+    reducedMotionStaticHold: 0
+    entryTransition: 4
+    exitTransition: 5
+    transitionDuration: 0.6
+    captionKey: 
+    fallbackCaption: 
+    cardDuration: 3
+    useTitleCardComposition: 0
+    showSecondaryTitleAtEnd: 0
+    secondaryTitleKey: 
+    secondaryTitleFallback: 
+    audioCueId: radio
+    totalSilence: 0
+    sunPitch: 20
+    sunYaw: 150
+    sunColor: {r: 0.96, g: 0.86, b: 0.7, a: 1}
+    sunIntensity: 0.6
+    fogColor: {r: 0.18, g: 0.15, b: 0.12, a: 1}
+    fogDensity: 0.018
+    postProfile: {fileID: 11400000, guid: a27ef1328918d5f4181acc818b775565, type: 2}
+  - shotId: P7
+    beatIndex: 3
+    durationSeconds: 6
+    setIndex: 5
+    moveType: 2
+    camStartLocalPos: {x: 0.14, y: 1.48, z: -0.35}
+    camEndLocalPos: {x: 0.06, y: 1.48, z: 2.55}
+    camStartLocalLook: {x: -0.08, y: 1.32, z: 7.6}
+    camEndLocalLook: {x: -0.08, y: 1.3, z: 11.2}
+    fovStart: 42
+    fovEnd: 38
+    focusDistanceStart: 4.5
+    focusDistanceEnd: 5.5
+    aperture: 5
+    handheldAmplitude: 0.006
+    breathAmplitude: 0.004
+    reducedMotionStaticHold: 0
+    entryTransition: 5
+    exitTransition: 2
+    transitionDuration: 0.55
+    captionKey: montage.beat3.missing
+    fallbackCaption: "La desaparici\xF3n de Sof\xEDa y de los dem\xE1s ni\xF1os nunca fue esclarecida."
+    cardDuration: 3.5
+    useTitleCardComposition: 0
+    showSecondaryTitleAtEnd: 0
+    secondaryTitleKey: 
+    secondaryTitleFallback: 
+    audioCueId: steps
+    totalSilence: 0
+    sunPitch: 25
+    sunYaw: 180
+    sunColor: {r: 0.76, g: 0.82, b: 0.9, a: 1}
+    sunIntensity: 0.45
+    fogColor: {r: 0.14, g: 0.16, b: 0.19, a: 1}
+    fogDensity: 0.016
+    postProfile: {fileID: 11400000, guid: 682ed31974bde674088a233ce48b9058, type: 2}
+  - shotId: P8
+    beatIndex: 3
+    durationSeconds: 5
+    setIndex: 6
+    moveType: 1
+    camStartLocalPos: {x: 0.82, y: 1.28, z: -1.15}
+    camEndLocalPos: {x: 0.54, y: 1.04, z: -0.18}
+    camStartLocalLook: {x: 0.32, y: 0.66, z: 1.04}
+    camEndLocalLook: {x: 0.32, y: 0.62, z: 1.04}
+    fovStart: 38
+    fovEnd: 32
+    focusDistanceStart: 2.2
+    focusDistanceEnd: 1.3
+    aperture: 3.2
+    handheldAmplitude: 0.004
+    breathAmplitude: 0.003
+    reducedMotionStaticHold: 0
+    entryTransition: 2
+    exitTransition: 2
+    transitionDuration: 0.45
+    captionKey: montage.beat3.mother
+    fallbackCaption: "Con el paso de los a\xF1os, la madre de Gustavo comienza a presentar problemas psicol\xF3gicos severos como consecuencia del trauma, el duelo y la incertidumbre que nunca pudo resolver. Su estado deteriora su vida cotidiana y necesita atenci\xF3n psiqui\xE1trica."
+    cardDuration: 4.2
+    useTitleCardComposition: 0
+    showSecondaryTitleAtEnd: 0
+    secondaryTitleKey: 
+    secondaryTitleFallback: 
+    audioCueId: wind
+    totalSilence: 0
+    sunPitch: 18
+    sunYaw: -90
+    sunColor: {r: 1, g: 0.79, b: 0.54, a: 1}
+    sunIntensity: 1.4
+    fogColor: {r: 0.18, g: 0.15, b: 0.12, a: 1}
+    fogDensity: 0.016
+    postProfile: {fileID: 11400000, guid: 682ed31974bde674088a233ce48b9058, type: 2}
+  - shotId: P9
+    beatIndex: 3
+    durationSeconds: 6
+    setIndex: 6
+    moveType: 1
+    camStartLocalPos: {x: 0.86, y: 1.26, z: -0.62}
+    camEndLocalPos: {x: 0.42, y: 1.16, z: -0.05}
+    camStartLocalLook: {x: -0.26, y: 1.04, z: 0.25}
+    camEndLocalLook: {x: -0.28, y: 1.02, z: 0.25}
+    fovStart: 36
+    fovEnd: 30
+    focusDistanceStart: 1.5
+    focusDistanceEnd: 0.95
+    aperture: 2.8
+    handheldAmplitude: 0.005
+    breathAmplitude: 0.003
+    reducedMotionStaticHold: 0
+    entryTransition: 2
+    exitTransition: 6
+    transitionDuration: 0.55
+    captionKey: 
+    fallbackCaption: 
+    cardDuration: 3
+    useTitleCardComposition: 0
+    showSecondaryTitleAtEnd: 0
+    secondaryTitleKey: 
+    secondaryTitleFallback: 
+    audioCueId: tenabaris
+    totalSilence: 0
+    sunPitch: 18
+    sunYaw: -90
+    sunColor: {r: 1, g: 0.79, b: 0.54, a: 1}
+    sunIntensity: 1.3
+    fogColor: {r: 0.18, g: 0.15, b: 0.12, a: 1}
+    fogDensity: 0.017
+    postProfile: {fileID: 11400000, guid: 682ed31974bde674088a233ce48b9058, type: 2}
+  - shotId: P10
+    beatIndex: 3
+    durationSeconds: 6
+    setIndex: 7
+    moveType: 3
+    camStartLocalPos: {x: -0.18, y: 1.32, z: -1.15}
+    camEndLocalPos: {x: 0.46, y: 1.24, z: -0.35}
+    camStartLocalLook: {x: -0.78, y: 1.12, z: 0.45}
+    camEndLocalLook: {x: 0.56, y: 0.92, z: 1.36}
+    fovStart: 42
+    fovEnd: 38
+    focusDistanceStart: 2
+    focusDistanceEnd: 1.75
+    aperture: 4
+    handheldAmplitude: 0.003
+    breathAmplitude: 0.002
+    reducedMotionStaticHold: 0
+    entryTransition: 6
+    exitTransition: 2
+    transitionDuration: 0.5
+    captionKey: 
+    fallbackCaption: 
+    cardDuration: 3
+    useTitleCardComposition: 0
+    showSecondaryTitleAtEnd: 0
+    secondaryTitleKey: 
+    secondaryTitleFallback: 
+    audioCueId: wind
+    totalSilence: 0
+    sunPitch: 22
+    sunYaw: -90
+    sunColor: {r: 1, g: 0.79, b: 0.54, a: 1}
+    sunIntensity: 1.6
+    fogColor: {r: 0.32, g: 0.26, b: 0.2, a: 1}
+    fogDensity: 0.015
+    postProfile: {fileID: 11400000, guid: 682ed31974bde674088a233ce48b9058, type: 2}
+  - shotId: P11
+    beatIndex: 3
+    durationSeconds: 4
+    setIndex: 7
+    moveType: 1
+    camStartLocalPos: {x: 0.52, y: 1.18, z: 0.25}
+    camEndLocalPos: {x: 0.56, y: 1.04, z: 0.8}
+    camStartLocalLook: {x: 0.56, y: 0.85, z: 1.36}
+    camEndLocalLook: {x: 0.56, y: 0.85, z: 1.36}
+    fovStart: 32
+    fovEnd: 28
+    focusDistanceStart: 1.15
+    focusDistanceEnd: 0.65
+    aperture: 2.8
+    handheldAmplitude: 0.002
+    breathAmplitude: 0.002
+    reducedMotionStaticHold: 1
+    entryTransition: 2
+    exitTransition: 7
+    transitionDuration: 0.5
+    captionKey: 
+    fallbackCaption: 
+    cardDuration: 3
+    useTitleCardComposition: 0
+    showSecondaryTitleAtEnd: 0
+    secondaryTitleKey: 
+    secondaryTitleFallback: 
+    audioCueId: 
+    totalSilence: 1
+    sunPitch: 22
+    sunYaw: -90
+    sunColor: {r: 1, g: 0.79, b: 0.54, a: 1}
+    sunIntensity: 1.45
+    fogColor: {r: 0.32, g: 0.26, b: 0.2, a: 1}
+    fogDensity: 0.016
+    postProfile: {fileID: 11400000, guid: 682ed31974bde674088a233ce48b9058, type: 2}
+  - shotId: P12
+    beatIndex: 3
+    durationSeconds: 8
+    setIndex: 8
+    moveType: 1
+    camStartLocalPos: {x: 0.05, y: 1.44, z: -0.45}
+    camEndLocalPos: {x: 0.02, y: 1.6, z: -0.1}
+    camStartLocalLook: {x: 0, y: 1.36, z: 1.85}
+    camEndLocalLook: {x: 0, y: 1.65, z: 1.85}
+    fovStart: 36
+    fovEnd: 33
+    focusDistanceStart: 2.3
+    focusDistanceEnd: 1.95
+    aperture: 3.5
+    handheldAmplitude: 0.003
+    breathAmplitude: 0.002
+    reducedMotionStaticHold: 0
+    entryTransition: 7
+    exitTransition: 1
+    transitionDuration: 0.65
+    captionKey: montage.beat3.grows_guilt
+    fallbackCaption: "Gustavo crece.\nY con \xE9l, la culpa."
+    cardDuration: 3
+    useTitleCardComposition: 1
+    showSecondaryTitleAtEnd: 1
+    secondaryTitleKey: montage.beat3.chapter
+    secondaryTitleFallback: "CAP\xCDTULO 1 \u2014 EL REGRESO"
+    audioCueId: wind
+    totalSilence: 0
+    sunPitch: 12
+    sunYaw: 195
+    sunColor: {r: 0.76, g: 0.82, b: 0.9, a: 1}
+    sunIntensity: 0.55
+    fogColor: {r: 0.14, g: 0.16, b: 0.19, a: 1}
+    fogDensity: 0.015
+    postProfile: {fileID: 11400000, guid: 682ed31974bde674088a233ce48b9058, type: 2}

@@ -16,7 +16,14 @@ namespace MUUKIA.Tests.PlayMode
         [UnityTest]
         public IEnumerator MainMenuToPrologueAndChapter1_ScenesLoadWithTheirDirectors()
         {
-            string[] scenes = { "MainMenu", "PR01_Casa", "PR02_Autobus", "PR03_Restos", SceneTransitionManager.SCENE_MONTAGE_01, SceneTransitionManager.SCENE_CH01_HOME };
+            FlowConfigSO flowCfg = FlowConfigSO.LoadActive();
+            bool expectMontage = flowCfg != null && flowCfg.MontageEnabled;
+            string expectedPostWreck = expectMontage ? SceneTransitionManager.SCENE_MONTAGE_01 : SceneTransitionManager.SCENE_CH01_HOME;
+
+            var scenes = new System.Collections.Generic.List<string> { "MainMenu", "PR01_Casa", "PR02_Autobus", "PR03_Restos" };
+            if (expectMontage) scenes.Add(SceneTransitionManager.SCENE_MONTAGE_01);
+            scenes.Add(SceneTransitionManager.SCENE_CH01_HOME);
+
             foreach (string sceneName in scenes)
             {
                 Assert.IsTrue(Application.CanStreamedLevelBeLoaded(sceneName),
@@ -82,17 +89,30 @@ namespace MUUKIA.Tests.PlayMode
                         Assert.AreEqual(PrologueState.Scene3_NavigateWreck, GameFlowManager.Instance.CurrentState);
                         wreck.NotifyObstacle2Cleared();
                         wreck.TriggerDancerEncounter();
-                        float endDeadline = Time.realtimeSinceStartup + 10f;
-                        while (SceneManager.GetActiveScene().name != SceneTransitionManager.SCENE_MONTAGE_01 && Time.realtimeSinceStartup < endDeadline)
+                        float endDeadline = Time.realtimeSinceStartup + 22f;
+                        while (SceneManager.GetActiveScene().name != expectedPostWreck && Time.realtimeSinceStartup < endDeadline)
                             yield return null;
-                        Assert.AreEqual(SceneTransitionManager.SCENE_MONTAGE_01, SceneManager.GetActiveScene().name,
-                            "El encuentro final de PR03 debe cerrar el Prólogo y entregar al Montaje canónico.");
+                        Assert.AreEqual(expectedPostWreck, SceneManager.GetActiveScene().name,
+                            $"El encuentro final de PR03 debe cerrar el Prólogo y entregar a '{expectedPostWreck}'.");
                         Assert.IsTrue(InventoryFlags.HasFlag(PrologueMetrics.FlagPrologueCompleted));
                         Assert.IsTrue(InventoryFlags.HasMirror);
                         Assert.IsTrue(InventoryFlags.MirrorGivenToSofi);
                         break;
-                    case "CH01_Casa":
-                        Assert.NotNull(Object.FindAnyObjectByType<PlayerMovement>(), "Falta Gustavo en la entrega del Prólogo a CH01.");
+                    case SceneTransitionManager.SCENE_CH01_HOME:
+                        yield return new WaitForSecondsRealtime(1.6f);
+                        PlayerMovement pm = Object.FindAnyObjectByType<PlayerMovement>();
+                        PlayerLook look = Object.FindAnyObjectByType<PlayerLook>();
+                        Assert.NotNull(pm, "Falta Gustavo adulto en CH01_01_Home.");
+                        Assert.NotNull(look, "Falta PlayerLook en CH01_01_Home.");
+                        CharacterController cc = pm.GetComponent<CharacterController>();
+                        Assert.NotNull(cc);
+                        Assert.AreEqual(1.80f, cc.height, 0.03f, "CH01_01_Home debe usar perfil Gustavo ADULTO (1.80 m).");
+                        Assert.AreEqual(0.30f, cc.radius, 0.03f, "CH01_01_Home debe usar radio ADULTO (0.30 m).");
+                        Assert.IsFalse(look.IsLookLocked, "La cámara al iniciar CH01_01_Home debe estar libre.");
+                        Assert.IsTrue(pm.enabled && look.enabled, "Gustavo debe poder caminar y mover la cámara al iniciar CH01_01_Home.");
+                        Vector3 p = pm.transform.position;
+                        Assert.IsTrue(p.x > 0f && p.x < 12f && p.z > 0f && p.z < 9f && p.y >= 0f && p.y < 1.5f,
+                            $"Gustavo adulto apareció fuera del interior de la casa: {p}");
                         break;
                 }
             }

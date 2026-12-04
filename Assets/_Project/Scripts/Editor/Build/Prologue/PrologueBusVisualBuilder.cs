@@ -90,19 +90,54 @@ namespace MUUKIA.BuildTools
                 PrologueArtPassUtil.AddVisualPrim(details, "Rim_" + i, PrimitiveType.Cylinder,
                     new Vector3(sx + sign * 0.06f, 0.48f, wz[i / 2]), new Vector3(0f, 0f, 90f),
                     new Vector3(0.50f, 0.04f, 0.50f), metalBrushed, isStatic);
+                PrologueArtPassUtil.AddVisualPrim(details, "HubCap_" + i, PrimitiveType.Cylinder,
+                    new Vector3(sx + sign * 0.095f, 0.48f, wz[i / 2]), new Vector3(0f, 0f, 90f),
+                    new Vector3(0.22f, 0.03f, 0.22f), rubberMat, isStatic);
                 PrologueArtPassUtil.AddVisualPrim(details, "WheelArch_" + i, PrimitiveType.Cube,
                     new Vector3(sign * 1.27f, 1.02f, wz[i / 2]), Vector3.zero, new Vector3(0.06f, 0.07f, 1.12f), rubberMat, isStatic);
+                PrologueArtPassUtil.AddVisualPrim(details, "WheelArchF_" + i, PrimitiveType.Cube,
+                    new Vector3(sign * 1.27f, 0.78f, wz[i / 2] + 0.57f), new Vector3(38f, 0f, 0f), new Vector3(0.055f, 0.46f, 0.07f), rubberMat, isStatic);
+                PrologueArtPassUtil.AddVisualPrim(details, "WheelArchR_" + i, PrimitiveType.Cube,
+                    new Vector3(sign * 1.27f, 0.78f, wz[i / 2] - 0.57f), new Vector3(-38f, 0f, 0f), new Vector3(0.055f, 0.46f, 0.07f), rubberMat, isStatic);
             }
 
             PrologueArtPassUtil.AddVisualPrim(details, "BumperFront", PrimitiveType.Cube, new Vector3(0f, 0.42f, 5.36f), Vector3.zero, new Vector3(2.62f, 0.18f, 0.16f), rubberMat, isStatic);
             PrologueArtPassUtil.AddVisualPrim(details, "BumperRear", PrimitiveType.Cube, new Vector3(0f, 0.44f, -5.36f), Vector3.zero, new Vector3(2.62f, 0.18f, 0.16f), rubberMat, isStatic);
             PrologueArtPassUtil.AddVisualPrim(details, "FrontGrille", PrimitiveType.Cube, new Vector3(0f, 0.92f, 5.32f), Vector3.zero, new Vector3(1.24f, 0.34f, 0.05f), rubberMat, isStatic);
-            PrologueArtPassUtil.AddVisualPrim(details, "Headlight_L", PrimitiveType.Cylinder, new Vector3(-0.96f, 0.94f, 5.31f), new Vector3(90f, 0f, 0f), new Vector3(0.18f, 0.03f, 0.18f), metalBrushed, isStatic);
+            for (int g = 0; g < 3; g++)
+                PrologueArtPassUtil.AddVisualPrim(details, "GrilleBar_" + g, PrimitiveType.Cube, new Vector3(0f, 0.82f + g * 0.10f, 5.345f), Vector3.zero, new Vector3(1.18f, 0.024f, 0.02f), metalBrushed, isStatic);
+            PrologueArtPassUtil.AddVisualPrim(details, "LicensePlate_F", PrimitiveType.Cube, new Vector3(0f, 0.62f, 5.36f), Vector3.zero, new Vector3(0.36f, 0.16f, 0.02f), mats.BrickAdobePlasterDamaged, isStatic);
+            PrologueArtPassUtil.AddVisualPrim(details, "LicensePlate_R", PrimitiveType.Cube, new Vector3(0f, 0.78f, -5.34f), Vector3.zero, new Vector3(0.36f, 0.16f, 0.02f), mats.BrickAdobePlasterDamaged, isStatic);
+
+            PrologueArtPassUtil.AddVisualPrim(details, "HeadlightHousing_L", PrimitiveType.Cylinder, new Vector3(-0.96f, 0.94f, 5.30f), new Vector3(90f, 0f, 0f), new Vector3(0.24f, 0.03f, 0.24f), rubberMat, isStatic);
+            PrologueArtPassUtil.AddVisualPrim(details, "Headlight_L", PrimitiveType.Cylinder, new Vector3(-0.96f, 0.94f, 5.32f), new Vector3(90f, 0f, 0f), new Vector3(0.18f, 0.03f, 0.18f), metalBrushed, isStatic);
+            PrologueArtPassUtil.AddVisualPrim(details, "TurnFront_L", PrimitiveType.Cube, new Vector3(-1.16f, 0.86f, 5.31f), Vector3.zero, new Vector3(0.11f, 0.08f, 0.04f), mats.PaintedMetalRust, isStatic);
             if (!damaged)
-                PrologueArtPassUtil.AddVisualPrim(details, "Headlight_R", PrimitiveType.Cylinder, new Vector3(0.96f, 0.94f, 5.31f), new Vector3(90f, 0f, 0f), new Vector3(0.18f, 0.03f, 0.18f), metalBrushed, isStatic);
+            {
+                PrologueArtPassUtil.AddVisualPrim(details, "HeadlightHousing_R", PrimitiveType.Cylinder, new Vector3(0.96f, 0.94f, 5.30f), new Vector3(90f, 0f, 0f), new Vector3(0.24f, 0.03f, 0.24f), rubberMat, isStatic);
+                PrologueArtPassUtil.AddVisualPrim(details, "Headlight_R", PrimitiveType.Cylinder, new Vector3(0.96f, 0.94f, 5.32f), new Vector3(90f, 0f, 0f), new Vector3(0.18f, 0.03f, 0.18f), metalBrushed, isStatic);
+                PrologueArtPassUtil.AddVisualPrim(details, "TurnFront_R", PrimitiveType.Cube, new Vector3(1.16f, 0.86f, 5.31f), Vector3.zero, new Vector3(0.11f, 0.08f, 0.04f), mats.PaintedMetalRust, isStatic);
+            }
 
             PrologueArtPassUtil.AddVisualPrim(details, "TailLight_L", PrimitiveType.Cube, new Vector3(-1.02f, 1.12f, -5.31f), Vector3.zero, new Vector3(0.24f, 0.11f, 0.04f), mats.DancerRedEyesEmissive, isStatic, false);
             PrologueArtPassUtil.AddVisualPrim(details, "TailLight_R", PrimitiveType.Cube, new Vector3(1.02f, 1.12f, -5.31f), Vector3.zero, new Vector3(0.24f, 0.11f, 0.04f), mats.DancerRedEyesEmissive, isStatic, false);
+            PrologueArtPassUtil.AddVisualPrim(details, "TailTurn_L", PrimitiveType.Cube, new Vector3(-1.02f, 1.00f, -5.31f), Vector3.zero, new Vector3(0.22f, 0.06f, 0.04f), mats.PaintedMetalRust, isStatic, false);
+            PrologueArtPassUtil.AddVisualPrim(details, "TailTurn_R", PrimitiveType.Cube, new Vector3(1.02f, 1.00f, -5.31f), Vector3.zero, new Vector3(0.22f, 0.06f, 0.04f), mats.PaintedMetalRust, isStatic, false);
+            PrologueArtPassUtil.AddVisualPrim(details, "RearDeckTrim", PrimitiveType.Cube, new Vector3(0f, 1.38f, -5.31f), Vector3.zero, new Vector3(2.38f, 0.06f, 0.04f), metalBrushed, isStatic);
+
+            for (int m = -1; m <= 1; m++)
+            {
+                PrologueArtPassUtil.AddVisualPrim(details, "RoofClearanceF_" + (m + 1), PrimitiveType.Cube, new Vector3(m * 0.42f, 3.07f, 5.26f), Vector3.zero, new Vector3(0.11f, 0.055f, 0.04f), mats.PaintedMetalRust, isStatic, false);
+                PrologueArtPassUtil.AddVisualPrim(details, "RoofClearanceR_" + (m + 1), PrimitiveType.Cube, new Vector3(m * 0.42f, 3.07f, -5.26f), Vector3.zero, new Vector3(0.11f, 0.055f, 0.04f), mats.DancerRedEyesEmissive, isStatic, false);
+            }
+            for (int s = 0; s < 3; s++)
+            {
+                float mz = -3.8f + s * 3.6f;
+                PrologueArtPassUtil.AddVisualPrim(details, "SideMarker_L_" + s, PrimitiveType.Cube, new Vector3(-1.305f, 0.62f, mz), Vector3.zero, new Vector3(0.02f, 0.045f, 0.12f), mats.PaintedMetalRust, isStatic, false);
+                PrologueArtPassUtil.AddVisualPrim(details, "SideMarker_R_" + s, PrimitiveType.Cube, new Vector3(1.305f, 0.62f, mz), Vector3.zero, new Vector3(0.02f, 0.045f, 0.12f), mats.PaintedMetalRust, isStatic, false);
+            }
+            PrologueArtPassUtil.AddVisualPrim(details, "WiperArm_L", PrimitiveType.Cube, new Vector3(-0.62f, 2.08f, 5.28f), new Vector3(0f, 0f, -24f), new Vector3(0.025f, 0.54f, 0.025f), rubberMat, isStatic);
+            PrologueArtPassUtil.AddVisualPrim(details, "WiperArm_R", PrimitiveType.Cube, new Vector3(0.56f, 2.08f, 5.28f), new Vector3(0f, 0f, -20f), new Vector3(0.025f, 0.54f, 0.025f), rubberMat, isStatic);
 
             PrologueArtPassUtil.AddVisualPrim(details, "Stripe_L", PrimitiveType.Cube, new Vector3(-1.305f, 1.78f, 0f), Vector3.zero, new Vector3(0.015f, 0.14f, 10.50f), mats.BrickAdobePlasterDamaged, isStatic);
             PrologueArtPassUtil.AddVisualPrim(details, "Stripe_R", PrimitiveType.Cube, new Vector3(1.305f, 1.78f, -0.82f), Vector3.zero, new Vector3(0.015f, 0.14f, 8.85f), mats.BrickAdobePlasterDamaged, isStatic);
@@ -161,8 +196,13 @@ namespace MUUKIA.BuildTools
         {
             // Tablero, volante y palanca (superficie superior en Y=1.50 para apoyar gorra caída en PR03)
             PrologueArtPassUtil.AddVisualPrim(details, "Dashboard", PrimitiveType.Cube, new Vector3(-0.48f, 1.32f, 4.94f), new Vector3(6f, 0f, 0f), new Vector3(1.52f, 0.36f, 0.52f), rubberMat, isStatic);
+            PrologueArtPassUtil.AddVisualPrim(details, "DashBinnacle", PrimitiveType.Cube, new Vector3(-0.75f, 1.44f, 4.78f), new Vector3(14f, 0f, 0f), new Vector3(0.46f, 0.14f, 0.20f), rubberMat, isStatic);
+            PrologueArtPassUtil.AddVisualPrim(details, "DashCluster", PrimitiveType.Cube, new Vector3(-0.75f, 1.42f, 4.685f), new Vector3(14f, 0f, 0f), new Vector3(0.40f, 0.10f, 0.02f), metalBrushed, isStatic);
             PrologueArtPassUtil.AddVisualPrim(details, "SteeringCol", PrimitiveType.Cylinder, new Vector3(-0.75f, 1.46f, 4.72f), new Vector3(40f, 0f, 0f), new Vector3(0.06f, 0.34f, 0.06f), metalBrushed, isStatic);
             PrologueArtPassUtil.AddVisualPrim(details, "SteeringWheelRim", PrimitiveType.Cylinder, new Vector3(-0.75f, 1.70f, 4.54f), new Vector3(48f, 0f, 0f), new Vector3(0.42f, 0.03f, 0.42f), rubberMat, isStatic);
+            PrologueArtPassUtil.AddVisualPrim(details, "SteeringHub", PrimitiveType.Cylinder, new Vector3(-0.75f, 1.71f, 4.55f), new Vector3(48f, 0f, 0f), new Vector3(0.11f, 0.035f, 0.11f), metalBrushed, isStatic);
+            PrologueArtPassUtil.AddVisualPrim(details, "SteeringSpoke_H", PrimitiveType.Cube, new Vector3(-0.75f, 1.70f, 4.545f), new Vector3(48f, 0f, 0f), new Vector3(0.38f, 0.022f, 0.035f), metalBrushed, isStatic);
+            PrologueArtPassUtil.AddVisualPrim(details, "SunVisor_L", PrimitiveType.Cube, new Vector3(-0.62f, 2.86f, 5.10f), new Vector3(-24f, 0f, 0f), new Vector3(0.56f, 0.16f, 0.02f), fabricMat, isStatic);
             PrologueArtPassUtil.AddVisualPrim(details, "GearStick", PrimitiveType.Cylinder, new Vector3(-0.36f, 1.38f, 4.55f), new Vector3(-12f, 0f, -8f), new Vector3(0.025f, 0.34f, 0.025f), metalBrushed, isStatic);
             PrologueArtPassUtil.AddVisualPrim(details, "GearKnob", PrimitiveType.Sphere, new Vector3(-0.33f, 1.71f, 4.48f), Vector3.zero, Vector3.one * 0.065f, woodMat, isStatic);
 

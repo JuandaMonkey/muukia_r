@@ -16,6 +16,13 @@ namespace MUUKIA
         public static PauseMenuController Instance { get; private set; }
         public static bool IsPaused { get; private set; }
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+            IsPaused = false;
+        }
+
         [Header("Contenedores de Interfaz")]
         [SerializeField] private GameObject pauseRootPanel;
         [SerializeField] private GameObject pauseButtonsContainer;
@@ -98,6 +105,8 @@ namespace MUUKIA
         {
             IsPaused = true;
             Time.timeScale = 0f;
+            foreach (PlayerLook look in FindObjectsByType<PlayerLook>(FindObjectsInactive.Include)) look.AcquireLookLock("pause");
+            foreach (SpeakerFocusController focus in FindObjectsByType<SpeakerFocusController>(FindObjectsInactive.Include)) focus.ReleaseFocusImmediate();
 
             if (pauseRootPanel != null) pauseRootPanel.SetActive(true);
             if (pauseButtonsContainer != null) pauseButtonsContainer.SetActive(true);
@@ -117,6 +126,7 @@ namespace MUUKIA
             PlayButtonSound();
             IsPaused = false;
             Time.timeScale = 1f;
+            foreach (PlayerLook look in FindObjectsByType<PlayerLook>(FindObjectsInactive.Include)) look.ReleaseLookLock("pause");
 
             if (pauseRootPanel != null) pauseRootPanel.SetActive(false);
             if (optionsMenu != null) optionsMenu.gameObject.SetActive(false);

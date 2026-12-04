@@ -191,6 +191,7 @@ namespace MUUKIA.BuildTools
                 ("montage.beat3.mother", "Con el paso de los años, la madre de Gustavo comienza a presentar problemas psicológicos severos como consecuencia del trauma, el duelo y la incertidumbre que nunca pudo resolver. Su estado deteriora su vida cotidiana y necesita atención psiquiátrica."),
                 ("montage.beat3.grows", "Gustavo crece."),
                 ("montage.beat3.guilt", "Y con él, la culpa."),
+                ("montage.beat3.grows_guilt", "Gustavo crece.\nY con él, la culpa."),
                 ("montage.beat3.chapter", "CAPÍTULO 1 — EL REGRESO"),
                 ("montage.prompt.continue", "[E] Continuar"),
 

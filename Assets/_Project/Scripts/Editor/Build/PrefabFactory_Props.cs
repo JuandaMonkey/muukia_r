@@ -239,16 +239,7 @@ namespace MUUKIA.BuildTools
             BuildReflect.SetObj(outline, "outlineMaterial", mats.InteractableOutline);
 
             var vis = NewVisual(root);
-            var r0 = AddChild("Body_LOD0", vis.transform, Vector3.zero, Vector3.zero, Vector3.one, meshes.SedanBodyLod0, mats.CarPaint).GetComponent<Renderer>();
-            var r1 = AddChild("Body_LOD1", vis.transform, Vector3.zero, Vector3.zero, Vector3.one, meshes.SedanBodyLod1, mats.CarPaint).GetComponent<Renderer>();
-            var lg = root.AddComponent<LODGroup>();
-            lg.SetLODs(new[] { new LOD(0.25f, new[] { r0 }), new LOD(0.02f, new[] { r1 }) });
-
-            AddChild("Windshield", vis.transform, new Vector3(0f, 1.18f, 0.88f), new Vector3(-48f, 0f, 0f), new Vector3(1.48f, 0.04f, 0.78f), meshes.WindowGlassPane, mats.CarGlass);
-            float[] wx = { -0.84f, 0.84f };
-            float[] wz = { 1.38f, -1.38f };
-            for (int i = 0; i < 4; i++)
-                AddChild("Wheel_" + i, vis.transform, new Vector3(wx[i % 2], 0.32f, wz[i / 2]), Vector3.zero, Vector3.one, meshes.SedanWheel, mats.CarRubber);
+            VehicleStyleKit.BuildDetailedSedanVisual(vis.transform, mats.CarPaint, mats.CarRubber, mats.CarGlass, mats.CarChrome, isPolicePatrol: false, isStatic: false);
 
             AddHeadlight("Headlight_L", vis.transform, new Vector3(-0.62f, 0.62f, 2.24f));
             AddHeadlight("Headlight_R", vis.transform, new Vector3( 0.62f, 0.62f, 2.24f));
