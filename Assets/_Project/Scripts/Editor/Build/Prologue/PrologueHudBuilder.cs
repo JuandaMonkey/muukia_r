@@ -73,7 +73,7 @@ namespace MUUKIA.BuildTools
             return fadeGroup;
         }
 
-        private static void BuildDocumentViewer(Canvas canvas, TMP_FontAsset font)
+        public static void BuildDocumentViewer(Canvas canvas, TMP_FontAsset font)
         {
             var root = new GameObject("Panel_DocumentViewer", typeof(RectTransform), typeof(Image));
             root.transform.SetParent(canvas.transform, false);

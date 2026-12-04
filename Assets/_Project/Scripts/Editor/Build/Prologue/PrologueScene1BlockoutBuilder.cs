@@ -102,6 +102,13 @@ namespace MUUKIA.BuildTools
                     wallMounted
                         ? (eastWall ? new Vector3(0.008f, 0.18f, 0.24f) : new Vector3(0.24f, 0.18f, 0.008f))
                         : new Vector3(0.24f, 0.008f, 0.18f), paper, true, false);
+                var noteCol = card.GetComponent<BoxCollider>();
+                if (noteCol != null)
+                {
+                    noteCol.size = wallMounted
+                        ? (eastWall ? new Vector3(0.18f, 0.30f, 0.34f) : new Vector3(0.34f, 0.30f, 0.18f))
+                        : new Vector3(0.36f, 0.16f, 0.30f);
+                }
                 var outline = card.AddComponent<InteractableOutline>();
                 var interactable = card.AddComponent<ClueInteractable>();
                 BuildReflect.SetObj(interactable, "clueDefinition", notes[i]);

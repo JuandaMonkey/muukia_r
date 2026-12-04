@@ -31,6 +31,7 @@ namespace MUUKIA
 
         public bool IsReading { get; private set; }
 
+        private int openedFrame = -1;
         private PlayerMovement playerMovement;
         private PlayerLook playerLook;
 
@@ -39,7 +40,7 @@ namespace MUUKIA
             if (Instance == null) Instance = this;
             else if (Instance != this)
             {
-                Destroy(gameObject);
+                Destroy(this);
                 return;
             }
 
@@ -56,7 +57,7 @@ namespace MUUKIA
 
         private void Update()
         {
-            if (!IsReading) return;
+            if (!IsReading || Time.frameCount <= openedFrame) return;
 
             if (MUUKIAInput.WasCloseOrBackPressedThisFrame())
             {
@@ -84,6 +85,7 @@ namespace MUUKIA
         public void OpenContent(string title, string dateOrLocation, string content, Sprite sprite = null, AudioClip clip = null)
         {
             IsReading = true;
+            openedFrame = Time.frameCount;
             if (viewerRootPanel != null) viewerRootPanel.SetActive(true);
 
             // Buscar componentes de jugador si no fueron asignados

@@ -134,6 +134,9 @@ namespace MUUKIA.BuildTools
             BuildReflect.SetObj(manager, "speakerTextTMP", speaker);
             BuildReflect.SetObj(manager, "contentTextTMP", line);
 
+            if (Object.FindAnyObjectByType<DocumentViewerUI>() == null)
+                PrologueHudBuilder.BuildDocumentViewer(canvas, font);
+
             var init = new GameObject("[CH01] ObjectiveOnEnter").AddComponent<ChapterObjectiveOnEnter>();
             init.Configure(objective);
         }

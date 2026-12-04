@@ -20,8 +20,41 @@ MonoBehaviour:
     rid: 4097962735839477763
   m_ActivePlatformGuid: 
   m_AdditionalPlatformBuildSettings: []
-  m_OverrideGlobalSceneList: 0
-  m_Scenes: []
+  m_OverrideGlobalSceneList: 1
+  m_Scenes:
+  - m_enabled: 1
+    m_path: Assets/_Project/Scenes/MainMenu/MainMenu.unity
+    m_guid: b09d9f8a1dc8bf640b09f9c320308a10
+  - m_enabled: 1
+    m_path: Assets/_Project/Scenes/Prologue/PR01_Casa.unity
+    m_guid: 33f423441ba40cd44abc8f2cceaea1d4
+  - m_enabled: 1
+    m_path: Assets/_Project/Scenes/Prologue/PR02_Autobus.unity
+    m_guid: 96f39ad2882cdd647b9e84f7d19e2ed3
+  - m_enabled: 1
+    m_path: Assets/_Project/Scenes/Prologue/PR03_Restos.unity
+    m_guid: d7c18c2227251d047b55af6970921b32
+  - m_enabled: 1
+    m_path: Assets/_Project/Scenes/Chapter1/CH01_01_Home/CH01_01_Home.unity
+    m_guid: 807020630dd743440a6bf25d2d5b1458
+  - m_enabled: 1
+    m_path: Assets/_Project/Scenes/Chapter1/CH01_02_Clinic/CH01_02_Clinic.unity
+    m_guid: 190ae5456df50fd48ab8dd631671a993
+  - m_enabled: 1
+    m_path: Assets/_Project/Scenes/Chapter1/CH01_04_Obregon/CH01_04_Obregon.unity
+    m_guid: d8397c3e0894a394e8b1ce6b99e8400a
+  - m_enabled: 1
+    m_path: Assets/_Project/Scenes/Chapter1/CH01_05_Crash/CH01_05_Crash.unity
+    m_guid: 44366670510c4624983d849c3e73dee6
+  - m_enabled: 1
+    m_path: Assets/_Project/Scenes/Chapter1/CH01_06_Pursuit/CH01_06_Pursuit.unity
+    m_guid: b9ab41a63be5fd44285a7e5796d662f3
+  - m_enabled: 1
+    m_path: Assets/_Project/Scenes/Chapter1/CH01_07_Crypts/CH01_07_Crypts.unity
+    m_guid: 15fc0dd452188ed448e4738f99081d98
+  - m_enabled: 1
+    m_path: Assets/_Project/Scenes/Chapter1/CH01_End/CH01_End.unity
+    m_guid: 243563e55ee5b0a4b99eb36710a4755a
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
