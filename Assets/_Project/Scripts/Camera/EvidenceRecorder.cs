@@ -52,7 +52,7 @@ namespace MUUKIA
             }
 
             Ray ray = aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-            if (!Physics.Raycast(ray, out RaycastHit hit, 40f, detectionLayers, QueryTriggerInteraction.Collide))
+            if (!Physics.Raycast(ray, out RaycastHit hit, 150f, detectionLayers, QueryTriggerInteraction.Collide))
             {
                 ResetFocus();
                 return;
