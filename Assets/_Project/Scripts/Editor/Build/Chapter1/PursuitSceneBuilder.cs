@@ -77,8 +77,20 @@ namespace MUUKIA.BuildTools
             FootstepAudioController foot = player.GetComponent<FootstepAudioController>();
             if (foot != null && data.concreteStep != null) BuildReflect.SetObj(foot, "concreteStepClip", data.concreteStep);
 
-            BuildHandheldFlashlight(mainCam, pMats, data, out Transform flashPivot, out Light flashSpot);
-            BuildUIAndDirector(audio, so, data, pMats, lab, player, flashPivot, flashSpot);
+            // Sin linterna en CH01_06_Pursuit: se usa visión nocturna IR de la videocámara estilo Outlast 2
+            var nvCtrl = player.GetComponent<NightVisionCameraController>();
+            if (nvCtrl != null)
+            {
+                BuildReflect.SetFloat(nvCtrl, "irBaseIntensity", 8.5f);
+                var irSpot = player.GetComponentInChildren<Light>(true);
+                if (irSpot != null && irSpot.name == "Camcorder_IR_Spot")
+                {
+                    irSpot.range = 28f;
+                    irSpot.spotAngle = 72f;
+                    irSpot.intensity = 8.5f;
+                }
+            }
+            BuildUIAndDirector(audio, so, data, pMats, lab, player, null, null);
 
             BuildReflect.AssignSceneAudioMixerGroups();
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -95,16 +107,16 @@ namespace MUUKIA.BuildTools
             CH01V2EnvHelper.ApplyMoodAtmosphere(
                 LightingSetup.VolumeDir + "/VP_CH01_Pursuit.asset", "Subterranean_Pursuit_NoSun",
                 -90f, 0f,
-                new Color(0.03f, 0.04f, 0.05f), new Color(0.02f, 0.025f, 0.03f), new Color(0.015f, 0.018f, 0.022f),
-                new Color(0.015f, 0.020f, 0.024f), 0.028f,
+                new Color(0.008f, 0.010f, 0.012f), new Color(0.006f, 0.008f, 0.010f), new Color(0.004f, 0.005f, 0.006f),
+                new Color(0.006f, 0.008f, 0.010f), 0.055f,
                 new Color(0.75f, 0.85f, 0.92f), 0f, 0f, false,
                 0.38f, 12f, -24f, new Color(0.92f, 0.94f, 0.98f), 0.42f, 0.34f, 0.24f, 0.05f);
 
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.015f, 0.020f, 0.024f);
-            RenderSettings.fogDensity = 0.028f;
-            RenderSettings.ambientIntensity = 0.35f;
+            RenderSettings.fogColor = new Color(0.006f, 0.008f, 0.010f);
+            RenderSettings.fogDensity = 0.055f;
+            RenderSettings.ambientIntensity = 0.04f;
 
             // Apagar cualquier luz direccional residual en ambiente cerrado subterráneo
             Light[] allLights = Object.FindObjectsByType<Light>(FindObjectsInactive.Include);

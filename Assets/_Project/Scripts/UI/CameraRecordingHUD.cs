@@ -144,6 +144,20 @@ namespace MUUKIA
                 interferenceFlashTimer -= Time.unscaledDeltaTime;
             }
 
+            if (linkedRig != null && linkedRig.IsCameraEquipped)
+            {
+                bool ir = linkedRig.IsNightVisionActive;
+                if (tapeModeTextLegacy != null)
+                {
+                    tapeModeTextLegacy.text = ir ? "SP · IR ON" : "SP · 16:9";
+                    tapeModeTextLegacy.color = ir ? new Color(0.45f, 1.0f, 0.55f, 0.95f) : hudPrimaryColor;
+                }
+                if (viewfinderVignette != null)
+                {
+                    viewfinderVignette.color = ir ? new Color(0.14f, 0.44f, 0.20f, 0.28f) : new Color(0f, 0f, 0f, 0.38f);
+                }
+            }
+
             // Desplazamiento sutil de las líneas CRT cuando el visor es visible
             if (scanlineOverlay != null && viewfinderCanvasGroup != null && viewfinderCanvasGroup.alpha > 0.01f)
             {

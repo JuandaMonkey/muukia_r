@@ -418,6 +418,10 @@ namespace MUUKIA
 
         public void SetNightVision(bool active)
         {
+            if (active && !IsCameraEquipped && allowFreeToggle)
+            {
+                SetCameraEquipped(true);
+            }
             bool nextState = active && IsCameraEquipped && currentBattery > minBatteryFloor + 0.001f;
             if (IsNightVisionActive == nextState) return;
 

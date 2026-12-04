@@ -28,12 +28,20 @@ namespace MUUKIA
 
         public string GetInteractionPrompt()
         {
+            var obregon = GetComponent<ObregonNeighborInteractable>();
+            if (obregon != null) return obregon.GetInteractionPrompt();
             if (HasCompletedDialogue) return string.Empty;
             return TextLookup.Resolve(promptKey, textTable, fallbackPrompt);
         }
 
         public void Interact(GameObject interactor)
         {
+            var obregon = GetComponent<ObregonNeighborInteractable>();
+            if (obregon != null)
+            {
+                obregon.Interact(interactor);
+                return;
+            }
             if (!HasCompletedDialogue)
             {
                 TriggerNeighborDialogue();

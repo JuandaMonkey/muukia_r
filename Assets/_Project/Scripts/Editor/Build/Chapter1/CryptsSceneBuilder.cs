@@ -79,6 +79,19 @@ namespace MUUKIA.BuildTools
             FootstepAudioController foot = player.GetComponent<FootstepAudioController>();
             if (foot != null && data.concreteStep != null) BuildReflect.SetObj(foot, "concreteStepClip", data.concreteStep);
 
+            var nvCtrl = player.GetComponent<NightVisionCameraController>();
+            if (nvCtrl != null)
+            {
+                BuildReflect.SetFloat(nvCtrl, "irBaseIntensity", 8.5f);
+                var irSpot = player.GetComponentInChildren<Light>(true);
+                if (irSpot != null && irSpot.name == "Camcorder_IR_Spot")
+                {
+                    irSpot.range = 28f;
+                    irSpot.spotAngle = 72f;
+                    irSpot.intensity = 8.5f;
+                }
+            }
+
             BuildUIAndDirectors(audio, so, s4Data, data, envRefs, player, mainCam);
             BuildReflect.AssignSceneAudioMixerGroups();
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -95,16 +108,16 @@ namespace MUUKIA.BuildTools
             CH01V2EnvHelper.ApplyMoodAtmosphere(
                 LightingSetup.VolumeDir + "/VP_CH01_Crypts.asset", "Sun_Crypts_Off",
                 -90f, 0f,
-                new Color(0.11f, 0.10f, 0.08f), new Color(0.08f, 0.07f, 0.06f), new Color(0.04f, 0.035f, 0.03f),
-                new Color(0.035f, 0.042f, 0.038f), 0.022f,
+                new Color(0.018f, 0.016f, 0.014f), new Color(0.012f, 0.011f, 0.010f), new Color(0.006f, 0.006f, 0.005f),
+                new Color(0.032f, 0.040f, 0.038f), 0.052f,
                 Color.black, 0f, 0f, false,
                 0.52f, 20f, -26f, new Color(0.96f, 0.90f, 0.82f), 0.62f, 0.38f, 0.28f, 0.05f);
 
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.035f, 0.044f, 0.040f);
-            RenderSettings.fogDensity = 0.022f;
-            RenderSettings.ambientIntensity = 0.45f;
+            RenderSettings.fogColor = new Color(0.032f, 0.040f, 0.038f);
+            RenderSettings.fogDensity = 0.052f;
+            RenderSettings.ambientIntensity = 0.05f;
 
             Light[] allLights = Object.FindObjectsByType<Light>(FindObjectsInactive.Include);
             for (int i = 0; i < allLights.Length; i++)

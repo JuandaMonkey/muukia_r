@@ -1,6 +1,6 @@
 # MUUKIA — Auditoría Blockout Prólogo (Fase 2)
 
-- **Fecha:** `2026-12-03 22:21:48`
+- **Fecha:** `2026-12-03 22:38:08`
 - **Estado:** PASS (0 hallazgos)
 
 - PR01_Casa: Gustavo es solo primera persona; CharacterController=1.48 m, ojos=1.36 m (sin renderer corporal en el builder).
@@ -21,8 +21,8 @@
 - PR02_Autobus: vista despejada (150m=True, 285m=True), pivote X=6.20 m.
 - PR02_Autobus: secuencia sentada sin movimiento libre; clamp yaw=[-85°, 85°], pitch=[-28°, 35°].
 - PR03_Restos: BusWreck_Root pose pos=(1.20, -0.15, 300.00), yaw=-22.0°.
-- PR03_Restos: gateo unificado=0.64m < hueco=0.78m, abolladura+pedestal vacío OK.
-- PR03_Restos: distancia Punto C -> Danzante = 40.4 m (despejada=True).
+- PR03_Restos: gateo unificado=0.64m < hueco=0.96m, abolladura+pedestal vacío OK.
+- PR03_Restos: distancia Punto C -> Danzante = 13.7 m (despejada=True).
 - PR03_Restos: CapsuleCast vertical PhysX (rEff=0.265m, crawlEff=0.690m, crouchBlocked=True) Punto A -> gateo -> Obs2 -> rampa -> Punto B -> Punto C OK (maxDelta=0.084 m <= 0.30 m).
 
 ## Hallazgos

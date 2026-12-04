@@ -47,6 +47,15 @@ namespace MUUKIA.BuildTools
 
             // Vecino (~60 años, ~1.68 m) junto a la banqueta sur cerca del lugar (9.5, 0.08, -4.4) con silla y escoba
             GameObject neighborGo = SpawnUnifiedActor(root, "NPC_Vecino_Obregon", "Neighbor", new Vector3(9.5f, 0.08f, -4.4f), -25f, CharacterPoseId.Standing);
+            var nCol = neighborGo.GetComponent<CapsuleCollider>();
+            if (nCol == null)
+            {
+                nCol = neighborGo.AddComponent<CapsuleCollider>();
+                nCol.center = new Vector3(0f, 0.90f, 0f);
+                nCol.radius = 0.45f;
+                nCol.height = 1.80f;
+            }
+            if (neighborGo.GetComponent<InteractableOutline>() == null) neighborGo.AddComponent<InteractableOutline>();
             var nNpc = neighborGo.AddComponent<NeighborNPC>();
             nNpc.Configure(data.NeighborDialogue, null);
             ObregonMeshAndMaterialKit.SpawnBox(root, "Vecino_PorchChairSeat", "MESH_Obr_Chair", new Vector3(10.35f, 0.48f, -4.85f), new Vector3(0f, -18f, 0f), new Vector3(0.45f, 0.08f, 0.45f), 0.01f, 1f, mats.WoodWorn, true, false);

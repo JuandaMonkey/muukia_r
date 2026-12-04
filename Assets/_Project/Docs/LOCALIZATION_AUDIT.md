@@ -1,10 +1,10 @@
 # MUUKIA — Auditoría de Localización (`LOCALIZATION_AUDIT.md`)
 
-- **Tabla maestra:** `Assets/_Project/ScriptableObjects/Localization/SO_TextTable_Master.asset` (350 entradas)
+- **Tabla maestra:** `Assets/_Project/ScriptableObjects/Localization/SO_TextTable_Master.asset` (353 entradas)
 - **Bootstrap garantizado en Resources:** OK (`SO_LocalizationBootstrap.asset`)
 - **Claves faltantes en ES:** 0
 - **Diferencias de formato (normalizadas):** 0
-- **Entradas huérfanas de SO:** 72
+- **Entradas huérfanas de SO:** 75
 
 ## Entradas huérfanas
 - `clue.calendar.date`
@@ -26,6 +26,9 @@
 - `montage.beat3.grows_guilt`
 - `montage.beat3.chapter`
 - `montage.prompt.continue`
+- `clue.ch01.s4.press_note.title`
+- `clue.ch01.s4.press_note.loc`
+- `clue.ch01.s4.press_note.body`
 - `pr.prompt.take_mirror`
 - `pr.prompt.talk_mom`
 - `pr.prompt.give_mirror_sofi`
