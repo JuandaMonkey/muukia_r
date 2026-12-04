@@ -1,6 +1,6 @@
 # MUUKIA — Auditoría Blockout Prólogo (Fase 2)
 
-- **Fecha:** `2026-12-03 18:40:21`
+- **Fecha:** `2026-12-03 19:00:19`
 - **Estado:** PASS (0 hallazgos)
 
 - PR01_Casa: Gustavo es solo primera persona; CharacterController=1.48 m, ojos=1.36 m (sin renderer corporal en el builder).

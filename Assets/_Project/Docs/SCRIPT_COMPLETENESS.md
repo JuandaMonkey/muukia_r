@@ -1,6 +1,6 @@
 # MUUKIA — Reporte de Completitud de Guion (`ScriptCompleteness`)
 
-- **Fecha:** `2026-12-03 18:40:23`
+- **Fecha:** `2026-12-03 19:00:21`
 - **Modo:** `Desarrollo (informativo)`
 - **Textos pendientes (`[PENDIENTE DE GUION]`):** `4`
 
