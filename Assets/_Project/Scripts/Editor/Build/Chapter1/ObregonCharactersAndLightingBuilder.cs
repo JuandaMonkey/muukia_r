@@ -42,7 +42,7 @@ namespace MUUKIA.BuildTools
 
             var spGo = new GameObject("SpawnPoint_Obregon");
             spGo.transform.SetParent(root, false);
-            spGo.transform.SetPositionAndRotation(new Vector3(-19.5f, 0.05f, -3.4f), Quaternion.Euler(0f, 82f, 0f));
+            spGo.transform.SetPositionAndRotation(new Vector3(-19.5f, 0.05f, -3.4f), Quaternion.Euler(0f, -104f, 0f));
             spGo.AddComponent<SpawnPoint>();
 
             // Vecino (~60 años, ~1.68 m) junto a la banqueta sur cerca del lugar (9.5, 0.08, -4.4) con silla y escoba

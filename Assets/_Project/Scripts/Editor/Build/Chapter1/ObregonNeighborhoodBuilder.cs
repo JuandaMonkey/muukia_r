@@ -114,7 +114,7 @@ namespace MUUKIA.BuildTools
         {
             (Vector3 p, float h, bool palm)[] trees =
             {
-                (new Vector3(-22f, 0f, -5.4f), 4.6f, false), (new Vector3(-11f, 0f, -5.5f), 4.2f, false),
+                (new Vector3(-10.5f, 0f, -5.6f), 4.6f, false), (new Vector3(-2.5f, 0f, -5.6f), 4.2f, false),
                 (new Vector3(15f, 0f, -5.4f), 5.0f, false), (new Vector3(-24f, 0f, 5.6f), 7.2f, true),
                 (new Vector3(22f, 0f, 5.6f), 7.6f, true), (new Vector3(28f, 0f, -5.4f), 6.8f, true)
             };

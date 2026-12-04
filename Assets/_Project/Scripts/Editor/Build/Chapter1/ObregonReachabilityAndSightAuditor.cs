@@ -56,11 +56,19 @@ namespace MUUKIA.BuildTools
                 }
             }
 
-            // Verificar línea de visión despejada al Castillo desde POI 5 y frente al Vecino
+            // Verificar línea de visión despejada al Castillo desde llegada del auto, perímetro, tenábaris, POI 4 y POI 5
             Transform castleFocus = GameObject.Find("Castle_WindowFocus")?.transform;
             if (castleFocus != null)
             {
-                foreach (Vector3 eye in new[] { new Vector3(9.5f, 1.65f, 4.4f), new Vector3(4.5f, 1.65f, -4.0f) })
+                Vector3[] eyes =
+                {
+                    new Vector3(-19.5f, 1.65f, -3.4f), // llegada auto
+                    new Vector3(0.0f, 1.65f, 5.8f),    // perímetro crimen
+                    new Vector3(0.0f, 1.65f, 4.4f),    // escucha tenábaris
+                    new Vector3(10.8f, 1.65f, -3.8f),  // POI 4 curiosos
+                    new Vector3(8.5f, 1.65f, 4.0f)     // POI 5 calle + castillo
+                };
+                foreach (Vector3 eye in eyes)
                 {
                     Vector3 d = castleFocus.position - eye;
                     if (Physics.Raycast(eye, d.normalized, out RaycastHit losHit, d.magnitude - 1.5f, ~0, QueryTriggerInteraction.Ignore))

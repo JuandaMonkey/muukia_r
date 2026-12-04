@@ -61,10 +61,10 @@ namespace MUUKIA.BuildTools
             SpawnGenericPatrol(crimeRoot, "Patrol_Unit_2", new Vector3(8.5f, 0.02f, -1.7f), -98f, mats);
             SpawnPressVan(crimeRoot, new Vector3(-14.2f, 0.02f, 1.8f), 88f, mats);
 
-            // El Castillo privado de 3 niveles + torreón (20 m) sobre terraplén a ~88 m del perímetro, iluminado al oeste
+            // El Castillo privado de 3 niveles + torreón (22 m) en lote baldío oeste-suroeste junto al fin de la calle (~47 m del perímetro, <= 13 m de la calle)
             var castleRoot = new GameObject("Obregon_ElCastillo_PrivateMansion").transform;
             castleRoot.SetParent(parent, false);
-            castleRoot.SetPositionAndRotation(new Vector3(26.0f, 0f, 82.0f), Quaternion.Euler(0f, -18f, 0f));
+            castleRoot.SetPositionAndRotation(new Vector3(-45.0f, 0f, -10.0f), Quaternion.Euler(0f, -106f, 0f));
 
             Renderer shadowRend = BuildCastleArchitecture(castleRoot, mats, names, out Transform castleWinCenter);
 
@@ -75,11 +75,11 @@ namespace MUUKIA.BuildTools
                 CreatePoi(crimeRoot, "POI_2_CordonMarkers", new Vector3(0.2f, 0.85f, 6.6f), new Vector3(5.0f, 2.0f, 2.5f), "ch01_obr_poi_2", "CH01_Obregon_Evidencia_2", 2.0f, 24f),
                 CreatePoi(crimeRoot, "POI_3_PatrolForensics", new Vector3(-6.0f, 1.10f, 2.0f), new Vector3(5.2f, 2.2f, 3.2f), "ch01_obr_poi_3", "CH01_Obregon_Evidencia_3", 2.0f, 28f),
                 CreatePoi(crimeRoot, "POI_4_Onlookers", new Vector3(11.5f, 1.35f, -3.4f), new Vector3(4.6f, 2.2f, 2.8f), "ch01_obr_poi_4", "CH01_Obregon_Evidencia_4", 2.0f, 32f),
-                CreatePoi(crimeRoot, "POI_5_BarrioCastleView", new Vector3(9.5f, 2.10f, 8.2f), new Vector3(6.0f, 3.4f, 4.0f), "ch01_obr_poi_5", "CH01_Obregon_Evidencia_5", 2.0f, 45f)
+                CreatePoi(crimeRoot, "POI_5_BarrioCastleView", new Vector3(8.5f, 2.00f, 4.0f), new Vector3(6.0f, 3.4f, 4.0f), "ch01_obr_poi_5", "CH01_Obregon_Evidencia_5", 2.0f, 45f)
             };
 
-            EvidenceTarget castlePoi = CreatePoi(castleRoot, "POI_6_CastleWindows", new Vector3(-1.5f, 14.5f, -7.2f), new Vector3(9.0f, 7.5f, 4.5f),
-                "ch01_obr_poi_castle", "CH01_Obregon_CastilloGrabado", 3.0f, 140f);
+            EvidenceTarget castlePoi = CreatePoi(castleRoot, "POI_6_CastleWindows", new Vector3(-1.5f, 12.2f, -6.8f), new Vector3(9.0f, 7.5f, 4.5f),
+                "ch01_obr_poi_castle", "CH01_Obregon_CastilloGrabado", 3.0f, 95f);
             castlePoi.gameObject.SetActive(false); // activado únicamente en Estado 4
 
             var audioAnchor = new GameObject("AudioAnchor_Tenabaris_Castle").transform;
@@ -98,10 +98,10 @@ namespace MUUKIA.BuildTools
         private static Renderer BuildCastleArchitecture(
             Transform cRoot, ObregonMeshAndMaterialKit.ObregonMatSet mats, ObregonNameTableSO names, out Transform focusAnchor)
         {
-            // Terraplén elevado (H=4.0 m) + barda perimetral descuidada + letrero privado sin cultura indígena
-            ObregonMeshAndMaterialKit.SpawnBox(cRoot, "Castle_Embankment", "MESH_Obr_Emb", new Vector3(0f, 2.0f, 0f), Vector3.zero, new Vector3(36f, 4.0f, 30f), 0.45f, 4f, mats.YardDirtGravel);
-            ObregonMeshAndMaterialKit.SpawnBox(cRoot, "Castle_RetainingWall_S", "MESH_Obr_RetW", new Vector3(0f, 2.2f, -15.2f), Vector3.zero, new Vector3(36f, 4.4f, 0.5f), 0.04f, 2f, mats.CastleCantera);
-            ObregonMeshAndMaterialKit.SpawnBox(cRoot, "Castle_IronGate", "MESH_Obr_CGate2", new Vector3(0f, 5.1f, -14.8f), Vector3.zero, new Vector3(3.4f, 2.2f, 0.1f), 0.01f, 1f, mats.RustMetal);
+            // Terraplén elevado (H=3.2 m, asentado en suelo Y=0) + barda perimetral y reja orientada hacia la calle
+            ObregonMeshAndMaterialKit.SpawnBox(cRoot, "Castle_Embankment", "MESH_Obr_Emb", new Vector3(0f, 1.5f, 0f), Vector3.zero, new Vector3(26f, 3.2f, 24f), 0.35f, 4f, mats.YardDirtGravel);
+            ObregonMeshAndMaterialKit.SpawnBox(cRoot, "Castle_RetainingWall_S", "MESH_Obr_RetW", new Vector3(0f, 1.8f, -12.1f), Vector3.zero, new Vector3(26f, 3.6f, 0.5f), 0.04f, 2f, mats.CastleCantera);
+            ObregonMeshAndMaterialKit.SpawnBox(cRoot, "Castle_IronGate", "MESH_Obr_CGate2", new Vector3(0f, 4.3f, -11.8f), Vector3.zero, new Vector3(3.4f, 2.2f, 0.1f), 0.01f, 1f, mats.RustMetal);
 
             // Bloque principal 3 niveles (18×14 m, Y=4.0..18.5 m) + corona de almenas
             ObregonMeshAndMaterialKit.SpawnBox(cRoot, "Castle_MainKeep", "MESH_Obr_Keep", new Vector3(1.5f, 11.2f, 0f), Vector3.zero, new Vector3(16.5f, 14.4f, 12.8f), 0.08f, 2.5f, mats.CastleBrick);
