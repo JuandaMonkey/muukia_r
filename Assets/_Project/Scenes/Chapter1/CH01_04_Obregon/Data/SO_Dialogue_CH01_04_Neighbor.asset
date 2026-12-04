@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95caf657d3657c74ca921aa324b616b4, type: 3}
+  m_Name: SO_Dialogue_CH01_04_Neighbor
+  m_EditorClassIdentifier: MUUKIA.Game.Runtime::MUUKIA.DialogueSequenceSO
+  sequenceId: ch01_04_neighbor_provisional
+  textTable: {fileID: 11400000, guid: 6f9e743d670b6cd4b93c8a94850dc72f, type: 2}
+  steps:
+  - stepType: 0
+    speakerKey: speaker.gustavo
+    textKey: dlg.ch01.s4.nb.1
+    fallbackSpeaker: GUSTAVO
+    fallbackText: "[PROVISIONAL \u2014 validar con el autor] Disculpe\u2026 \xBFsabe qui\xE9n construy\xF3 ese castillo?"
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 0
+    autoAdvanceDelay: 1.2
+    pauseSeconds: 2
+    actionId: 
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.obregon.neighbor
+    textKey: dlg.ch01.s4.nb.2
+    fallbackSpeaker: VECINO
+    fallbackText: "[PROVISIONAL \u2014 validar con el autor] Eso lo mand\xF3 hacer el doctor Miguel Maderos, el del Seguro."
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 0
+    autoAdvanceDelay: 1.2
+    pauseSeconds: 2
+    actionId: 
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 
+  - stepType: 0
+    speakerKey: speaker.obregon.neighbor
+    textKey: dlg.ch01.s4.nb.3
+    fallbackSpeaker: VECINO
+    fallbackText: "[PROVISIONAL \u2014 validar con el autor] Si mal no recuerdo, tambi\xE9n hizo las criptas de Obreg\xF3n, por las Granjas Micas."
+    voiceClip: {fileID: 0}
+    typewriterSpeed: 0.0385
+    autoAdvance: 0
+    autoAdvanceDelay: 1.2
+    pauseSeconds: 2
+    actionId: 
+    actionDuration: 0
+    waitFlagKey: 
+    setFlagKey: 

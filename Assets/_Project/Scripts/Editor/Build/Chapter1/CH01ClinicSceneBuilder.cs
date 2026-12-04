@@ -349,7 +349,7 @@ namespace MUUKIA.BuildTools
                 sfxSrc, clinicAudio.EngineIdle);
         }
 
-        private static void BuildPauseOverlay(Transform canvasRoot, TMP_FontAsset font, Sprite frame, AudioClip click)
+        public static void BuildPauseOverlay(Transform canvasRoot, TMP_FontAsset font, Sprite frame, AudioClip click)
         {
             var pauseRoot = new GameObject("Panel_Pause", typeof(RectTransform), typeof(Image));
             pauseRoot.transform.SetParent(canvasRoot, false);

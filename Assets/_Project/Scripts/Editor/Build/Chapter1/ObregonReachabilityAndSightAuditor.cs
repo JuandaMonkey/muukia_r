@@ -24,9 +24,12 @@ namespace MUUKIA.BuildTools
             {
                 new Vector3(-19.5f, 0.05f, -3.4f), // bajando del sedán
                 new Vector3(-12.0f, 0.08f, -4.4f), // banqueta sur oeste
+                new Vector3(-10.2f, 0.08f, 4.2f),  // cruce banqueta norte (al oeste de Patrol_Unit_1)
                 new Vector3(-6.0f, 0.08f, 4.2f),   // vista patrulla/perímetro (POI 3)
                 new Vector3(0.0f, 0.08f, 4.4f),    // frente cinta y marcadores (POI 1 & 2)
                 new Vector3(9.5f, 0.08f, 4.4f),    // esquina NE mirando calle y castillo (POI 5)
+                new Vector3(12.2f, 0.08f, 4.4f),   // banqueta NE al este de Patrol_Unit_2
+                new Vector3(12.2f, 0.08f, -3.8f),  // cruce al este de Patrol_Unit_2
                 new Vector3(10.8f, 0.08f, -3.8f),  // banqueta sur curiosos (POI 4)
                 new Vector3(9.2f, 0.08f, -3.9f),   // frente al Vecino
                 new Vector3(0.0f, 0.05f, -2.5f),   // calle regreso
@@ -41,9 +44,15 @@ namespace MUUKIA.BuildTools
                 Vector3 p2 = a + Vector3.up * (AdultHeight - AdultRadius);
                 Vector3 dir = b - a;
                 float dist = dir.magnitude;
-                if (dist > 0.02f && Physics.CapsuleCast(p1, p2, AdultRadius, dir.normalized, out RaycastHit hit, dist, ~0, QueryTriggerInteraction.Ignore))
+                if (dist > 0.02f)
                 {
-                    errors.Add($"CapsuleCast bloqueado wp[{i}]->wp[{i + 1}] por '{hit.collider.name}' en {hit.point:F2}.");
+                    RaycastHit[] hits = Physics.CapsuleCastAll(p1, p2, AdultRadius, dir.normalized, dist, ~0, QueryTriggerInteraction.Ignore);
+                    for (int h = 0; h < hits.Length; h++)
+                    {
+                        if (hits[h].collider == null || hits[h].collider.gameObject.name == "Player_Gustavo") continue;
+                        errors.Add($"CapsuleCast bloqueado wp[{i}]->wp[{i + 1}] por '{hits[h].collider.name}' en {hits[h].point:F2}.");
+                        break;
+                    }
                 }
             }
 

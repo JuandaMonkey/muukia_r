@@ -50,7 +50,7 @@ namespace MUUKIA
             }
             if (interaction != null) interaction.enabled = !locked;
 
-            if (characterController != null)
+            if (characterController != null && characterController.enabled && characterController.gameObject.activeInHierarchy)
             {
                 // Asegurar que no quede velocidad residual
                 characterController.SimpleMove(Vector3.zero);

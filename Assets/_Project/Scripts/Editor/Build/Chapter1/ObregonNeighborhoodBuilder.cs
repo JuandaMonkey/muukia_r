@@ -45,8 +45,8 @@ namespace MUUKIA.BuildTools
             // Casas de 1 piso flanqueando norte (Z=14) excluyendo lote del asesinato X=-9..+9 y dejando pasillo visual libre hacia castillo
             BuildHouse(root, "House_NW_2", new Vector3(-26f, 0f, 13f), mats.PlasterCream, mats.ConcreteBlock, mats, isNorth: true);
             BuildHouse(root, "House_NW_1", new Vector3(-15f, 0f, 13f), mats.ConcreteBlock, mats.BrickHouse, mats, isNorth: true);
-            BuildHouse(root, "House_NE_1", new Vector3(16f, 0f, 13f), mats.PlasterWarm, mats.BrickHouse, mats, isNorth: true);
-            BuildHouse(root, "House_NE_2", new Vector3(28f, 0f, 13f), mats.BrickHouse, mats.ConcreteBlock, mats, isNorth: true);
+            BuildHouse(root, "House_NE_1", new Vector3(18.5f, 0f, 13f), mats.PlasterWarm, mats.BrickHouse, mats, isNorth: true);
+            BuildHouse(root, "House_NE_2", new Vector3(30.0f, 0f, 13f), mats.BrickHouse, mats.ConcreteBlock, mats, isNorth: true);
 
             // Casas lado sur (Z=-13) + tiendita ficticia ("Abarrotes El Mezquite") y puesto cerrado
             BuildHouse(root, "House_SW_1", new Vector3(-27f, 0f, -13f), mats.BrickHouse, mats.PlasterCream, mats, isNorth: false);

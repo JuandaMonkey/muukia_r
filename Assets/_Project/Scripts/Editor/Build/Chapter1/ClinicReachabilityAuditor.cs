@@ -55,9 +55,15 @@ namespace MUUKIA.BuildTools
                 Vector3 p2 = a + Vector3.up * (AdultHeight - AdultRadius);
                 Vector3 dir = b - a;
                 float dist = dir.magnitude;
-                if (dist > 0.02f && Physics.CapsuleCast(p1, p2, AdultRadius, dir.normalized, out RaycastHit hit, dist, ~0, QueryTriggerInteraction.Ignore))
+                if (dist > 0.02f)
                 {
-                    errors.Add($"CapsuleCast bloqueado entre {a:F2} y {b:F2} por collider '{hit.collider.name}' (pos {hit.point:F2}).");
+                    RaycastHit[] hits = Physics.CapsuleCastAll(p1, p2, AdultRadius, dir.normalized, dist, ~0, QueryTriggerInteraction.Ignore);
+                    for (int h = 0; h < hits.Length; h++)
+                    {
+                        if (hits[h].collider == null || hits[h].collider.gameObject.name == "Player_Gustavo") continue;
+                        errors.Add($"CapsuleCast bloqueado entre {a:F2} y {b:F2} por collider '{hits[h].collider.name}' (pos {hits[h].point:F2}).");
+                        break;
+                    }
                 }
             }
 

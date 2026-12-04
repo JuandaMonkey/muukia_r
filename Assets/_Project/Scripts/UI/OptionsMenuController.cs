@@ -46,7 +46,7 @@ namespace MUUKIA
         [SerializeField] private Toggle subtitlesToggle;
         [SerializeField] private Toggle autoFocusDialogueToggle;
         [SerializeField] private Toggle reducedMotionToggle;
-        [SerializeField] private Toggle reduceCameraEffectsToggle;
+        [SerializeField] private Toggle reduceCameraEffectsToggle = null;
 
         [Header("Idioma (ES / EN)")]
         [SerializeField] private Button languageButton;

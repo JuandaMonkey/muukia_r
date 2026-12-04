@@ -1,18 +1,18 @@
 # MUUKIA — Auditoría Blockout Prólogo (Fase 2)
 
-- **Fecha:** `2026-12-03 17:49:28`
+- **Fecha:** `2026-12-03 18:40:21`
 - **Estado:** PASS (0 hallazgos)
 
 - PR01_Casa: Gustavo es solo primera persona; CharacterController=1.48 m, ojos=1.36 m (sin renderer corporal en el builder).
 - PR01_Casa · Mamá: esperada=1.64 m, bounds Renderer=1.671 m, base vs pivote=0.000 m.
-- PR01_Casa · Mamá: coronilla=1.990 m, línea de ojos de Gustavo=1.710 m.
+- PR01_Casa · Mamá: coronilla=1.998 m, línea de ojos de Gustavo=1.710 m.
 - PR01_Casa · Sofi interior: esperada=1.32 m, bounds Renderer=1.345 m, base vs pivote=0.000 m.
 - PR01_Casa · Sofi parada: esperada=1.32 m, bounds Renderer=1.345 m, base vs pivote=0.000 m.
 - PR01_Casa · Kike: esperada=1.52 m, bounds Renderer=1.549 m, base vs pivote=0.000 m.
 - PR01_Casa · Carlitos: esperada=1.44 m, bounds Renderer=1.467 m, base vs pivote=0.000 m.
 - PR01_Casa · Alexito: esperada=1.38 m, bounds Renderer=1.406 m, base vs pivote=0.000 m.
-- PR01_Casa · Juanda: esperada=1.50 m, bounds Renderer=1.532 m, base vs pivote=0.000 m.
-- PR01_Casa · Conductor sentado: esperada=1.75 m, bounds Renderer=1.380 m (postura sentada), base vs pivote=-0.030 m.
+- PR01_Casa · Juanda: esperada=1.50 m, bounds Renderer=1.530 m, base vs pivote=0.000 m.
+- PR01_Casa · Conductor sentado: esperada=1.75 m, bounds Renderer=1.377 m (postura sentada), base vs pivote=-0.029 m.
 - PR01_Casa: puerta salida inicia cerrada (yaw=0.0°) y abre hacia afuera (openAngle=95.0°).
 - PR01_Casa: puerta bus alineada al casco (hull Z=-8.60, trigger Z=-8.35).
 - PR01_Casa: Door_Exterior_Blocker OK (startsLocked=True, debugUnlock=False, colliderEnabled=True); se prueba la ruta con el bloqueador temporalmente retirado como estado posterior al desbloqueo.

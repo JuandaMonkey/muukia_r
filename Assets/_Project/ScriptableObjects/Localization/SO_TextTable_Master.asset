@@ -380,7 +380,7 @@ MonoBehaviour:
     es: '[E] Continuar'
     en: 
   - key: ch01.s2.location
-    es: "Cl\xEDnica Psiqui\xE1trica \xB7 Hermosillo \u2014 Ma\xF1ana"
+    es: "EXT. CL\xCDNICA PSIQUI\xC1TRICA \u2014 HERMOSILLO \u2014 MA\xD1ANA"
     en: 
   - key: speaker.ramirez
     es: "RAM\xCDREZ"
@@ -389,16 +389,46 @@ MonoBehaviour:
     es: "Llegando a Obreg\xF3n te vas directamente a Fernando Montes de Oca. Hay un asesinato. Necesito el reportaje hoy."
     en: 
   - key: obj.ch01.s2.mom.title
-    es: "Acompa\xF1ar a mam\xE1"
+    es: "Acompa\xF1a a Mam\xE1 hasta la entrada"
     en: 
   - key: obj.ch01.s2.mom.desc
-    es: "Camina con tu madre hasta la entrada de la cl\xEDnica psiqui\xE1trica."
+    es: "Acompa\xF1a a Mam\xE1 hasta la entrada"
+    en: 
+  - key: obj.ch01.s2.wait.title
+    es: Espera a que entre
+    en: 
+  - key: obj.ch01.s2.wait.desc
+    es: Espera a que entre
+    en: 
+  - key: obj.ch01.s2.phone.title
+    es: "Revisa tu tel\xE9fono"
+    en: 
+  - key: obj.ch01.s2.phone.desc
+    es: "Revisa tu tel\xE9fono"
+    en: 
+  - key: obj.ch01.s2.return.title
+    es: Vuelve al auto
+    en: 
+  - key: obj.ch01.s2.return.desc
+    es: Vuelve al auto
     en: 
   - key: obj.ch01.s2.car.title
-    es: "Partir a Ciudad Obreg\xF3n"
+    es: "Enciende el autom\xF3vil"
     en: 
   - key: obj.ch01.s2.car.desc
-    es: "Regresa al sed\xE1n y enciende el autom\xF3vil."
+    es: "Enciende el autom\xF3vil"
+    en: 
+  - key: ui.prompt.clinic_enter_car
+    es: '[E] Entrar'
+    en: 
+  - key: ui.prompt.check_phone
+    es: "[E] Revisar tel\xE9fono"
+    en: 
+  - key: ui.prompt.check_phone_hint
+    es: "[E] Revisar tel\xE9fono"
+    en: 
+  - key: ch01.s2.door_plaque
+    es: Acceso con cita
     en: 
   - key: ch01.s5.statue_state
     es: 'Estatua ceremonial repuesta sobre el pedestal tras el accidente [PROVISIONAL]'
@@ -416,16 +446,16 @@ MonoBehaviour:
     es: "Registra con la videoc\xE1mara los elementos visibles del lugar."
     en: 
   - key: ch01.s4.location
-    es: "Fernando Montes de Oca \xB7 Ciudad Obreg\xF3n"
+    es: "EXT. CIUDAD OBREG\xD3N \u2014 TARDE"
     en: 
   - key: ch01.s4.victim.pending
-    es: "V\xEDctima: [PENDIENTE DE GUION]"
+    es: Sin cuerpo en escena
     en: 
   - key: dlg.ch01.s4.neighbor.pending
-    es: '[PENDIENTE DE GUION]'
+    es: "[PROVISIONAL \u2014 validar con el autor]"
     en: 
   - key: speaker.ch01.s4.neighbor.pending
-    es: 'VECINO [PENDIENTE DE GUION]'
+    es: VECINO
     en: 
   - key: ui.prompt.continue_scene
     es: 'Continuar [E]'

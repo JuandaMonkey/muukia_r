@@ -185,6 +185,9 @@ namespace MUUKIA.BuildTools
             BuildReflect.SetObj(dmg, "speakerTextTMP", spkTmp); BuildReflect.SetObj(dmg, "contentTextTMP", txtTmp);
             BuildReflect.SetObj(dmg, "dialogueAudioSource", dlgSrc); BuildReflect.SetObj(dmg, "defaultTypewriterBlip", audio.UiTypewriterBlip);
 
+            Sprite frameSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Textures/UI/TEX_UI_RoundedFrame.png");
+            CH01ClinicSceneBuilder.BuildPauseOverlay(hudCanvas.transform, bodyFont, frameSprite, audio.UiSelect);
+
             // Reporter camcorder bridge
             var repSrc = player.AddComponent<AudioSource>(); repSrc.playOnAwake = false; repSrc.spatialBlend = 0f;
             BuildReflect.SetEnum(BuildReflect.AddComp(player, "MUUKIA.AudioChannel"), "channel", 1);

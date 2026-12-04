@@ -30,3 +30,7 @@
 - **Sedán interior/exterior:** `ClinicVehicleBuilder` usa mallas biseladas procedurales con tablero/volante/retrovisor/clúster sin marcas reales; sustituible por sedán CC0 2000–2010 con puertas animables e interior detallable (< 15k tris).
 - **Follaje ornamental y fauna:** naranjos agrios, bugambilias, nopales, palomas y gata de barda usan primitivas estilizadas con LOD; sustituibles por vegetación desértica CC0 y aves animadas con alfa cutout.
 - **Audio de clínica y cabina:** pasos por material (asfalto, concreto, grava), chicharras de mañana sonorense, vibración sobre tela y encendido/ralentí del sedán sintetizados por código; sustituibles por grabaciones de campo limpias.
+
+## Sustitución futura específica de `CH01_04_Obregon`
+- **Barrio, castillo y vehículos policiales/prensa:** ladrillo/cantera del castillo (20 m), casas de 1 piso, patrullas genéricas sin emblemas, camioneta de prensa y perro/árboles usan geometría procedural biselada y LOD; sustituibles por kits arquitectónicos mexicanos y patrullas genéricas CC0.
+- **Audio de Obregón y tenábaris:** pulsos posicionales *"shk… shk… shk…"*, radio policial distante, murmullo de barrio y zumbido analógico de cámara sintetizados por código; sustituibles por grabación limpia respetuosa de tenábaris reales y ambiente vespertino de Sonora.
