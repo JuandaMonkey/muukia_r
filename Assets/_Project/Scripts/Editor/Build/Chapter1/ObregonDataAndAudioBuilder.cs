@@ -74,6 +74,9 @@ namespace MUUKIA.BuildTools
                 ("dlg.ch01.s4.nb.3", "Si mal no recuerdo, también hizo las criptas de Obregón, por las Granjas Micas."),
                 ("diary.obregon.maderos.title", "Castillo y criptas en Obregón"),
                 ("diary.obregon.maderos.body", "Miguel Maderos — doctor del Seguro — castillo y criptas — Granjas Micas"),
+                ("clue.ch01.s4.press_note.title", "Parte preliminar — C. Obregón"),
+                ("clue.ch01.s4.press_note.loc", "CH01_04 · Perímetro policial"),
+                ("clue.ch01.s4.press_note.body", "Perímetro acordonado en lote oeste. Vecinos reportan una silueta y sonido de tenábaris rumbo al castillo; cuerpo ya retirado."),
                 ("ui.prompt.obregon_talk_neighbor", "[E] Hablar con el vecino"),
                 ("ui.prompt.obregon_enter_car", "[E] Entrar"),
                 ("ui.cam.evidence_saved", "Grabado")
@@ -101,6 +104,17 @@ namespace MUUKIA.BuildTools
             dlg.steps.Add(new DialogueStep { stepType = DialogueStepType.Line, speakerKey = "speaker.gustavo", textKey = "dlg.ch01.s4.nb.1", fallbackSpeaker = "GUSTAVO", fallbackText = q1, autoAdvance = false });
             dlg.steps.Add(new DialogueStep { stepType = DialogueStepType.Line, speakerKey = "speaker.obregon.neighbor", textKey = "dlg.ch01.s4.nb.2", fallbackSpeaker = "VECINO", fallbackText = q2, autoAdvance = false });
             dlg.steps.Add(new DialogueStep { stepType = DialogueStepType.Line, speakerKey = "speaker.obregon.neighbor", textKey = "dlg.ch01.s4.nb.3", fallbackSpeaker = "VECINO", fallbackText = q3, autoAdvance = false });
+            var pressClue = BuildReflect.LoadOrCreateSO(DataDir + "/SO_Clue_CH01_04_PressNote.asset", "MUUKIA.ClueDefinitionSO");
+            BuildReflect.SetStr(pressClue, "clueId", "ch01_04_press_note");
+            BuildReflect.SetEnum(pressClue, "clueType", 4);
+            BuildReflect.SetBool(pressClue, "countsTowardCompletion", false);
+            BuildReflect.SetObj(pressClue, "textTable", masterTable);
+            BuildReflect.SetStr(pressClue, "titleKey", "clue.ch01.s4.press_note.title");
+            BuildReflect.SetStr(pressClue, "dateOrLocationKey", "clue.ch01.s4.press_note.loc");
+            BuildReflect.SetStr(pressClue, "contentKey", "clue.ch01.s4.press_note.body");
+            BuildReflect.SetStr(pressClue, "promptKey", "ui.clue.examine");
+            EditorUtility.SetDirty(pressClue);
+
             EditorUtility.SetDirty(dlg);
 
             var diary = BuildReflect.LoadOrCreateSO(DataDir + "/SO_Diary_Obregon_Maderos.asset", "MUUKIA.DiaryEntrySO") as DiaryEntrySO;

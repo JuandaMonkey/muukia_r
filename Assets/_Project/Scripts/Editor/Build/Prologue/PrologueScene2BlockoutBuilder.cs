@@ -27,7 +27,7 @@ namespace MUUKIA.BuildTools
             var actions = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/_Project/Settings/Input/InputSystem_Actions.inputactions");
             UIBuilderUtil.EnsureInputSystemEventSystem(actions);
 
-            PrologueBlockoutUtil.SetupPrologueLighting(34f, -70f, 0.0018f, new Color(0.28f, 0.24f, 0.20f));
+            PrologueBlockoutUtil.SetupPrologueLighting(28f, -70f, 0.0065f, new Color(0.14f, 0.13f, 0.16f));
 
             var env = new GameObject("[PR02] Blockout_CarreteraYAutobus").transform;
             BuildHighway(env, pal, -40f, 380f);

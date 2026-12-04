@@ -55,6 +55,16 @@ namespace MUUKIA.BuildTools
                 ObregonMeshAndMaterialKit.SpawnBox(crimeRoot, $"CrimeCone_{m}", "MESH_Obr_Cone", new Vector3(-4.0f + m * 2.6f, 0.25f, 5.1f), Vector3.zero, new Vector3(0.28f, 0.50f, 0.28f), 0.02f, 1f, mats.ConeOrange);
             }
             ObregonMeshAndMaterialKit.SpawnBox(crimeRoot, "Forensic_Case", "MESH_Obr_Case", new Vector3(-2.6f, 0.20f, 7.2f), new Vector3(0f, 22f, 0f), new Vector3(0.52f, 0.18f, 0.38f), 0.02f, 1f, mats.CastleDarkTrim, true, false);
+            var pressNoteGo = ObregonMeshAndMaterialKit.SpawnBox(crimeRoot, "INT_Obregon_PressNote", "MESH_Obr_PNote", new Vector3(-2.6f, 0.31f, 7.2f), new Vector3(0f, 22f, 0f), new Vector3(0.24f, 0.015f, 0.32f), 0.002f, 1f, mats.TapeHazard, true, false);
+            pressNoteGo.AddComponent<InteractableOutline>();
+            var pressClueComp = pressNoteGo.AddComponent<ClueInteractable>();
+            var pressClueSo = UnityEditor.AssetDatabase.LoadAssetAtPath<ClueDefinitionSO>(ObregonDataAndAudioBuilder.DataDir + "/SO_Clue_CH01_04_PressNote.asset");
+            if (pressClueSo != null)
+            {
+                BuildReflect.SetObj(pressClueComp, "clueDefinition", pressClueSo);
+                BuildReflect.SetBool(pressClueComp, "interactOnce", false);
+                BuildReflect.SetBool(pressClueComp, "openInDocumentViewer", true);
+            }
 
             // 2 patrullas genéricas sin emblemas + 1 camioneta de prensa genérica
             SpawnGenericPatrol(crimeRoot, "Patrol_Unit_1", new Vector3(-6.2f, 0.02f, 1.7f), 84f, mats);

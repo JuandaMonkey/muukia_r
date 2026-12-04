@@ -466,18 +466,34 @@ namespace MUUKIA.BuildTools
         public static void BuildYaquiDancerSilhouette(Transform root, float totalH, Material bodyMat, Material eyeMat, bool glowingEyes, bool isStatic = false)
         {
             float s = totalH / 2.20f;
-            CreateCylinder(root, "Leg_L", new Vector3(-0.18f * s, 0.45f * s, 0f), Vector3.zero, new Vector3(0.16f * s, 0.45f * s, 0.16f * s), bodyMat, false, isStatic);
-            CreateCylinder(root, "Leg_R", new Vector3(0.18f * s, 0.45f * s, 0f), Vector3.zero, new Vector3(0.16f * s, 0.45f * s, 0.16f * s), bodyMat, false, isStatic);
-            CreateBox(root, "Torso", new Vector3(0f, 1.22f * s, 0f), new Vector3(0.54f * s, 0.68f * s, 0.32f * s), bodyMat, false, isStatic);
-            CreateBox(root, "Arm_L", new Vector3(-0.40f * s, 1.24f * s, 0.08f * s), new Vector3(0.14f * s, 0.56f * s, 0.14f * s), bodyMat, false, isStatic);
-            CreateBox(root, "Arm_R", new Vector3(0.40f * s, 1.32f * s, 0.12f * s), new Vector3(0.14f * s, 0.58f * s, 0.14f * s), bodyMat, false, isStatic);
-            CreateBox(root, "Head_Venado", new Vector3(0f, 1.76f * s, 0f), new Vector3(0.28f * s, 0.32f * s, 0.30f * s), bodyMat, false, isStatic);
-            CreateBox(root, "Antler_L", new Vector3(-0.26f * s, 2.04f * s, 0f), new Vector3(0.06f * s, 0.42f * s, 0.06f * s), bodyMat, false, isStatic).transform.localEulerAngles = new Vector3(0f, 0f, 24f);
-            CreateBox(root, "Antler_R", new Vector3(0.26f * s, 2.04f * s, 0f), new Vector3(0.06f * s, 0.42f * s, 0.06f * s), bodyMat, false, isStatic).transform.localEulerAngles = new Vector3(0f, 0f, -24f);
+            CreateCylinder(root, "Leg_L", new Vector3(-0.17f * s, 0.50f * s, 0f), Vector3.zero, new Vector3(0.13f * s, 0.50f * s, 0.13f * s), bodyMat, false, isStatic);
+            CreateCylinder(root, "Leg_R", new Vector3(0.17f * s, 0.50f * s, 0f), Vector3.zero, new Vector3(0.13f * s, 0.50f * s, 0.13f * s), bodyMat, false, isStatic);
+            var torso = CreateBox(root, "Torso", new Vector3(0f, 1.32f * s, 0.04f * s), new Vector3(0.46f * s, 0.72f * s, 0.26f * s), bodyMat, false, isStatic);
+            torso.transform.localEulerAngles = new Vector3(8f, 0f, 0f);
+            var armL = CreateBox(root, "Arm_L", new Vector3(-0.38f * s, 1.24f * s, 0.16f * s), new Vector3(0.10f * s, 0.72f * s, 0.10f * s), bodyMat, false, isStatic);
+            armL.transform.localEulerAngles = new Vector3(18f, 0f, 10f);
+            var armR = CreateBox(root, "Arm_R", new Vector3(0.38f * s, 1.28f * s, 0.18f * s), new Vector3(0.10f * s, 0.74f * s, 0.10f * s), bodyMat, false, isStatic);
+            armR.transform.localEulerAngles = new Vector3(22f, 0f, -10f);
+            var head = CreateBox(root, "Head_Venado", new Vector3(0f, 1.84f * s, 0.10f * s), new Vector3(0.24f * s, 0.30f * s, 0.32f * s), bodyMat, false, isStatic);
+            head.transform.localEulerAngles = new Vector3(12f, 0f, 0f);
+            CreateBox(root, "Snout_Venado", new Vector3(0f, 1.78f * s, 0.28f * s), new Vector3(0.12f * s, 0.11f * s, 0.22f * s), bodyMat, false, isStatic).transform.localEulerAngles = new Vector3(16f, 0f, 0f);
+            CreateBox(root, "Antler_L", new Vector3(-0.24f * s, 2.18f * s, 0.04f * s), new Vector3(0.045f * s, 0.56f * s, 0.045f * s), bodyMat, false, isStatic).transform.localEulerAngles = new Vector3(-8f, 0f, 26f);
+            CreateBox(root, "Antler_R", new Vector3(0.24f * s, 2.18f * s, 0.04f * s), new Vector3(0.045f * s, 0.56f * s, 0.045f * s), bodyMat, false, isStatic).transform.localEulerAngles = new Vector3(-8f, 0f, -26f);
+            CreateBox(root, "Antler_TineL", new Vector3(-0.34f * s, 2.34f * s, 0.14f * s), new Vector3(0.03f * s, 0.28f * s, 0.03f * s), bodyMat, false, isStatic).transform.localEulerAngles = new Vector3(28f, 0f, 38f);
+            CreateBox(root, "Antler_TineR", new Vector3(0.34f * s, 2.34f * s, 0.14f * s), new Vector3(0.03f * s, 0.28f * s, 0.03f * s), bodyMat, false, isStatic).transform.localEulerAngles = new Vector3(28f, 0f, -38f);
             if (glowingEyes)
             {
-                CreateBox(root, "Eye_L", new Vector3(-0.07f * s, 1.78f * s, 0.155f * s), new Vector3(0.05f * s, 0.04f * s, 0.04f * s), eyeMat, false, isStatic);
-                CreateBox(root, "Eye_R", new Vector3(0.07f * s, 1.78f * s, 0.155f * s), new Vector3(0.05f * s, 0.04f * s, 0.04f * s), eyeMat, false, isStatic);
+                CreateBox(root, "Eye_L", new Vector3(-0.065f * s, 1.85f * s, 0.25f * s), new Vector3(0.062f * s, 0.042f * s, 0.045f * s), eyeMat, false, isStatic);
+                CreateBox(root, "Eye_R", new Vector3(0.065f * s, 1.85f * s, 0.25f * s), new Vector3(0.062f * s, 0.042f * s, 0.045f * s), eyeMat, false, isStatic);
+                var eyeLightGo = new GameObject("Dancer_EyeRimLight");
+                eyeLightGo.transform.SetParent(root, false);
+                eyeLightGo.transform.localPosition = new Vector3(0f, 1.85f * s, 0.36f * s);
+                var pl = eyeLightGo.AddComponent<Light>();
+                pl.type = LightType.Point;
+                pl.color = new Color(1f, 0.10f, 0.08f);
+                pl.intensity = 2.6f;
+                pl.range = 4.4f;
+                pl.shadows = LightShadows.None;
             }
         }
 

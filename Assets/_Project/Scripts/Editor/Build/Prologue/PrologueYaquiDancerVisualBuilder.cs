@@ -54,17 +54,29 @@ namespace MUUKIA.BuildTools
             Transform prev = dancerRoot.Find("Visual_YaquiLiving");
             if (prev != null) Object.DestroyImmediate(prev.gameObject);
 
-            float s = totalHeight / 2.20f;
+            float s = (totalHeight / 2.20f) * 1.08f;
             Transform eyeL = dancerRoot.Find("Eye_L");
             Transform eyeR = dancerRoot.Find("Eye_R");
-            ConfigureEye(eyeL, new Vector3(-0.046f * s, 1.76f * s, 0.122f * s), s, mats.DancerRedEyesEmissive);
-            ConfigureEye(eyeR, new Vector3(0.046f * s, 1.76f * s, 0.122f * s), s, mats.DancerRedEyesEmissive);
+            ConfigureEye(eyeL, new Vector3(-0.048f * s, 1.76f * s, 0.24f * s), s, mats.DancerRedEyesEmissive);
+            ConfigureEye(eyeR, new Vector3(0.048f * s, 1.76f * s, 0.24f * s), s, mats.DancerRedEyesEmissive);
 
             var vis = new GameObject("Visual_YaquiLiving").transform;
             vis.SetParent(dancerRoot, false);
+            vis.localRotation = Quaternion.Euler(7f, 0f, 0f);
             vis.gameObject.isStatic = false;
 
             BuildCommonDancerGeometry(vis, s, skin, cloth, sash, wood, antlerMat);
+
+            var eyeRim = new GameObject("Dancer_EyeRimLight");
+            eyeRim.transform.SetParent(vis, false);
+            eyeRim.transform.localPosition = new Vector3(0f, 1.78f * s, 0.34f * s);
+            var pl = eyeRim.AddComponent<Light>();
+            pl.type = LightType.Point;
+            pl.color = new Color(1f, 0.08f, 0.06f);
+            pl.intensity = 2.4f;
+            pl.range = 4.2f;
+            pl.shadows = LightShadows.None;
+
             PrologueArtPassUtil.SetStaticRecursive(dancerRoot.gameObject, false);
         }
 
