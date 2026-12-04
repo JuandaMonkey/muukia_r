@@ -31,7 +31,7 @@
 | CH01 | `CH01_03_Road` | Cinemática/jugable | Viaje desde Hermosillo hacia Ciudad Obregón. | **Pendiente de guion** |
 | CH01 | `CH01_04_Obregon` | Jugable | Reportaje del asesinato, castillo y conversación con el vecino. | **Pendiente de guion** |
 | CH01 | `CH01_05_Crash` | Cinemática/jugable | Regreso al lugar del accidente y caída de la estatua. | **Pendiente de guion** |
-| CH01 | `CH01_06_Pursuit` | Jugable | Gustavo persigue al danzante. | **Pendiente de guion** |
+| CH01 | `CH01_06_Pursuit` | Jugable | Laberinto subterráneo siguiendo al danzante entre voces de sus amigos y Sofi. | Literal en §4 |
 | CH01 | `CH01_07_Crypts` | Jugable | Exploración de las criptas y descubrimiento de la entrada subterránea. | **Pendiente de guion** |
 | CH01 | `CH01_End` | Cierre | Voz de Sofi, pantalla negra, tenábaris, créditos del capítulo. | **Pendiente de guion** |
 
@@ -136,7 +136,73 @@ CORTE.
 
 ---
 
-## 5. CAPÍTULO 1 — Escenas sin guion literal (`CH01_03_Road` a `CH01_End`)
+### ESCENA — EL LABERINTO SUBTERRÁNEO (`CH01_06_Pursuit`)
+
+Objetivo: Seguir al danzante a través de un laberinto subterráneo.
+
+Gustavo entra en los pasillos siguiendo la silueta del danzante. El lugar parece una construcción abandonada, con corredores estrechos y caminos que parecen repetirse.
+
+Mientras avanza, comienza a escuchar las voces de sus amigos.
+
+KIKE (V.O.): ¡Gustavo! ¡Apúrate, güey!
+
+CARLITOS (V.O.): ¡Nos van a dejar!
+
+Gustavo se detiene.
+
+GUSTAVO: ¿Qué…? No puede ser.
+
+Continúa caminando. Las voces empiezan a escucharse desde diferentes pasillos.
+
+ALEXITO (V.O.): ¡Por acá, Gus!
+
+JUANDA (V.O.): ¡JAJAJA! ¡Te gané!
+
+GUSTAVO (PENSAMIENTO): Son ellos… ¿por qué estoy escuchándolos?
+
+De pronto, escucha una voz familiar.
+
+SOFI (V.O.): Gus…
+
+Gustavo se queda inmóvil.
+
+GUSTAVO: ¿Sofi?
+
+SOFI (V.O.): ¿Dónde estás?
+
+El jugador debe seguir las voces y atravesar el laberinto. Algunos pasillos cambian de posición y ciertas voces conducen a caminos sin salida.
+
+Conforme avanza, las voces alegres comienzan a transformarse.
+
+SOFI (V.O.): Me dijiste que me ibas a cuidar…
+
+GUSTAVO: ¡Yo te busqué!
+
+Al fondo aparece nuevamente el danzante, inmóvil, con los ojos rojos.
+
+Se escucha el sonido de los tenábaris.
+
+SHK… SHK… SHK…
+
+Las luces se apagan.
+
+Cuando vuelven a encenderse, el danzante ha desaparecido. Al fondo hay una puerta metálica entreabierta.
+
+Gustavo se acerca.
+
+GUSTAVO (PENSAMIENTO): Tengo que salir de aquí…
+
+Desde el otro lado escucha a Sofi.
+
+SOFI (V.O.): Gus… por aquí.
+
+Gustavo abre la puerta.
+
+TRANSICIÓN A `CH01_07_Crypts`.
+
+---
+
+## 5. CAPÍTULO 1 — Escenas restantes sin guion literal (`CH01_03_Road`, `CH01_04_Obregon`, `CH01_05_Crash`, `CH01_07_Crypts`, `CH01_End`)
 
 Solo existen las descripciones de la §2 y el cierre de la §1. **No inventar diálogos, personajes, nombres ni giros de trama** para estas escenas. Hasta que el autor entregue el guion: construir estructura, flujo, objetivos genéricos y blockout; marcar todo texto o diálogo pendiente con `[PENDIENTE DE GUION]`.
 

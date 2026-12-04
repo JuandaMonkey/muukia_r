@@ -141,7 +141,7 @@ namespace MUUKIA.BuildTools
             return b;
         }
 
-        private static AudioClip EnsureClip(string path, float dur, bool loop, int seed, bool force, Func<float, System.Random, float> sampler)
+        public static AudioClip EnsureClip(string path, float dur, bool loop, int seed, bool force, Func<float, System.Random, float> sampler)
         {
             if (force || !File.Exists(path))
             {
@@ -180,7 +180,7 @@ namespace MUUKIA.BuildTools
 
         private static float SampleMurmur(float t, System.Random r) => ((float)r.NextDouble() * 2f - 1f) * 0.025f * (0.6f + 0.4f * Mathf.Sin(t * 1.1f));
 
-        private static float SampleTenabarisThreePulses(float t, System.Random r)
+        public static float SampleTenabarisThreePulses(float t, System.Random r)
         {
             // "Shk... shk... shk..." — tres pulsos orgánicos separados ~0.8 s
             float sum = 0f;
@@ -213,7 +213,7 @@ namespace MUUKIA.BuildTools
             return thump1 + thump2;
         }
 
-        private static float SampleStep(float t, System.Random r, float hz, float dec, float g) =>
+        public static float SampleStep(float t, System.Random r, float hz, float dec, float g) =>
             (Mathf.Sin(t * 2f * Mathf.PI * hz) * g + ((float)r.NextDouble() * 2f - 1f) * g * 0.5f) * Mathf.Exp(-t / dec);
 
         private static float SampleGravel(float t, System.Random r) => ((float)r.NextDouble() * 2f - 1f) * Mathf.Exp(-t * 22f) * 0.24f;

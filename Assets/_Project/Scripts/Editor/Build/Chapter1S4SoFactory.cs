@@ -18,6 +18,7 @@ namespace MUUKIA.BuildTools
             public ChaseProfileSO ChaseProfile;
             public CryptsLightingProfileSO CryptsLighting;
             public DialogueSequenceSO SofiVoice;
+            public PursuitVoiceCueSO PursuitNarrative;
         }
 
         public static SoSet BuildAll(TextTableSO table)
@@ -50,10 +51,12 @@ namespace MUUKIA.BuildTools
             EditorUtility.SetDirty(voice);
             var statue = AssetDatabase.LoadAssetAtPath<StatuePresentStateSO>("Assets/_Project/ScriptableObjects/Narrative/SO_StatuePresentState.asset");
             if (statue != null) statue.Configure(StatuePresentMode.RestoredNewStatue, true, "ch01.s5.statue_state");
+            var pursuitNarrative = PursuitDataAndAudioBuilder.BuildData(table);
             EditorUtility.SetDirty(chaseProfile); EditorUtility.SetDirty(cryptProfile); EditorUtility.SetDirty(statue);
             AssetDatabase.SaveAssets();
             return new SoSet { CrashObjective = crash, PursuitObjective = chase, CryptsObjective = crypts,
-                ChaseProfile = chaseProfile, CryptsLighting = cryptProfile, SofiVoice = voice };
+                ChaseProfile = chaseProfile, CryptsLighting = cryptProfile, SofiVoice = voice,
+                PursuitNarrative = pursuitNarrative };
         }
 
         private static ObjectiveDefinitionSO Objective(string path, string id, string title, string description, TextTableSO table)
