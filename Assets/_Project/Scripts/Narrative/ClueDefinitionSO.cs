@@ -40,6 +40,8 @@ namespace MUUKIA
         [SerializeField] private ObjectiveDefinitionSO objectiveToComplete;
 
         public string ClueId => clueId;
+        public string TitleKey => titleKey;
+        public string ContentKey => contentKey;
         public ClueType Type => clueType;
         public bool CountsTowardCompletion => countsTowardCompletion;
         public TextTableSO TextTable => textTable;

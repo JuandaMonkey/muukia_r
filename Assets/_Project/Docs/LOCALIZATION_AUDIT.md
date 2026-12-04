@@ -1,0 +1,81 @@
+# MUUKIA — Auditoría de Localización (`LOCALIZATION_AUDIT.md`)
+
+- **Tabla maestra:** `Assets/_Project/ScriptableObjects/Localization/SO_TextTable_Master.asset` (345 entradas)
+- **Bootstrap garantizado en Resources:** OK (`SO_LocalizationBootstrap.asset`)
+- **Claves faltantes en ES:** 0
+- **Diferencias de formato (normalizadas):** 0
+- **Entradas huérfanas de SO:** 72
+
+## Entradas huérfanas
+- `clue.calendar.date`
+- `clue.photo.date`
+- `clue.watch.date`
+- `clue.rx.date`
+- `clue.stamp.date`
+- `clue.card.date`
+- `clue.todo.date`
+- `clue.press.date`
+- `clue.receipt.date`
+- `clue.notes.date`
+- `montage.beat1.caption`
+- `montage.beat2.caption`
+- `montage.beat3.missing`
+- `montage.beat3.mother`
+- `montage.beat3.grows`
+- `montage.beat3.guilt`
+- `montage.beat3.grows_guilt`
+- `montage.beat3.chapter`
+- `montage.prompt.continue`
+- `pr.prompt.take_mirror`
+- `pr.prompt.talk_mom`
+- `pr.prompt.give_mirror_sofi`
+- `pr.prompt.farewell_mom`
+- `pr.prompt.push_luggage`
+- `pr.s1.blocked_bus`
+- `pr.s3.hint_crawl`
+- `pr.s2.ambient_laugh`
+- `pr.s2.ambient_gasstation`
+- `pr.s3.wake_sofi`
+- `pr01.note.prompt`
+- `pr01.note.pr01_mom_list.title`
+- `pr01.note.pr01_mom_list.location`
+- `pr01.note.pr01_mom_list.body`
+- `pr01.note.pr01_trip_form.title`
+- `pr01.note.pr01_trip_form.location`
+- `pr01.note.pr01_trip_form.body`
+- `pr01.note.pr01_sofi_drawing.title`
+- `pr01.note.pr01_sofi_drawing.location`
+- `pr01.note.pr01_sofi_drawing.body`
+- `pr01.note.pr01_father_letter.title`
+- `pr01.note.pr01_father_letter.location`
+- `pr01.note.pr01_father_letter.body`
+- `pr01.note.pr01_mom_lunch.title`
+- `pr01.note.pr01_mom_lunch.location`
+- `pr01.note.pr01_mom_lunch.body`
+- `pr01.note.pr01_trip_calendar.title`
+- `pr01.note.pr01_trip_calendar.location`
+- `pr01.note.pr01_trip_calendar.body`
+- `pr01.note.pr01_bus_flyer.title`
+- `pr01.note.pr01_bus_flyer.location`
+- `pr01.note.pr01_bus_flyer.body`
+- `pr01.note.pr01_mirror_note.title`
+- `pr01.note.pr01_mirror_note.location`
+- `pr01.note.pr01_mirror_note.body`
+- `clue.ch01.s1.calendar.title`
+- `clue.ch01.s1.calendar.loc`
+- `clue.ch01.s1.calendar.body`
+- `clue.ch01.s1.prescription.title`
+- `clue.ch01.s1.prescription.loc`
+- `clue.ch01.s1.prescription.body`
+- `clue.ch01.s1.family_photo.title`
+- `clue.ch01.s1.family_photo.loc`
+- `clue.ch01.s1.family_photo.body`
+- `clue.ch01.s1.father_watch.title`
+- `clue.ch01.s1.father_watch.loc`
+- `clue.ch01.s1.father_watch.body`
+- `clue.ch01.s1.reporter_notebook.title`
+- `clue.ch01.s1.reporter_notebook.loc`
+- `clue.ch01.s1.reporter_notebook.body`
+- `clue.ch01.s1.religious_stamp.title`
+- `clue.ch01.s1.religious_stamp.loc`
+- `clue.ch01.s1.religious_stamp.body`

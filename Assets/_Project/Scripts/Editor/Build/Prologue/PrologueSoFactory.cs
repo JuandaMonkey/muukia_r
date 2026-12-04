@@ -49,6 +49,7 @@ namespace MUUKIA.BuildTools
             var objMom = MakeObjective("SO_Objective_PR01_Mom.asset", "pr_obj_mom", "pr.obj.mom.title", "pr.obj.mom.desc", objSofi, table);
             var objMirror = MakeObjective("SO_Objective_PR01_Mirror.asset", "pr_obj_mirror", "pr.obj.mirror.title", "pr.obj.mirror.desc", objMom, table);
 
+            PrologueNotesFactory.BuildAll(table);
             AssetDatabase.SaveAssets();
 
             return new PrologueSoLibrary

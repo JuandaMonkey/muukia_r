@@ -16,129 +16,284 @@ MonoBehaviour:
   - key: ui.objective.header
     es: OBJETIVO
     en: 
+    isProvisional: 0
   - key: ui.prompt.drop
     es: Soltar
     en: 
+    isProvisional: 0
   - key: ui.prompt.pickup
     es: Recoger
     en: 
+    isProvisional: 0
   - key: ui.prompt.interact
     es: Interactuar
     en: 
+    isProvisional: 0
   - key: ui.prompt.door_open
     es: Abrir puerta
     en: 
+    isProvisional: 0
   - key: ui.prompt.door_close
     es: Cerrar puerta
     en: 
+    isProvisional: 0
   - key: ui.prompt.door_locked
     es: "Desp\xEDdete primero"
     en: 
+    isProvisional: 0
   - key: pr.prompt.take_mirror
     es: Tomar espejo de mochila
     en: 
+    isProvisional: 0
   - key: pr.prompt.talk_mom
     es: "Hablar con mam\xE1"
     en: 
+    isProvisional: 0
   - key: pr.prompt.give_mirror_sofi
     es: Hablar con Sofi
     en: 
+    isProvisional: 0
   - key: pr.prompt.farewell_mom
     es: "Despedirse de mam\xE1"
     en: 
+    isProvisional: 0
   - key: pr.prompt.push_luggage
     es: Apartar equipaje
     en: 
+    isProvisional: 0
   - key: pr.s1.blocked_bus
     es: "Primero prep\xE1rate y desp\xEDdete en casa."
     en: 
+    isProvisional: 0
   - key: pr.s3.hint_crawl
     es: "Ag\xE1chate [Ctrl] para pasar por debajo"
     en: 
+    isProvisional: 0
   - key: pr.obj.mirror.title
     es: Prepara tu mochila
     en: 
+    isProvisional: 0
   - key: pr.obj.mirror.desc
     es: "Toma el espejo port\xE1til de tu mochila."
     en: 
+    isProvisional: 0
   - key: pr.obj.mom.title
     es: "Ve con mam\xE1"
     en: 
+    isProvisional: 0
   - key: pr.obj.mom.desc
     es: "Habla con mam\xE1 en la cocina antes de salir."
     en: 
+    isProvisional: 0
   - key: pr.obj.sofi.title
     es: Busca a Sofi
     en: 
+    isProvisional: 0
   - key: pr.obj.sofi.desc
     es: Habla con Sofi en la sala.
     en: 
+    isProvisional: 0
   - key: pr.obj.farewell.title
     es: "Desp\xEDdete de mam\xE1"
     en: 
+    isProvisional: 0
   - key: pr.obj.farewell.desc
     es: "Habla con mam\xE1 junto a la salida."
     en: 
+    isProvisional: 0
   - key: pr.obj.bus.title
     es: "Sube al autob\xFAs"
     en: 
+    isProvisional: 0
   - key: pr.obj.bus.desc
     es: "Sal por la puerta y aborda el autob\xFAs escolar."
     en: 
+    isProvisional: 0
   - key: pr.obj.find_sofi.title
     es: Busca a Sofi
     en: 
+    isProvisional: 0
   - key: pr.obj.find_sofi.desc
     es: "Avanza entre los restos y sal del autob\xFAs."
     en: 
+    isProvisional: 0
   - key: speaker.mama
     es: "MAM\xC1"
     en: 
+    isProvisional: 0
   - key: speaker.sofi
     es: SOFI
     en: 
+    isProvisional: 0
   - key: speaker.gustavo
     es: GUSTAVO
     en: 
+    isProvisional: 0
   - key: speaker.ninos
     es: "NI\xD1OS"
     en: 
+    isProvisional: 0
   - key: pr.dlg.mom_1
     es: "\xA1Gustavo! No te me separes de tu hermana, \xBFeh?"
     en: 
+    isProvisional: 0
   - key: pr.dlg.gus_1
     es: "S\xED, mam\xE1."
     en: 
+    isProvisional: 0
   - key: pr.dlg.sofi_1
     es: "\xA1Ya v\xE1monos! \xA1Nos van a ganar los lugares!"
     en: 
+    isProvisional: 0
   - key: pr.dlg.sofi_2
     es: "Gus\u2026 creo que me manch\xE9."
     en: 
+    isProvisional: 0
   - key: pr.dlg.gus_2
     es: Ten, mira. Para que te veas.
     en: 
+    isProvisional: 0
   - key: pr.dlg.sofi_3
     es: "\xBFMe lo regalas?"
     en: 
+    isProvisional: 0
   - key: pr.dlg.gus_3
     es: "S\xED. Ya es tuyo."
     en: 
+    isProvisional: 0
   - key: pr.dlg.sofi_4
     es: "\xA1Gracias!"
     en: 
+    isProvisional: 0
   - key: pr.dlg.mom_2
     es: Cuida mucho a tu hermanita.
     en: 
+    isProvisional: 0
   - key: pr.dlg.gus_4
     es: "Siempre, mam\xE1."
     en: 
+    isProvisional: 0
   - key: pr.s2.ambient_laugh
     es: "(Risas de los ni\xF1os en los asientos delanteros)"
     en: 
+    isProvisional: 0
   - key: pr.s2.ambient_gasstation
     es: "Mira all\xE1 adelante\u2026 junto a esa gasolinera."
     en: 
+    isProvisional: 0
   - key: pr.s3.wake_sofi
     es: "\xA1Sofi!"
     en: 
+    isProvisional: 0
+  - key: pr01.note.prompt
+    es: Leer nota
+    en: Leer nota
+    isProvisional: 0
+  - key: pr01.note.pr01_mom_list.title
+    es: Pendientes
+    en: Pendientes
+    isProvisional: 0
+  - key: pr01.note.pr01_mom_list.location
+    es: "PR01 \xB7 Refrigerador"
+    en: "PR01 \xB7 Refrigerador"
+    isProvisional: 0
+  - key: pr01.note.pr01_mom_list.body
+    es: "Tortillas, jab\xF3n y caf\xE9.\nGus: no te olvides la lonchera de Sofi.\nRevisar la boleta de la excursi\xF3n.\n\u2014 Mam\xE1"
+    en: "Tortillas, jab\xF3n y caf\xE9.\nGus: no te olvides la lonchera de Sofi.\nRevisar la boleta de la excursi\xF3n.\n\u2014 Mam\xE1"
+    isProvisional: 0
+  - key: pr01.note.pr01_trip_form.title
+    es: "Autorizaci\xF3n escolar"
+    en: "Autorizaci\xF3n escolar"
+    isProvisional: 0
+  - key: pr01.note.pr01_trip_form.location
+    es: "PR01 \xB7 Escritorio"
+    en: "PR01 \xB7 Escritorio"
+    isProvisional: 0
+  - key: pr01.note.pr01_trip_form.body
+    es: "Autorizo la salida escolar de Sof\xEDa y sus compa\xF1eros Kike, Carlitos, Alexito y Juanda.\nSalida: 7:45 a. m.\nRegresan antes de las 6:00 p. m.\nContacto familiar: 000-000-0000.\nFirma: Mam\xE1"
+    en: "Autorizo la salida escolar de Sof\xEDa y sus compa\xF1eros Kike, Carlitos, Alexito y Juanda.\nSalida: 7:45 a. m.\nRegresan antes de las 6:00 p. m.\nContacto familiar: 000-000-0000.\nFirma: Mam\xE1"
+    isProvisional: 0
+  - key: pr01.note.pr01_sofi_drawing.title
+    es: Dibujo de Sofi
+    en: Dibujo de Sofi
+    isProvisional: 0
+  - key: pr01.note.pr01_sofi_drawing.location
+    es: "PR01 \xB7 Cuaderno"
+    en: "PR01 \xB7 Cuaderno"
+    isProvisional: 0
+  - key: pr01.note.pr01_sofi_drawing.body
+    es: "Un cami\xF3n dibujado con l\xE1piz. Frente a \xE9l est\xE1n Sofi, Gustavo y sus amigos.\nEn una esquina, casi borrado, aparece un venado con listones en las patas."
+    en: "Un cami\xF3n dibujado con l\xE1piz. Frente a \xE9l est\xE1n Sofi, Gustavo y sus amigos.\nEn una esquina, casi borrado, aparece un venado con listones en las patas."
+    isProvisional: 0
+  - key: pr01.note.pr01_father_letter.title
+    es: Para Gus
+    en: Para Gus
+    isProvisional: 0
+  - key: pr01.note.pr01_father_letter.location
+    es: "PR01 \xB7 Caj\xF3n del escritorio"
+    en: "PR01 \xB7 Caj\xF3n del escritorio"
+    isProvisional: 0
+  - key: pr01.note.pr01_father_letter.body
+    es: "Gus: cuida a tu hermana cuando yo no est\xE9.\nConf\xEDo en ti.\n\u2014 Pap\xE1"
+    en: "Gus: cuida a tu hermana cuando yo no est\xE9.\nConf\xEDo en ti.\n\u2014 Pap\xE1"
+    isProvisional: 0
+  - key: pr01.note.pr01_mom_lunch.title
+    es: "Una nota de Mam\xE1"
+    en: "Una nota de Mam\xE1"
+    isProvisional: 0
+  - key: pr01.note.pr01_mom_lunch.location
+    es: "PR01 \xB7 Cocina"
+    en: "PR01 \xB7 Cocina"
+    isProvisional: 0
+  - key: pr01.note.pr01_mom_lunch.body
+    es: "Gus, les dej\xE9 pan y jugo.\nP\xF3rtense bien. Los quiero."
+    en: "Gus, les dej\xE9 pan y jugo.\nP\xF3rtense bien. Los quiero."
+    isProvisional: 0
+  - key: pr01.note.pr01_trip_calendar.title
+    es: Calendario
+    en: Calendario
+    isProvisional: 0
+  - key: pr01.note.pr01_trip_calendar.location
+    es: "PR01 \xB7 Cocina"
+    en: "PR01 \xB7 Cocina"
+    isProvisional: 0
+  - key: pr01.note.pr01_trip_calendar.body
+    es: "La salida de excursi\xF3n est\xE1 marcada a las 7:45.\nCumplea\xF1os: Sofi, 12 de abril."
+    en: "La salida de excursi\xF3n est\xE1 marcada a las 7:45.\nCumplea\xF1os: Sofi, 12 de abril."
+    isProvisional: 0
+  - key: pr01.note.pr01_bus_flyer.title
+    es: "Bolet\xEDn de la excursi\xF3n"
+    en: "Bolet\xEDn de la excursi\xF3n"
+    isProvisional: 0
+  - key: pr01.note.pr01_bus_flyer.location
+    es: "PR01 \xB7 Escritorio"
+    en: "PR01 \xB7 Escritorio"
+    isProvisional: 0
+  - key: pr01.note.pr01_bus_flyer.body
+    es: 'Punto de encuentro: la parada del barrio.
+
+      Salida: 7:45 a. m.
+
+      Regreso aproximado: antes de las 6:00 p. m.
+
+      Informes: 000-000-0000.'
+    en: 'Punto de encuentro: la parada del barrio.
+
+      Salida: 7:45 a. m.
+
+      Regreso aproximado: antes de las 6:00 p. m.
+
+      Informes: 000-000-0000.'
+    isProvisional: 0
+  - key: pr01.note.pr01_mirror_note.title
+    es: Nota junto al tocador
+    en: Nota junto al tocador
+    isProvisional: 0
+  - key: pr01.note.pr01_mirror_note.location
+    es: "PR01 \xB7 Rec\xE1mara"
+    en: "PR01 \xB7 Rec\xE1mara"
+    isProvisional: 0
+  - key: pr01.note.pr01_mirror_note.body
+    es: "Gus: si el espejo peque\xF1o vuelve a mancharse, d\xE9jalo secar junto a la ventana. Luego lo limpio."
+    en: "Gus: si el espejo peque\xF1o vuelve a mancharse, d\xE9jalo secar junto a la ventana. Luego lo limpio."
+    isProvisional: 0

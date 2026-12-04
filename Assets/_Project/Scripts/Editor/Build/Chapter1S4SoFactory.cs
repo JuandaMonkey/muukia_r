@@ -28,12 +28,12 @@ namespace MUUKIA.BuildTools
             BuildReflect.EnsureDir(CryptsDir); BuildReflect.EnsureDir(EndDir);
             var entries = new List<(string key, string es)>
             {
-                ("obj.ch01.s5.crash.title", "Investigar el lugar del accidente"),
-                ("obj.ch01.s5.crash.desc", "Acércate a la estatua repuesta y continúa cuando termine la secuencia."),
-                ("obj.ch01.s6.escape.title", "Alcanza la salida"),
-                ("obj.ch01.s6.escape.desc", "Sigue la ruta iluminada y mantén distancia de la presencia."),
-                ("obj.ch01.s7.crypts.title", "Explorar las criptas"),
-                ("obj.ch01.s7.crypts.desc", "Avanza por la ruta principal; la videocámara y sus baterías son apoyo opcional."),
+                ("obj.ch01.s5.crash.title", "Regresa al lugar del accidente"),
+                ("obj.ch01.s5.crash.desc", "Acércate a la estatua repuesta en la carretera."),
+                ("obj.ch01.s6.escape.title", "Sigue al danzante"),
+                ("obj.ch01.s6.escape.desc", "Adéntrate en los pasillos subterráneos tras la silueta."),
+                ("obj.ch01.s7.crypts.title", "Explora las criptas"),
+                ("obj.ch01.s7.crypts.desc", "Avanza con cuidado en la oscuridad."),
                 ("dlg.ch01.end.sofi.pending", "[PENDIENTE DE GUION]"),
                 ("speaker.ch01.end.sofi.pending", "SOFI [PENDIENTE DE GUION]"),
                 ("ch01.end.credits.pending", "CRÉDITOS DEL CAPÍTULO · [PENDIENTE DE GUION]")

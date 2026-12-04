@@ -160,6 +160,7 @@ namespace MUUKIA.BuildTools
         public static void UpsertTextEntries(ScriptableObject table, IReadOnlyList<(string key, string es)> newEntries)
         {
             if (table == null || newEntries == null) return;
+            LocalizationRegistry.EnsureBootstrapAsset(table as TextTableSO);
 
             var so = new SerializedObject(table);
             SerializedProperty prop = so.FindProperty("entries");
@@ -225,6 +226,9 @@ namespace MUUKIA.BuildTools
                 ("scene.ch01.end", "CH01 · Cierre"),
 
                 // Prompts nuevos
+                ("ui.objective.header", "OBJETIVO"),
+                ("ui.cam.controls", "[F] IR · [RUEDA] ZOOM · [R] REC · [C] SALIR"),
+                ("ui.cam.toggle_hint", "[C] VIDEOCÁMARA"),
                 ("ui.prompt.pickup_battery", "Tomar batería"),
                 ("ui.prompt.start_car", "Mantener [E] Encender automóvil"),
                 ("ui.prompt.clinic_wait_mom", "Acompaña a mamá a la entrada"),

@@ -85,7 +85,8 @@ namespace MUUKIA.BuildTools
                         DialogueStep step = dlg.steps[s];
                         if (step == null || step.stepType != DialogueStepType.Line) continue;
                         string resolved = TextLookup.Resolve(step.textKey, dlg.textTable != null ? dlg.textTable : masterTable, step.fallbackText);
-                        if (ContainsPendingMarker(step.fallbackText) || ContainsPendingMarker(resolved))
+                        TextTableSO tbl = dlg.textTable != null ? dlg.textTable : masterTable;
+                        if (ContainsPendingMarker(step.fallbackText) || ContainsPendingMarker(resolved) || IsUnresolvedKey(step.textKey, tbl, resolved))
                         {
                             findings.Add($"Dialogue `{path}` paso #{s} (`{step.textKey}`): {resolved}");
                         }
@@ -96,7 +97,8 @@ namespace MUUKIA.BuildTools
                     TextTableSO tbl = obj.TextTable != null ? obj.TextTable : masterTable;
                     string title = TextLookup.Resolve(obj.TitleKey, tbl);
                     string desc = TextLookup.Resolve(obj.DescriptionKey, tbl);
-                    if (ContainsPendingMarker(title) || ContainsPendingMarker(desc))
+                    if (ContainsPendingMarker(title) || ContainsPendingMarker(desc)
+                        || IsUnresolvedKey(obj.TitleKey, tbl, title) || IsUnresolvedKey(obj.DescriptionKey, tbl, desc))
                     {
                         findings.Add($"Objective `{path}` (`{obj.ObjectiveId}`): {title} — {desc}");
                     }
@@ -106,7 +108,8 @@ namespace MUUKIA.BuildTools
                     TextTableSO tbl = diary.TextTable != null ? diary.TextTable : masterTable;
                     string title = TextLookup.Resolve(diary.TitleKey, tbl);
                     string body = TextLookup.Resolve(diary.BodyKey, tbl);
-                    if (diary.PendingScriptContent || ContainsPendingMarker(title) || ContainsPendingMarker(body))
+                    if (diary.PendingScriptContent || ContainsPendingMarker(title) || ContainsPendingMarker(body)
+                        || IsUnresolvedKey(diary.TitleKey, tbl, title) || IsUnresolvedKey(diary.BodyKey, tbl, body))
                     {
                         findings.Add($"DiaryEntry `{path}` (`{diary.EntryId}`): {title}");
                     }
@@ -116,7 +119,8 @@ namespace MUUKIA.BuildTools
                     TextTableSO tbl = clue.TextTable != null ? clue.TextTable : masterTable;
                     string title = clue.ResolveTitle();
                     string body = clue.ResolveContent();
-                    if (ContainsPendingMarker(title) || ContainsPendingMarker(body))
+                    if (ContainsPendingMarker(title) || ContainsPendingMarker(body)
+                        || IsUnresolvedKey(clue.TitleKey, tbl, title) || IsUnresolvedKey(clue.ContentKey, tbl, body))
                     {
                         findings.Add($"Clue `{path}` (`{clue.ClueId}`): {title}");
                     }
@@ -125,7 +129,7 @@ namespace MUUKIA.BuildTools
                 {
                     TextTableSO tbl = msg.TextTable != null ? msg.TextTable : masterTable;
                     string body = TextLookup.Resolve(msg.BodyKey, tbl);
-                    if (ContainsPendingMarker(body))
+                    if (ContainsPendingMarker(body) || IsUnresolvedKey(msg.BodyKey, tbl, body))
                     {
                         findings.Add($"PhoneMessage `{path}` (`{msg.MessageId}`): {body}");
                     }
@@ -133,6 +137,13 @@ namespace MUUKIA.BuildTools
             }
 
             return findings;
+        }
+
+        public static bool IsUnresolvedKey(string key, TextTableSO tbl, string resolved)
+        {
+            if (string.IsNullOrWhiteSpace(key)) return false;
+            if (resolved == TextLookup.MissingTextPlaceholder) return true;
+            return tbl == null || !tbl.HasKey(key);
         }
 
         public static bool ContainsPendingMarker(string text)

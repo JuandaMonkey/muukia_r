@@ -34,9 +34,9 @@ namespace MUUKIA.BuildTools
             var entries = new List<(string key, string es)>
             {
                 ("obj.ch01.s7.explore.title", "Explora las criptas"),
-                ("obj.ch01.s7.explore.desc", "Examina los restos y descubre qué hay bajo las criptas."),
-                ("obj.ch01.s7.abyss.title", "Investiga la abertura del suelo"),
-                ("obj.ch01.s7.abyss.desc", "Sigue adelante hacia la escalera descendente."),
+                ("obj.ch01.s7.explore.desc", "Avanza con cuidado en la oscuridad."),
+                ("obj.ch01.s7.abyss.title", "Encuentra la entrada subterránea"),
+                ("obj.ch01.s7.abyss.desc", "Acércate a la abertura con la escalera descendente."),
                 ("speaker.crypts.gustavo", "GUSTAVO"),
                 ("speaker.crypts.sofi", "SOFI (V.O.)"),
                 ("dlg.ch01.s7.gus_thought_maderos", "¿Qué hacía este lugar debajo de las criptas?"),
