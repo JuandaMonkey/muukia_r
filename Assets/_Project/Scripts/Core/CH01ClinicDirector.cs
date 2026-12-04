@@ -32,7 +32,9 @@ namespace MUUKIA
         private bool messageReceived;
         private bool sceneCompleted;
 
-        public bool CanBoardCar => messageReceived && !sceneCompleted;
+        public bool CanBoardCar =>
+            (ClinicSequenceDirector.Instance != null && ClinicSequenceDirector.Instance.CanBoardCar)
+            || (messageReceived && !sceneCompleted);
 
         public void Configure(
             TextTableSO table,
@@ -85,6 +87,11 @@ namespace MUUKIA
                 AudioSettingsService.Instance.RouteSceneAudioSources();
             }
 
+            if (ClinicSequenceDirector.Instance != null || FindAnyObjectByType<ClinicSequenceDirector>() != null)
+            {
+                yield break;
+            }
+
             if (fadeOverlayGroup != null) fadeOverlayGroup.alpha = 1f;
             if (bannerGroup != null) bannerGroup.alpha = 0f;
 
@@ -102,6 +109,11 @@ namespace MUUKIA
 
         public void NotifyPlayerReachedEntranceWithMother()
         {
+            if (ClinicSequenceDirector.Instance != null)
+            {
+                ClinicSequenceDirector.Instance.NotifyEntranceTriggered();
+                return;
+            }
             if (motherEnteredClinic) return;
             motherEnteredClinic = true;
             StartCoroutine(MotherEntersAndPhoneSequenceRoutine());
@@ -109,6 +121,11 @@ namespace MUUKIA
 
         public void CompleteClinicAndDriveToRoad()
         {
+            if (ClinicSequenceDirector.Instance != null)
+            {
+                ClinicSequenceDirector.Instance.NotifyBoardedCar();
+                return;
+            }
             if (!CanBoardCar) return;
             sceneCompleted = true;
             StartCoroutine(ExitToRoadRoutine());

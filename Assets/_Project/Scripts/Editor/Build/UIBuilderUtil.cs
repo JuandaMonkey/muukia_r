@@ -154,7 +154,8 @@ namespace MUUKIA.BuildTools
 
             Toggle invY = AddToggleRow(panel.transform, "Invertir Eje Y", font, new Vector2(-140f, -128f));
             Toggle subs = AddToggleRow(panel.transform, "Subtítulos", font, new Vector2(130f, -128f));
-            Toggle autoFocus = AddToggleRow(panel.transform, "Enfoque automático en diálogos", font, new Vector2(0f, -162f));
+            Toggle autoFocus = AddToggleRow(panel.transform, "Enfoque en diálogos", font, new Vector2(-140f, -162f));
+            Toggle redMotion = AddToggleRow(panel.transform, "Movimiento reducido", font, new Vector2(130f, -162f));
 
             Button langBtn = CreateMenuButton(panel.transform, "Btn_Language", "Idioma: ESPAÑOL", font, roundedSprite, 18f, new Vector2(280f, 36f), TextAlignmentOptions.Center);
             langBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -206f);
@@ -178,6 +179,7 @@ namespace MUUKIA.BuildTools
             BuildReflect.SetObj(optionsCtrl, "invertYToggle", invY);
             BuildReflect.SetObj(optionsCtrl, "subtitlesToggle", subs);
             BuildReflect.SetObj(optionsCtrl, "autoFocusDialogueToggle", autoFocus);
+            BuildReflect.SetObj(optionsCtrl, "reducedMotionToggle", redMotion);
             BuildReflect.SetObj(optionsCtrl, "languageButton", langBtn);
             BuildReflect.SetObj(optionsCtrl, "languageValueTMP", langBtn.GetComponentInChildren<TMP_Text>());
             BuildReflect.SetObj(optionsCtrl, "restoreDefaultsButton", defBtn);

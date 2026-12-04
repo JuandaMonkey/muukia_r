@@ -6,7 +6,10 @@ namespace MUUKIA
     {
         Tile = 0,
         Wood = 1,
-        Dirt = 2
+        Dirt = 2,
+        Asphalt = 3,
+        Concrete = 4,
+        Gravel = 5
     }
 
     /// <summary>

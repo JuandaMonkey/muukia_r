@@ -107,6 +107,9 @@ namespace MUUKIA.Tests.PlayMode
             Assert.NotNull(director, "Falta CH01ClinicDirector en CH01_02_Clinic.");
             Assert.NotNull(Object.FindAnyObjectByType<PhoneMessageUI>(), "Falta PhoneMessageUI.");
 
+            ClinicSequenceDirector seq = Object.FindAnyObjectByType<ClinicSequenceDirector>();
+            if (seq != null) seq.SkipArrivalImmediately();
+
             ClinicEntranceTrigger entrance = Object.FindAnyObjectByType<ClinicEntranceTrigger>();
             Assert.NotNull(entrance, "Falta ClinicEntranceTrigger.");
             entrance.TriggerEntrance();
@@ -114,6 +117,10 @@ namespace MUUKIA.Tests.PlayMode
             float deadline = Time.realtimeSinceStartup + 20f;
             while (!director.CanBoardCar && Time.realtimeSinceStartup < deadline)
             {
+                if (seq != null && seq.CurrentState == ClinicState.PhoneBuzz)
+                {
+                    seq.NotifyPhoneInspected();
+                }
                 if (PhoneMessageUI.Instance != null && PhoneMessageUI.Instance.IsShowing)
                 {
                     PhoneMessageUI.Instance.DismissImmediate();

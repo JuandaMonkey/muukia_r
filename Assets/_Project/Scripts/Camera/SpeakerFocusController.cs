@@ -24,6 +24,7 @@ namespace MUUKIA
 
         private Transform activeSpeakerTarget;
         private float lineElapsed;
+        private float nudgeRemaining;
         private bool hasActiveLine;
         private bool brokenByPlayerThisLine;
         private bool suppressedByObjective;
@@ -82,6 +83,15 @@ namespace MUUKIA
             if (dist < 0.25f || dist > maxFocusDistance) return;
 
             lineElapsed += Time.deltaTime;
+            if (nudgeRemaining > 0f)
+            {
+                nudgeRemaining -= Time.deltaTime;
+                if (nudgeRemaining <= 0f)
+                {
+                    ReleaseFocusImmediate();
+                    return;
+                }
+            }
             float ramp = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(lineElapsed / Mathf.Max(0.1f, easeInSeconds)));
             float angToTarget = Vector3.Angle(camT.forward, toTarget.normalized);
             if (angToTarget > maxFocusAngleDeg) return;
@@ -90,11 +100,23 @@ namespace MUUKIA
             playerLook.StepTowardWorldTarget(activeSpeakerTarget.position, stepDeg);
         }
 
+        public void NudgeTowardTarget(Transform target, float maxDuration = 2.0f)
+        {
+            if (target == null || !GameSettings.DialogueAutoFocus) return;
+            brokenByPlayerThisLine = false;
+            suppressedByObjective = false;
+            activeSpeakerTarget = target;
+            hasActiveLine = true;
+            lineElapsed = 0f;
+            nudgeRemaining = Mathf.Max(0.25f, maxDuration);
+        }
+
         public void ReleaseFocusImmediate()
         {
             activeSpeakerTarget = null;
             hasActiveLine = false;
             lineElapsed = 0f;
+            nudgeRemaining = 0f;
         }
 
         private void BindEvents()

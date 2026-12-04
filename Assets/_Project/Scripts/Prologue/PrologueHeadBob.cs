@@ -47,7 +47,8 @@ namespace MUUKIA
                 return;
             }
 
-            float amp = playerCrouch.IsCrawling ? crawlAmplitude : (playerCrouch.IsCrouching ? crouchAmplitude : walkAmplitude);
+            float motionMult = GameSettings.ReducedMotion ? 0.15f : 1.0f;
+            float amp = (playerCrouch.IsCrawling ? crawlAmplitude : (playerCrouch.IsCrouching ? crouchAmplitude : walkAmplitude)) * motionMult;
             float freq = playerCrouch.IsCrawling ? walkFrequency * 0.72f : walkFrequency;
             phase += Time.deltaTime * freq * Mathf.Clamp(speed / 1.6f, 0.5f, 1.8f);
             currentDip = Mathf.Sin(phase) * amp;

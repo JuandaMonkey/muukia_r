@@ -20,6 +20,9 @@ namespace MUUKIA
         [SerializeField] private AudioClip tileStepClip;
         [SerializeField] private AudioClip woodStepClip;
         [SerializeField] private AudioClip dirtStepClip;
+        [SerializeField] private AudioClip asphaltStepClip;
+        [SerializeField] private AudioClip concreteStepClip;
+        [SerializeField] private AudioClip gravelStepClip;
 
         [Header("Cadencia y Headbob")]
         [SerializeField] private float walkStepInterval = 0.52f;
@@ -66,7 +69,8 @@ namespace MUUKIA
             float interval = isRunning ? runStepInterval : walkStepInterval;
             stepPhase += (Time.deltaTime / Mathf.Max(0.15f, interval)) * Mathf.PI;
 
-            float amp = headbobAmplitude * (isRunning ? 1.35f : 1.0f) * (isCrouching ? crouchHeadbobScale : 1.0f);
+            float motionMult = GameSettings.ReducedMotion ? 0.15f : 1.0f;
+            float amp = headbobAmplitude * motionMult * (isRunning ? 1.35f : 1.0f) * (isCrouching ? crouchHeadbobScale : 1.0f);
             float bob = Mathf.Max(0f, -Mathf.Sin(stepPhase)) * amp;
             if (crouch != null) crouch.ExternalCameraDipOffset = bob;
 
@@ -86,6 +90,9 @@ namespace MUUKIA
             {
                 SurfaceType.Wood => woodStepClip != null ? woodStepClip : tileStepClip,
                 SurfaceType.Dirt => dirtStepClip != null ? dirtStepClip : tileStepClip,
+                SurfaceType.Asphalt => asphaltStepClip != null ? asphaltStepClip : (concreteStepClip != null ? concreteStepClip : tileStepClip),
+                SurfaceType.Concrete => concreteStepClip != null ? concreteStepClip : tileStepClip,
+                SurfaceType.Gravel => gravelStepClip != null ? gravelStepClip : (dirtStepClip != null ? dirtStepClip : tileStepClip),
                 _ => tileStepClip != null ? tileStepClip : dirtStepClip
             };
 
@@ -103,6 +110,9 @@ namespace MUUKIA
                 if (tag != null) return tag.SurfaceType;
 
                 string n = hit.collider.name.ToLowerInvariant();
+                if (n.Contains("asphalt") || n.Contains("parking") || n.Contains("road") || n.Contains("street")) return SurfaceType.Asphalt;
+                if (n.Contains("gravel") || n.Contains("grava") || n.Contains("stone") || n.Contains("planter")) return SurfaceType.Gravel;
+                if (n.Contains("concrete") || n.Contains("ramp") || n.Contains("sidewalk") || n.Contains("landing") || n.Contains("curb")) return SurfaceType.Concrete;
                 if (n.Contains("dirt") || n.Contains("patio") || n.Contains("cochera")) return SurfaceType.Dirt;
                 if (n.Contains("wood") || n.Contains("tarima")) return SurfaceType.Wood;
             }

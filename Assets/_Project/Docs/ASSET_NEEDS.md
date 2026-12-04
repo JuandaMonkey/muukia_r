@@ -25,3 +25,8 @@
 6. **Foley y voces (`MONTAGE_01`, `CH01_01_Home`, `CH01_End`)**
    - *Uso actual:* Clips procedurales y placeholders para voz de Sofi y loop de tenábaris.
    - *Necesidad:* Grabaciones reales de voz (Gustavo, Mamá, Sofi) y foley limpio de tenábaris con respeto cultural (Freesound CC0 únicamente como ambiente de viento/grillos/tráfico lejano; voces y tenábaris deben ser grabación dedicada del proyecto).
+
+## Sustitución futura específica de `CH01_02_Clinic`
+- **Sedán interior/exterior:** `ClinicVehicleBuilder` usa mallas biseladas procedurales con tablero/volante/retrovisor/clúster sin marcas reales; sustituible por sedán CC0 2000–2010 con puertas animables e interior detallable (< 15k tris).
+- **Follaje ornamental y fauna:** naranjos agrios, bugambilias, nopales, palomas y gata de barda usan primitivas estilizadas con LOD; sustituibles por vegetación desértica CC0 y aves animadas con alfa cutout.
+- **Audio de clínica y cabina:** pasos por material (asfalto, concreto, grava), chicharras de mañana sonorense, vibración sobre tela y encendido/ralentí del sedán sintetizados por código; sustituibles por grabaciones de campo limpias.

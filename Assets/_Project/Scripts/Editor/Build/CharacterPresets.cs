@@ -108,6 +108,30 @@ namespace MUUKIA.BuildTools
                         new Color(0.14f, 0.17f, 0.22f), new Color(0.12f, 0.13f, 0.16f),
                         new Color(0.74f, 0.36f, 0.14f), new Color(0.09f, 0.09f, 0.09f),
                         CharacterHairStyle.Cap, CharacterGarmentLayer.SafetyVest, CharacterPoseId.Standing);
+                case "SecurityGuard":
+                    return Spec("SecurityGuard", 1.77f, 1.08f, 1.05f,
+                        new Color(0.60f, 0.44f, 0.33f), new Color(0.12f, 0.11f, 0.10f),
+                        new Color(0.24f, 0.32f, 0.44f), new Color(0.12f, 0.14f, 0.18f),
+                        new Color(0.18f, 0.23f, 0.31f), new Color(0.08f, 0.08f, 0.09f),
+                        CharacterHairStyle.Cap, CharacterGarmentLayer.JacketCollar, CharacterPoseId.Standing);
+                case "WaitingWoman":
+                    return Spec("WaitingWoman", 1.62f, 0.96f, 0.96f,
+                        new Color(0.66f, 0.50f, 0.38f), new Color(0.28f, 0.24f, 0.22f),
+                        new Color(0.58f, 0.46f, 0.42f), new Color(0.22f, 0.20f, 0.24f),
+                        new Color(0.42f, 0.31f, 0.29f), new Color(0.14f, 0.12f, 0.11f),
+                        CharacterHairStyle.Bun, CharacterGarmentLayer.SkirtHem, CharacterPoseId.SeatedChair, 0.46f);
+                case "Gardener":
+                    return Spec("Gardener", 1.71f, 1.04f, 1.02f,
+                        new Color(0.58f, 0.41f, 0.30f), new Color(0.15f, 0.13f, 0.11f),
+                        new Color(0.48f, 0.44f, 0.32f), new Color(0.21f, 0.22f, 0.19f),
+                        new Color(0.32f, 0.36f, 0.24f), new Color(0.14f, 0.11f, 0.09f),
+                        CharacterHairStyle.Cap, CharacterGarmentLayer.StandardShirt, CharacterPoseId.Standing);
+                case "DepartingParent":
+                    return Spec("DepartingParent", 1.68f, 1.00f, 0.98f,
+                        new Color(0.65f, 0.48f, 0.36f), new Color(0.16f, 0.12f, 0.10f),
+                        new Color(0.42f, 0.45f, 0.40f), new Color(0.19f, 0.21f, 0.26f),
+                        new Color(0.32f, 0.30f, 0.27f), new Color(0.12f, 0.11f, 0.10f),
+                        CharacterHairStyle.Ponytail, CharacterGarmentLayer.CardiganFold, CharacterPoseId.Standing);
                 default:
                     return Spec("GustavoAdult", 1.80f, 1.02f, 1.00f,
                         new Color(0.66f, 0.49f, 0.36f), new Color(0.11f, 0.09f, 0.08f),

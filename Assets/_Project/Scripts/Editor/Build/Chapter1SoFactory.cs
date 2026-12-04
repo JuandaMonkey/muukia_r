@@ -13,11 +13,15 @@ namespace MUUKIA.BuildTools
     {
         public const string NarrativeSoDir = "Assets/_Project/ScriptableObjects/Narrative";
         public const string ClinicDir = "Assets/_Project/Scenes/Chapter1/CH01_02_Clinic";
+        public const string ClinicDataDir = ClinicDir + "/Data";
 
         public sealed class ExtendedSoLibrary
         {
             public ScriptableObject StatuePresentState;
             public ScriptableObject ObjClinicAccompany;
+            public ScriptableObject ObjClinicWaitEnter;
+            public ScriptableObject ObjClinicCheckPhone;
+            public ScriptableObject ObjClinicReturnCar;
             public ScriptableObject ObjClinicCar;
             public ScriptableObject PhoneMsgRamirez;
             public ScriptableObject DiaryCalendar;
@@ -36,6 +40,7 @@ namespace MUUKIA.BuildTools
         {
             BuildReflect.EnsureDir(NarrativeSoDir);
             BuildReflect.EnsureDir(ClinicDir);
+            BuildReflect.EnsureDir(ClinicDataDir);
             BuildReflect.EnsureDir("Assets/_Project/ScriptableObjects/Diary");
 
             AppendChapterTextEntries(masterTable);
@@ -48,24 +53,52 @@ namespace MUUKIA.BuildTools
             BuildReflect.SetStr(statueState, "descriptionKey", "ch01.s5.statue_state");
             EditorUtility.SetDirty(statueState);
 
+            MoveLegacyClinicAsset("SO_Objective_CH01_S2_BoardCar.asset");
+            MoveLegacyClinicAsset("SO_Objective_CH01_S2_AccompanyMom.asset");
+            MoveLegacyClinicAsset("SO_PhoneMsg_Ramirez.asset");
+
             var objClinicCar = MakeObjective(
-                ClinicDir + "/SO_Objective_CH01_S2_BoardCar.asset",
+                ClinicDataDir + "/SO_Objective_CH01_S2_BoardCar.asset",
                 "ch01_s2_board_car",
                 "obj.ch01.s2.car.title",
                 "obj.ch01.s2.car.desc",
                 null,
                 masterTable);
 
-            var objClinicMom = MakeObjective(
-                ClinicDir + "/SO_Objective_CH01_S2_AccompanyMom.asset",
-                "ch01_s2_accompany_mom",
-                "obj.ch01.s2.mom.title",
-                "obj.ch01.s2.mom.desc",
+            var objClinicReturn = MakeObjective(
+                ClinicDataDir + "/SO_Objective_CH01_S2_ReturnToCar.asset",
+                "ch01_s2_return_car",
+                "obj.ch01.s2.return.title",
+                "obj.ch01.s2.return.desc",
                 objClinicCar,
                 masterTable);
 
+            var objClinicPhone = MakeObjective(
+                ClinicDataDir + "/SO_Objective_CH01_S2_CheckPhone.asset",
+                "ch01_s2_check_phone",
+                "obj.ch01.s2.phone.title",
+                "obj.ch01.s2.phone.desc",
+                objClinicReturn,
+                masterTable);
+
+            var objClinicWait = MakeObjective(
+                ClinicDataDir + "/SO_Objective_CH01_S2_WaitMomEnter.asset",
+                "ch01_s2_wait_mom",
+                "obj.ch01.s2.wait.title",
+                "obj.ch01.s2.wait.desc",
+                objClinicPhone,
+                masterTable);
+
+            var objClinicMom = MakeObjective(
+                ClinicDataDir + "/SO_Objective_CH01_S2_AccompanyMom.asset",
+                "ch01_s2_accompany_mom",
+                "obj.ch01.s2.mom.title",
+                "obj.ch01.s2.mom.desc",
+                objClinicWait,
+                masterTable);
+
             var ramirezMsg = BuildReflect.LoadOrCreateSO(
-                ClinicDir + "/SO_PhoneMsg_Ramirez.asset",
+                ClinicDataDir + "/SO_PhoneMsg_Ramirez.asset",
                 "MUUKIA.PhoneMessageSO");
             BuildReflect.SetStr(ramirezMsg, "messageId", "msg_ch01_s2_ramirez");
             BuildReflect.SetObj(ramirezMsg, "textTable", masterTable);
@@ -82,6 +115,9 @@ namespace MUUKIA.BuildTools
             {
                 StatuePresentState = statueState,
                 ObjClinicAccompany = objClinicMom,
+                ObjClinicWaitEnter = objClinicWait,
+                ObjClinicCheckPhone = objClinicPhone,
+                ObjClinicReturnCar = objClinicReturn,
                 ObjClinicCar = objClinicCar,
                 PhoneMsgRamirez = ramirezMsg,
                 DiaryCalendar = MakeDiary("SO_Diary_Calendar.asset", "diary_calendar", "clue.calendar.title", "clue.calendar.body", masterTable),
@@ -95,6 +131,16 @@ namespace MUUKIA.BuildTools
                 DiaryPharmacyReceipt = MakeDiary("SO_Diary_PharmacyReceipt.asset", "diary_pharmacy_receipt", "clue.receipt.title", "clue.receipt.body", masterTable),
                 DiaryGustavoNotes = MakeDiary("SO_Diary_GustavoNotes.asset", "diary_gustavo_notes", "clue.notes.title", "clue.notes.body", masterTable)
             };
+        }
+
+        private static void MoveLegacyClinicAsset(string fileName)
+        {
+            string oldPath = ClinicDir + "/" + fileName;
+            string newPath = ClinicDataDir + "/" + fileName;
+            if (AssetDatabase.LoadAssetAtPath<Object>(oldPath) != null && AssetDatabase.LoadAssetAtPath<Object>(newPath) == null)
+            {
+                AssetDatabase.MoveAsset(oldPath, newPath);
+            }
         }
 
         private static ScriptableObject MakeDiary(string file, string id, string titleK, string bodyK, ScriptableObject table)
@@ -196,13 +242,23 @@ namespace MUUKIA.BuildTools
                 ("montage.prompt.continue", "[E] Continuar"),
 
                 // CH01_02_Clinic literal §4
-                ("ch01.s2.location", "Clínica Psiquiátrica · Hermosillo — Mañana"),
+                ("ch01.s2.location", "EXT. CLÍNICA PSIQUIÁTRICA — HERMOSILLO — MAÑANA"),
                 ("speaker.ramirez", "RAMÍREZ"),
                 ("dlg.ch01.s2.ramirez", "Llegando a Obregón te vas directamente a Fernando Montes de Oca. Hay un asesinato. Necesito el reportaje hoy."),
-                ("obj.ch01.s2.mom.title", "Acompañar a mamá"),
-                ("obj.ch01.s2.mom.desc", "Camina con tu madre hasta la entrada de la clínica psiquiátrica."),
-                ("obj.ch01.s2.car.title", "Partir a Ciudad Obregón"),
-                ("obj.ch01.s2.car.desc", "Regresa al sedán y enciende el automóvil."),
+                ("obj.ch01.s2.mom.title", "Acompaña a Mamá hasta la entrada"),
+                ("obj.ch01.s2.mom.desc", "Acompaña a Mamá hasta la entrada"),
+                ("obj.ch01.s2.wait.title", "Espera a que entre"),
+                ("obj.ch01.s2.wait.desc", "Espera a que entre"),
+                ("obj.ch01.s2.phone.title", "Revisa tu teléfono"),
+                ("obj.ch01.s2.phone.desc", "Revisa tu teléfono"),
+                ("obj.ch01.s2.return.title", "Vuelve al auto"),
+                ("obj.ch01.s2.return.desc", "Vuelve al auto"),
+                ("obj.ch01.s2.car.title", "Enciende el automóvil"),
+                ("obj.ch01.s2.car.desc", "Enciende el automóvil"),
+                ("ui.prompt.clinic_enter_car", "[E] Entrar"),
+                ("ui.prompt.check_phone", "[E] Revisar teléfono"),
+                ("ui.prompt.check_phone_hint", "[E] Revisar teléfono"),
+                ("ch01.s2.door_plaque", "Acceso con cita"),
 
                 // Estado provisional de estatua
                 ("ch01.s5.statue_state", "Estatua ceremonial repuesta sobre el pedestal tras el accidente [PROVISIONAL]")
