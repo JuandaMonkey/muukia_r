@@ -85,10 +85,7 @@ namespace MUUKIA.BuildTools
                 exposure: 0.14f, contrast: 17f, saturation: -12f, colorFilter: new Color(1.00f, 0.94f, 0.85f),
                 grain: 0.28f, vignette: 0.34f, bloom: 0.28f, chromatic: 0.03f);
 
-            GameObject shaft = CH01V2EnvHelper.LoadSharedSunShaft();
             GameObject dust = CH01V2EnvHelper.LoadSharedPixelDust();
-            if (shaft != null)
-                PrologueArtPassUtil.SpawnVisualPrefab(shaft, root, "VFX_Afternoon_SunShaft", new Vector3(-2f, 4.2f, 5f), new Vector3(32f, 65f, 0f), Vector3.one * 1.2f, true, false);
             if (dust != null)
                 PrologueArtPassUtil.SpawnVisualPrefab(dust, root, "VFX_Afternoon_Dust", new Vector3(0f, 1.8f, 3f), Vector3.zero, Vector3.one * 1.4f, false, false);
 

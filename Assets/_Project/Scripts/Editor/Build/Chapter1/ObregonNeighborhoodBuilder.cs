@@ -37,9 +37,9 @@ namespace MUUKIA.BuildTools
                 new Vector3(0f, 0.04f, -4.5f), Vector3.zero, new Vector3(88f, 0.08f, 2.0f), 0.015f, 1.5f, mats.SidewalkConcrete, true, true, 0.90f);
             swS.AddComponent<SurfaceTag>().Configure(SurfaceType.Concrete);
 
-            // Suelo barrio, campos agrícolas al norte/fondo y canal de riego (Z=+44) + horizonte Obregón
+            // Suelo continuo 320x320 m para evitar bordes vacíos desde cualquier punto jugable
             var ground = ObregonMeshAndMaterialKit.SpawnBox(root, "Barrio_GroundBase", "MESH_Obr_Ground",
-                new Vector3(0f, -0.09f, 12f), Vector3.zero, new Vector3(130f, 0.10f, 110f), 0.02f, 6f, mats.YardDirtGravel, true, true, 0.96f);
+                new Vector3(-10f, -0.09f, 25f), Vector3.zero, new Vector3(320f, 0.18f, 320f), 0.02f, 12f, mats.YardDirtGravel, true, true, 0.96f);
             ground.AddComponent<SurfaceTag>().Configure(SurfaceType.Gravel);
 
             // Casas de 1 piso flanqueando norte (Z=14) excluyendo lote del asesinato X=-9..+9 y dejando pasillo visual libre hacia castillo
@@ -149,14 +149,16 @@ namespace MUUKIA.BuildTools
             var carE = new GameObject("ParkedNeighborCar_E"); carE.transform.SetParent(root, false); carE.transform.SetPositionAndRotation(new Vector3(26f, 0.02f, 1.9f), Quaternion.Euler(0f, -90f, 0f));
             VehicleStyleKit.BuildDetailedSedanVisual(carE.transform, mats.PlasterWarm, mats.AsphaltWorn, mats.WindowGlass, mats.RustMetal, false, true);
 
-            // Canal de riego / dren a lo lejos (Z=+44) + campos agrícolas + silueta lejana de Obregón
-            ObregonMeshAndMaterialKit.SpawnBox(root, "IrrigationCanal_Water", "MESH_Obr_Canal", new Vector3(0f, -0.02f, 44f), Vector3.zero, new Vector3(190f, 0.12f, 6.5f), 0.01f, 4f, mats.CanalWater, true, false);
-            ObregonMeshAndMaterialKit.SpawnBox(root, "IrrigationCanal_BankN", "MESH_Obr_CBank", new Vector3(0f, 0.45f, 48f), Vector3.zero, new Vector3(190f, 0.9f, 2.0f), 0.04f, 4f, mats.YardDirtGravel, true, false);
-            ObregonMeshAndMaterialKit.SpawnBox(root, "FarmField_West", "MESH_Obr_FarmG", new Vector3(-50f, -0.06f, 75f), Vector3.zero, new Vector3(90f, 0.10f, 54f), 0.02f, 10f, mats.FarmFieldGreen, true, false);
-            ObregonMeshAndMaterialKit.SpawnBox(root, "FarmField_East", "MESH_Obr_FarmO", new Vector3(45f, -0.06f, 115f), Vector3.zero, new Vector3(105f, 0.10f, 54f), 0.02f, 10f, mats.FarmFieldOchre, true, false);
+            // Canal de riego / dren continuo (Z=+44) + campos agrícolas asentados en terreno + cierre perimetral sin vacío
+            ObregonMeshAndMaterialKit.SpawnBox(root, "IrrigationCanal_Water", "MESH_Obr_Canal", new Vector3(-10f, -0.02f, 44f), Vector3.zero, new Vector3(320f, 0.12f, 6.5f), 0.01f, 4f, mats.CanalWater, true, false);
+            ObregonMeshAndMaterialKit.SpawnBox(root, "IrrigationCanal_BankN", "MESH_Obr_CBank", new Vector3(-10f, 0.40f, 48f), Vector3.zero, new Vector3(320f, 0.9f, 2.2f), 0.04f, 4f, mats.YardDirtGravel, true, false);
+            ObregonMeshAndMaterialKit.SpawnBox(root, "FarmField_NorthBelt", "MESH_Obr_FarmG", new Vector3(-10f, -0.01f, 110f), Vector3.zero, new Vector3(320f, 0.14f, 120f), 0.01f, 14f, mats.FarmFieldOchre, true, false);
 
-            foreach (float cx in new[] { -75f, -35f, -5f, 68f })
-                ObregonMeshAndMaterialKit.SpawnBox(root, $"ObregonSkyline_{cx:F0}", "MESH_Obr_Sky", new Vector3(cx, 5.5f, 128f), Vector3.zero, new Vector3(24f, 11f, 14f), 0.05f, 4f, mats.ConcreteBlock, true, false);
+            // Cierre visual de horizonte en los cuatro rumbos (sin bordes negros visibles)
+            ObregonMeshAndMaterialKit.SpawnBox(root, "Horizon_Wall_North", "MESH_Obr_HorizN", new Vector3(-10f, 4.5f, 180f), Vector3.zero, new Vector3(340f, 10f, 12f), 0.04f, 8f, mats.ConcreteBlock, true, false);
+            ObregonMeshAndMaterialKit.SpawnBox(root, "Horizon_Wall_South", "MESH_Obr_HorizS", new Vector3(-10f, 3.2f, -130f), Vector3.zero, new Vector3(340f, 7f, 10f), 0.04f, 8f, mats.YardDirtGravel, true, false);
+            ObregonMeshAndMaterialKit.SpawnBox(root, "Horizon_Wall_East", "MESH_Obr_HorizE", new Vector3(145f, 3.5f, 25f), Vector3.zero, new Vector3(10f, 7.5f, 320f), 0.04f, 8f, mats.YardDirtGravel, true, false);
+            ObregonMeshAndMaterialKit.SpawnBox(root, "Horizon_Wall_West", "MESH_Obr_HorizW", new Vector3(-165f, 3.5f, 25f), Vector3.zero, new Vector3(10f, 7.5f, 320f), 0.04f, 8f, mats.YardDirtGravel, true, false);
         }
     }
 }
