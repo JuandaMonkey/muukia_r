@@ -229,6 +229,7 @@ namespace MUUKIA
         {
             FlowConfigSO cfg = overrideConfig != null ? overrideConfig : (flowConfig != null ? flowConfig : FlowConfigSO.LoadActive());
             bool useMontage = cfg != null && cfg.MontageEnabled;
+            bool useRoad = cfg != null && cfg.RoadEnabled;
 
             switch (currentSceneName)
             {
@@ -238,7 +239,7 @@ namespace MUUKIA
                 case SCENE_PR03_RESTOS: return useMontage ? SCENE_MONTAGE_01 : SCENE_CH01_HOME;
                 case SCENE_MONTAGE_01: return SCENE_CH01_HOME;
                 case SCENE_CH01_HOME: return SCENE_CH01_CLINIC;
-                case SCENE_CH01_CLINIC: return SCENE_CH01_ROAD;
+                case SCENE_CH01_CLINIC: return useRoad ? SCENE_CH01_ROAD : SCENE_CH01_OBREGON;
                 case SCENE_CH01_ROAD: return SCENE_CH01_OBREGON;
                 case SCENE_CH01_OBREGON: return SCENE_CH01_CRASH;
                 case SCENE_CH01_CRASH: return SCENE_CH01_PURSUIT;

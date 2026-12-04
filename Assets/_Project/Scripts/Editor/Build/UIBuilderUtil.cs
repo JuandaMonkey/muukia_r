@@ -152,13 +152,14 @@ namespace MUUKIA.BuildTools
             AddSliderRow(panel.transform, "Sensibilidad", "Sensitivity", font, -48f, 0.1f, 5.0f, out Slider sSens, out TMP_Text tSens);
             AddSliderRow(panel.transform, "FOV", "FOV", font, -86f, 50f, 90f, out Slider sFov, out TMP_Text tFov);
 
-            Toggle invY = AddToggleRow(panel.transform, "Invertir Eje Y", font, new Vector2(-140f, -128f));
-            Toggle subs = AddToggleRow(panel.transform, "Subtítulos", font, new Vector2(130f, -128f));
-            Toggle autoFocus = AddToggleRow(panel.transform, "Enfoque en diálogos", font, new Vector2(-140f, -162f));
-            Toggle redMotion = AddToggleRow(panel.transform, "Movimiento reducido", font, new Vector2(130f, -162f));
+            Toggle invY = AddToggleRow(panel.transform, "Invertir Eje Y", font, new Vector2(-140f, -124f));
+            Toggle subs = AddToggleRow(panel.transform, "Subtítulos", font, new Vector2(130f, -124f));
+            Toggle autoFocus = AddToggleRow(panel.transform, "Enfoque en diálogos", font, new Vector2(-140f, -152f));
+            Toggle redMotion = AddToggleRow(panel.transform, "Movimiento reducido", font, new Vector2(130f, -152f));
+            Toggle redCamFx = AddToggleRow(panel.transform, "Reducir efectos cámara", font, new Vector2(-140f, -180f));
 
-            Button langBtn = CreateMenuButton(panel.transform, "Btn_Language", "Idioma: ESPAÑOL", font, roundedSprite, 18f, new Vector2(280f, 36f), TextAlignmentOptions.Center);
-            langBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -206f);
+            Button langBtn = CreateMenuButton(panel.transform, "Btn_Language", "Idioma: ESPAÑOL", font, roundedSprite, 17f, new Vector2(230f, 34f), TextAlignmentOptions.Center);
+            langBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(130f, -180f);
 
             Button defBtn = CreateMenuButton(panel.transform, "Btn_Defaults", "Restablecer", font, roundedSprite, 18f, new Vector2(170f, 38f), TextAlignmentOptions.Center);
             defBtn.GetComponent<RectTransform>().anchoredPosition = new Vector2(-190f, -258f);
@@ -180,6 +181,7 @@ namespace MUUKIA.BuildTools
             BuildReflect.SetObj(optionsCtrl, "subtitlesToggle", subs);
             BuildReflect.SetObj(optionsCtrl, "autoFocusDialogueToggle", autoFocus);
             BuildReflect.SetObj(optionsCtrl, "reducedMotionToggle", redMotion);
+            BuildReflect.SetObj(optionsCtrl, "reduceCameraEffectsToggle", redCamFx);
             BuildReflect.SetObj(optionsCtrl, "languageButton", langBtn);
             BuildReflect.SetObj(optionsCtrl, "languageValueTMP", langBtn.GetComponentInChildren<TMP_Text>());
             BuildReflect.SetObj(optionsCtrl, "restoreDefaultsButton", defBtn);

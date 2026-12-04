@@ -179,6 +179,8 @@ namespace MUUKIA.BuildTools
 
         public static void ConfigureBuildSettings()
         {
+            bool roadOn = FlowConfigSO.IsRoadEnabledActive();
+            bool montageOn = FlowConfigSO.IsMontageEnabledActive();
             EditorBuildSettings.scenes = new[]
             {
                 new EditorBuildSettingsScene("Assets/_Project/Scenes/Bootstrap/Bootstrap.unity", true),
@@ -186,10 +188,10 @@ namespace MUUKIA.BuildTools
                 new EditorBuildSettingsScene(PrologueScene1BlockoutBuilder.ScenePath, true),
                 new EditorBuildSettingsScene(PrologueScene2BlockoutBuilder.ScenePath, true),
                 new EditorBuildSettingsScene(PrologueScene3BlockoutBuilder.ScenePath, true),
-                new EditorBuildSettingsScene(MontageSceneBuilder.ScenePath, true),
+                new EditorBuildSettingsScene(MontageSceneBuilder.ScenePath, montageOn),
                 new EditorBuildSettingsScene(CH01CasaSceneBuilder.ScenePath, true),
                 new EditorBuildSettingsScene(CH01ClinicSceneBuilder.ScenePath, true),
-                new EditorBuildSettingsScene(CH01OutdoorSceneBuilder.RoadPath, true),
+                new EditorBuildSettingsScene(CH01OutdoorSceneBuilder.RoadPath, roadOn),
                 new EditorBuildSettingsScene(CH01OutdoorSceneBuilder.ObregonPath, true),
                 new EditorBuildSettingsScene(CH01S4SceneBuilder.CrashPath, true),
                 new EditorBuildSettingsScene(CH01S4SceneBuilder.PursuitPath, true),

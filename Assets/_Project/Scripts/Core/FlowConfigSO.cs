@@ -14,6 +14,7 @@ namespace MUUKIA
         [Header("Flujo Prólogo -> Capítulo 1")]
         [SerializeField] private bool montageEnabled = false;
         [SerializeField] private bool bridgeCardsEnabled = false;
+        [SerializeField] private bool roadEnabled = false;
 
         [Header("Tiempos de Tarjetas (segundos)")]
         [SerializeField, Min(0.5f)] private float bridgeCardDuration = 3.2f;
@@ -21,6 +22,7 @@ namespace MUUKIA
 
         public bool MontageEnabled => montageEnabled;
         public bool BridgeCardsEnabled => bridgeCardsEnabled;
+        public bool RoadEnabled => roadEnabled;
         public float BridgeCardDuration => bridgeCardDuration;
         public float ChapterCardDuration => chapterCardDuration;
 
@@ -33,6 +35,12 @@ namespace MUUKIA
         {
             FlowConfigSO cfg = LoadActive();
             return cfg != null && cfg.montageEnabled;
+        }
+
+        public static bool IsRoadEnabledActive()
+        {
+            FlowConfigSO cfg = LoadActive();
+            return cfg != null && cfg.roadEnabled;
         }
     }
 }

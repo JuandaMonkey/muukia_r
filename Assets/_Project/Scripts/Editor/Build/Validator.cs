@@ -42,6 +42,7 @@ namespace MUUKIA.BuildTools
                 ValidateMontage01(errors, warnings);
                 ValidateCH01Home(errors, warnings);
                 ValidateCH01Clinic(errors, warnings);
+                ValidateCH01Obregon(errors, warnings);
                 ScriptCompletenessValidator.Run(failOnPending: false, out _);
             }
             finally
@@ -136,19 +137,25 @@ namespace MUUKIA.BuildTools
                 PrologueScene3BlockoutBuilder.ScenePath,
                 MontageSceneBuilder.ScenePath,
                 CH01CasaSceneBuilder.ScenePath,
-                CH01ClinicSceneBuilder.ScenePath
+                CH01ClinicSceneBuilder.ScenePath,
+                CH01OutdoorSceneBuilder.RoadPath,
+                CH01OutdoorSceneBuilder.ObregonPath
             };
+            bool montageOn = FlowConfigSO.IsMontageEnabledActive();
+            bool roadOn = FlowConfigSO.IsRoadEnabledActive();
             EditorBuildSettingsScene[] scenes = EditorBuildSettings.scenes;
             if (scenes == null || scenes.Length < expected.Length)
             {
-                errors.Add("EditorBuildSettings debe incluir Bootstrap -> MainMenu -> PR01..PR03 -> MONTAGE_01 -> CH01_01_Home -> CH01_02_Clinic.");
+                errors.Add("EditorBuildSettings debe incluir Bootstrap..CH01_04_Obregon.");
             }
             else
             {
                 for (int i = 0; i < expected.Length; i++)
                 {
-                    if (scenes[i].path != expected[i] || !scenes[i].enabled)
-                        errors.Add($"BuildSettings[{i}] esperaba '{expected[i]}' activa.");
+                    bool mustEnable = !((expected[i] == MontageSceneBuilder.ScenePath && !montageOn)
+                                     || (expected[i] == CH01OutdoorSceneBuilder.RoadPath && !roadOn));
+                    if (scenes[i].path != expected[i] || (mustEnable && !scenes[i].enabled))
+                        errors.Add($"BuildSettings[{i}] esperaba '{expected[i]}' {(mustEnable ? "activa" : "registrada")}.");
                 }
             }
         }
@@ -268,6 +275,19 @@ namespace MUUKIA.BuildTools
             RequireComp("CH01_02_Clinic", "MUUKIA.BatterySystem", errors);
             RequireComp("CH01_02_Clinic", "MUUKIA.ClinicCarInteractable", errors);
             CheckFontsAndAudio("CH01_02_Clinic", errors, warnings);
+        }
+
+        private static void ValidateCH01Obregon(List<string> errors, List<string> warnings)
+        {
+            string p = CH01OutdoorSceneBuilder.ObregonPath;
+            if (!OpenScene(p, "CH01_04_Obregon", errors)) return;
+            CheckMissingScriptsAndPinkMaterials("CH01_04_Obregon", errors);
+            RequireComp("CH01_04_Obregon", "PlayerMovement", errors);
+            RequireComp("CH01_04_Obregon", "MUUKIA.CamcorderController", errors);
+            RequireComp("CH01_04_Obregon", "MUUKIA.EvidenceRecorder", errors);
+            RequireComp("CH01_04_Obregon", "MUUKIA.EvidenceTarget", errors);
+            RequireComp("CH01_04_Obregon", "MUUKIA.NeighborNPC", errors);
+            CheckFontsAndAudio("CH01_04_Obregon", errors, warnings);
         }
 
         private static bool OpenScene(string path, string label, List<string> errors)

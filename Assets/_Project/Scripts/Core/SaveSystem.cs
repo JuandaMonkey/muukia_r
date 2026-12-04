@@ -38,7 +38,7 @@ namespace MUUKIA
 
         public static string SavePath => Path.Combine(Application.persistentDataPath, FileName);
 
-        /// <summary>Escenas que actúan como punto de control, en orden narrativo.</summary>
+        /// <summary>Escenas que actúan como punto de control, en orden narrativo (Road condicionada a FlowConfig.RoadEnabled).</summary>
         public static readonly string[] CheckpointScenes =
         {
             SceneTransitionManager.SCENE_PR01_CASA,
@@ -47,7 +47,6 @@ namespace MUUKIA
             SceneTransitionManager.SCENE_MONTAGE_01,
             SceneTransitionManager.SCENE_CH01_HOME,
             SceneTransitionManager.SCENE_CH01_CLINIC,
-            SceneTransitionManager.SCENE_CH01_ROAD,
             SceneTransitionManager.SCENE_CH01_OBREGON,
             SceneTransitionManager.SCENE_CH01_CRASH,
             SceneTransitionManager.SCENE_CH01_PURSUIT,
@@ -56,6 +55,8 @@ namespace MUUKIA
 
         public static bool IsCheckpointScene(string sceneName)
         {
+            if (sceneName == SceneTransitionManager.SCENE_CH01_ROAD)
+                return FlowConfigSO.IsRoadEnabledActive();
             return Array.IndexOf(CheckpointScenes, sceneName) >= 0;
         }
 
@@ -65,7 +66,11 @@ namespace MUUKIA
             {
                 case "CH01_Casa": return SceneTransitionManager.SCENE_CH01_HOME;
                 case "CH01_Clinica": return SceneTransitionManager.SCENE_CH01_CLINIC;
-                case "CH01_Carretera": return SceneTransitionManager.SCENE_CH01_ROAD;
+                case "CH01_Carretera":
+                case SceneTransitionManager.SCENE_CH01_ROAD:
+                    return FlowConfigSO.IsRoadEnabledActive()
+                        ? SceneTransitionManager.SCENE_CH01_ROAD
+                        : SceneTransitionManager.SCENE_CH01_OBREGON;
                 case "CH01_Criptas": return SceneTransitionManager.SCENE_CH01_CRYPTS;
                 case SceneTransitionManager.SCENE_MONTAGE_01:
                     return FlowConfigSO.IsMontageEnabledActive()
@@ -117,6 +122,11 @@ namespace MUUKIA
                     {
                         parsed.spawnPointId = "SpawnPoint_Casa";
                     }
+                    parsed.sectionTitle = GetSectionTitle(parsed.sceneName);
+                }
+                else if ((rawScene == SceneTransitionManager.SCENE_CH01_ROAD || rawScene == "CH01_Carretera") && parsed.sceneName == SceneTransitionManager.SCENE_CH01_OBREGON)
+                {
+                    parsed.spawnPointId = "SpawnPoint_Obregon";
                     parsed.sectionTitle = GetSectionTitle(parsed.sceneName);
                 }
                 if (!IsCheckpointScene(parsed.sceneName)) return false;

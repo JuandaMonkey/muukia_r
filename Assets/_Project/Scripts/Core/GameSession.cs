@@ -98,6 +98,10 @@ namespace MUUKIA
                 StopAllCoroutines();
                 StartCoroutine(PrepareGameplayRoutine(scene.name));
             }
+            else if (scene.name == SceneTransitionManager.SCENE_CH01_ROAD && !FlowConfigSO.IsRoadEnabledActive())
+            {
+                LoadGameplayScene(SceneTransitionManager.SCENE_CH01_OBREGON);
+            }
         }
 
         private IEnumerator PrepareGameplayRoutine(string sceneName)

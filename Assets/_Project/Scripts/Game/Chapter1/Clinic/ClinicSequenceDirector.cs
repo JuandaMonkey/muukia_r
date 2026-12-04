@@ -396,7 +396,9 @@ namespace MUUKIA
             yield return new WaitForSeconds(0.50f);
 
             SaveSystem.SaveCheckpoint(SceneTransitionManager.SCENE_CH01_CLINIC, "SpawnPoint_Clinic");
-            string nextScene = SceneTransitionManager.SCENE_CH01_ROAD;
+            string nextScene = SceneTransitionManager.Instance != null
+                ? SceneTransitionManager.Instance.GetNextSceneName(SceneTransitionManager.SCENE_CH01_CLINIC)
+                : (FlowConfigSO.IsRoadEnabledActive() ? SceneTransitionManager.SCENE_CH01_ROAD : SceneTransitionManager.SCENE_CH01_OBREGON);
             if (Application.CanStreamedLevelBeLoaded(nextScene))
             {
                 if (SceneTransitionManager.Instance != null) SceneTransitionManager.Instance.TransitionToScene(nextScene, 0.4f);

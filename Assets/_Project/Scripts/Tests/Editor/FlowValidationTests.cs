@@ -25,10 +25,15 @@ namespace MUUKIA.Tests.EditMode
             for (int i = 0; i < buildScenes.Length; i++)
             {
                 EditorBuildSettingsScene s = buildScenes[i];
-                Assert.IsTrue(s.enabled, $"La escena '{s.path}' en BuildSettings debe estar activa.");
                 Assert.IsTrue(File.Exists(s.path), $"La escena '{s.path}' en BuildSettings no existe en disco.");
                 string name = Path.GetFileNameWithoutExtension(s.path);
-                enabledNames.Add(name);
+                bool optionalOff = (!FlowConfigSO.IsMontageEnabledActive() && name == SceneTransitionManager.SCENE_MONTAGE_01)
+                                || (!FlowConfigSO.IsRoadEnabledActive() && name == SceneTransitionManager.SCENE_CH01_ROAD);
+                if (!optionalOff)
+                {
+                    Assert.IsTrue(s.enabled, $"La escena '{s.path}' en BuildSettings debe estar activa.");
+                }
+                if (s.enabled) enabledNames.Add(name);
 
                 Assert.AreNotEqual("CH01_Casa", name);
                 Assert.AreNotEqual("CH01_Clinica", name);
@@ -61,18 +66,22 @@ namespace MUUKIA.Tests.EditMode
                 for (int i = 0; i < activeChain.Length; i++)
                 {
                     if (activeChain[i] == SceneTransitionManager.SCENE_MONTAGE_01) continue;
+                    if (activeChain[i] == SceneTransitionManager.SCENE_CH01_ROAD) continue;
                     string next = stm.GetNextSceneName(activeChain[i], cfgDefault);
                     Assert.IsTrue(enabledNames.Contains(next),
                         $"El flujo directo desde '{activeChain[i]}' apunta a '{next}', que no existe o no está activa en BuildSettings.");
                 }
                 Assert.AreEqual(SceneTransitionManager.SCENE_CH01_HOME, stm.GetNextSceneName(SceneTransitionManager.SCENE_PR03_RESTOS, cfgDefault));
+                Assert.AreEqual(SceneTransitionManager.SCENE_CH01_OBREGON, stm.GetNextSceneName(SceneTransitionManager.SCENE_CH01_CLINIC, cfgDefault));
                 ScriptableObject.DestroyImmediate(cfgDefault);
 
                 var flowAsset = AssetDatabase.LoadAssetAtPath<FlowConfigSO>("Assets/_Project/Resources/SO_FlowConfig.asset");
                 Assert.NotNull(flowAsset, "Debe existir Assets/_Project/Resources/SO_FlowConfig.asset.");
                 Assert.IsFalse(flowAsset.MontageEnabled, "MontageEnabled debe iniciar false por defecto.");
                 Assert.IsFalse(flowAsset.BridgeCardsEnabled, "BridgeCardsEnabled debe iniciar false por defecto.");
+                Assert.IsFalse(flowAsset.RoadEnabled, "RoadEnabled debe iniciar false por defecto (Clinic -> Obregón).");
                 Assert.AreEqual(SceneTransitionManager.SCENE_CH01_HOME, SaveSystem.NormalizeLegacySceneName(SceneTransitionManager.SCENE_MONTAGE_01));
+                Assert.AreEqual(SceneTransitionManager.SCENE_CH01_OBREGON, SaveSystem.NormalizeLegacySceneName(SceneTransitionManager.SCENE_CH01_ROAD));
             }
             finally
             {

@@ -23,6 +23,7 @@ namespace MUUKIA
         public const bool DefaultSubtitlesEnabled = true;
         public const bool DefaultDialogueAutoFocus = true;
         public const bool DefaultReducedMotion = false;
+        public const bool DefaultReduceCameraEffects = false;
         public const LanguageCode DefaultLanguage = LanguageCode.ES;
 
         public const float MinMouseSensitivity = 0.1f;
@@ -43,6 +44,7 @@ namespace MUUKIA
         private const string KeySubtitles = "MUUKIA_Subtitles";
         private const string KeyDialogueAutoFocus = "MUUKIA_DialogueAutoFocus";
         private const string KeyReducedMotion = "MUUKIA_ReducedMotion";
+        private const string KeyReduceCameraEffects = "MUUKIA_ReduceCameraEffects";
         private const string KeyLanguage = "MUUKIA_Language";
 
         private static bool loaded;
@@ -59,6 +61,7 @@ namespace MUUKIA
         private static bool subtitlesEnabled;
         private static bool dialogueAutoFocus;
         private static bool reducedMotion;
+        private static bool reduceCameraEffects;
         private static LanguageCode language;
 
         /// <summary>Se dispara cada vez que cambia cualquier valor (aplicado en vivo, no necesariamente guardado).</summary>
@@ -77,6 +80,7 @@ namespace MUUKIA
         public static bool SubtitlesEnabled { get { EnsureLoaded(); return subtitlesEnabled; } }
         public static bool DialogueAutoFocus { get { EnsureLoaded(); return dialogueAutoFocus; } }
         public static bool ReducedMotion { get { EnsureLoaded(); return reducedMotion; } }
+        public static bool ReduceCameraEffects { get { EnsureLoaded(); return reduceCameraEffects; } }
         public static LanguageCode Language { get { EnsureLoaded(); return language; } }
 
         /// <summary>True si hay valores aplicados que todavía no se han guardado en disco.</summary>
@@ -114,6 +118,7 @@ namespace MUUKIA
         public static void SetSubtitlesEnabled(bool value) { EnsureLoaded(); subtitlesEnabled = value; RaiseChanged(); }
         public static void SetDialogueAutoFocus(bool value) { EnsureLoaded(); dialogueAutoFocus = value; RaiseChanged(); }
         public static void SetReducedMotion(bool value) { EnsureLoaded(); reducedMotion = value; RaiseChanged(); }
+        public static void SetReduceCameraEffects(bool value) { EnsureLoaded(); reduceCameraEffects = value; RaiseChanged(); }
 
         public static void SetLanguage(LanguageCode lang)
         {
@@ -147,6 +152,7 @@ namespace MUUKIA
             PlayerPrefs.SetInt(KeySubtitles, subtitlesEnabled ? 1 : 0);
             PlayerPrefs.SetInt(KeyDialogueAutoFocus, dialogueAutoFocus ? 1 : 0);
             PlayerPrefs.SetInt(KeyReducedMotion, reducedMotion ? 1 : 0);
+            PlayerPrefs.SetInt(KeyReduceCameraEffects, reduceCameraEffects ? 1 : 0);
             PlayerPrefs.SetInt(KeyLanguage, (int)language);
             PlayerPrefs.Save();
         }
@@ -175,6 +181,7 @@ namespace MUUKIA
             subtitlesEnabled = DefaultSubtitlesEnabled;
             dialogueAutoFocus = DefaultDialogueAutoFocus;
             reducedMotion = DefaultReducedMotion;
+            reduceCameraEffects = DefaultReduceCameraEffects;
             language = DefaultLanguage;
             TextLookup.CurrentLanguage = language;
             Save();
@@ -208,6 +215,7 @@ namespace MUUKIA
             subtitlesEnabled = PlayerPrefs.GetInt(KeySubtitles, DefaultSubtitlesEnabled ? 1 : 0) != 0;
             dialogueAutoFocus = PlayerPrefs.GetInt(KeyDialogueAutoFocus, DefaultDialogueAutoFocus ? 1 : 0) != 0;
             reducedMotion = PlayerPrefs.GetInt(KeyReducedMotion, DefaultReducedMotion ? 1 : 0) != 0;
+            reduceCameraEffects = PlayerPrefs.GetInt(KeyReduceCameraEffects, DefaultReduceCameraEffects ? 1 : 0) != 0;
             int rawLang = PlayerPrefs.GetInt(KeyLanguage, (int)DefaultLanguage);
             language = Enum.IsDefined(typeof(LanguageCode), rawLang) ? (LanguageCode)rawLang : DefaultLanguage;
             TextLookup.CurrentLanguage = language;
