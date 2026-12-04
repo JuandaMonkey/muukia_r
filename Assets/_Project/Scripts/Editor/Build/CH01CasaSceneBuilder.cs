@@ -187,8 +187,8 @@ namespace MUUKIA.BuildTools
             Transform wp1 = MakeWaypoint("WP1_ClearChair", wpRoot, new Vector3(5.25f, 0f, 1.45f));
             Transform wp2 = MakeWaypoint("WP2_NorthComedor", wpRoot, new Vector3(5.35f, 0f, 4.75f));
             Transform wp3 = MakeWaypoint("WP3_EastDoor", wpRoot, new Vector3(10.60f, 0f, 4.80f));
-            Transform wp4 = MakeWaypoint("WP4_Patio", wpRoot, new Vector3(13.60f, 0f, 4.50f));
-            Transform wp5 = MakeWaypoint("WP5_SedanSide", wpRoot, new Vector3(14.00f, 0f, 3.10f));
+            Transform wp4 = MakeWaypoint("WP4_Patio", wpRoot, new Vector3(13.60f, 0f, 2.20f));
+            Transform wp5 = MakeWaypoint("WP5_SedanSide", wpRoot, new Vector3(14.90f, 0f, 1.95f));
 
             var momGo = Spawn(chars.Mother, new Vector3(6.00f, 0f, 1.44f), Quaternion.identity, r);
             motherNpc = momGo.GetComponent(BuildReflect.FindType("MUUKIA.MotherNPC"));
@@ -223,6 +223,11 @@ namespace MUUKIA.BuildTools
 
             // 8. Patio Sedán (x15.2, z3.0, sobre plataforma cochera Y=0.02)
             sedanObj = Spawn(props.SedanGustavo, new Vector3(15.2f, 0.02f, 3.0f), Quaternion.Euler(0f, 90f, 0f), r);
+            var passengerAnchor = new GameObject("PassengerSeat_Copiloto").transform;
+            passengerAnchor.SetParent(sedanObj.transform, false);
+            passengerAnchor.localPosition = new Vector3(0.38f, 0.14f, 0.06f);
+            passengerAnchor.localRotation = Quaternion.identity;
+            BuildReflect.SetObj(motherNpc, "passengerSeatAnchor", passengerAnchor);
             var carExit = sedanObj.GetComponent(BuildReflect.FindType("MUUKIA.CarExitInteractable"));
             BuildReflect.SetObj(carExit, "textTable", so.TextTableMaster);
             BuildReflect.SetBool(carExit, "requireKeysFlag", true);

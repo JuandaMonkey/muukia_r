@@ -35,7 +35,19 @@ namespace MUUKIA.BuildTools
             Spawn("LowerSill_Floor", visualRoot, Box("MESH_VSed_Sill", new Vector3(1.74f, 0.24f, 4.32f), 0.04f), darkTrim, new Vector3(0f, 0.34f, 0f), Vector3.zero, isStatic);
             Spawn("FrontBody_Fenders", visualRoot, Box("MESH_VSed_Front", new Vector3(1.76f, 0.44f, 1.46f), 0.06f), patrolDoor, new Vector3(0f, 0.62f, 1.44f), Vector3.zero, isStatic);
             Spawn("Hood_Slope", visualRoot, Box("MESH_VSed_Hood", new Vector3(1.62f, 0.10f, 1.32f), 0.04f), patrolDoor, new Vector3(0f, 0.86f, 1.38f), new Vector3(6.5f, 0f, 0f), isStatic);
-            Spawn("Cabin_Doors", visualRoot, Box("MESH_VSed_Doors", new Vector3(1.78f, 0.48f, 1.88f), 0.05f), isPolicePatrol ? roofMat : body, new Vector3(0f, 0.64f, -0.06f), Vector3.zero, isStatic);
+            Material doorMat = isPolicePatrol ? roofMat : body;
+            Spawn("DoorPanel_L", visualRoot, Box("MESH_VSed_DoorSide", new Vector3(0.12f, 0.48f, 1.88f), 0.03f), doorMat, new Vector3(-0.83f, 0.64f, -0.06f), Vector3.zero, isStatic);
+            Spawn("DoorPanel_R", visualRoot, Box("MESH_VSed_DoorSide", new Vector3(0.12f, 0.48f, 1.88f), 0.03f), doorMat, new Vector3(0.83f, 0.64f, -0.06f), Vector3.zero, isStatic);
+            // Asientos interiores visibles (piloto, copiloto y banca trasera) + tablero y volante
+            Mesh seatCush = Box("MESH_VSed_SeatC", new Vector3(0.46f, 0.14f, 0.48f), 0.02f);
+            Mesh seatBack = Box("MESH_VSed_SeatB", new Vector3(0.44f, 0.52f, 0.12f), 0.02f);
+            Spawn("Seat_Driver_Cushion", visualRoot, seatCush, darkTrim, new Vector3(-0.38f, 0.54f, 0.06f), Vector3.zero, isStatic);
+            Spawn("Seat_Driver_Back", visualRoot, seatBack, darkTrim, new Vector3(-0.38f, 0.84f, -0.15f), new Vector3(-10f, 0f, 0f), isStatic);
+            Spawn("Seat_Passenger_Cushion", visualRoot, seatCush, darkTrim, new Vector3(0.38f, 0.54f, 0.06f), Vector3.zero, isStatic);
+            Spawn("Seat_Passenger_Back", visualRoot, seatBack, darkTrim, new Vector3(0.38f, 0.84f, -0.15f), new Vector3(-10f, 0f, 0f), isStatic);
+            Spawn("Seat_RearBench", visualRoot, Box("MESH_VSed_RearB", new Vector3(1.36f, 0.46f, 0.48f), 0.02f), darkTrim, new Vector3(0f, 0.68f, -0.78f), Vector3.zero, isStatic);
+            Spawn("Interior_Dash", visualRoot, Box("MESH_VSed_Dash", new Vector3(1.42f, 0.24f, 0.34f), 0.02f), darkTrim, new Vector3(0f, 0.78f, 0.62f), Vector3.zero, isStatic);
+            Spawn("Interior_SteeringWheel", visualRoot, Box("MESH_VSed_Wheel", new Vector3(0.30f, 0.30f, 0.04f), 0.01f), darkTrim, new Vector3(-0.38f, 0.90f, 0.44f), new Vector3(-24f, 0f, 0f), isStatic);
             Spawn("Trunk_Rear", visualRoot, Box("MESH_VSed_Trunk", new Vector3(1.74f, 0.48f, 1.06f), 0.06f), patrolDoor, new Vector3(0f, 0.66f, -1.58f), Vector3.zero, isStatic);
 
             // Cabina superior con techo y vidrio empotrado + pilares A / B / C

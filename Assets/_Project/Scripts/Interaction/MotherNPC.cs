@@ -17,6 +17,7 @@ namespace MUUKIA
         [SerializeField] private MotherLookAtController lookAtController;
         [SerializeField] private Transform walkTargetDoor;
         [SerializeField] private Transform[] walkToCarWaypoints;
+        [SerializeField] private Transform passengerSeatAnchor;
         [SerializeField] private Transform lookTargetPoint;
 
         [Header("Diálogos ScriptableObject")]
@@ -159,6 +160,12 @@ namespace MUUKIA
             if (characterAnimator != null && characterAnimator.runtimeAnimatorController != null)
             {
                 characterAnimator.SetBool(HashIsWalking, false);
+            }
+            if (passengerSeatAnchor != null)
+            {
+                transform.position = passengerSeatAnchor.position;
+                transform.rotation = passengerSeatAnchor.rotation;
+                if (lookAtController != null) lookAtController.SetSeated(true);
             }
             if (onArrived != null) onArrived.Invoke();
         }

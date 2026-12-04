@@ -264,13 +264,13 @@ namespace MUUKIA.BuildTools
             // Pose sentada erguida: muslos sobre silla 0.45m, pies tocando piso y antebrazos sobre regazo/mesa
             var seated = ClipHum(AnimDir + "/CLIP_Mother_SeatedTired.anim", true, 3.6f, (c, l) =>
             {
-                MuscleConst(c, "RootT.y", 0.49f);
-                MuscleConst(c, "Left Upper Leg Front-Back", 0.88f);
-                MuscleConst(c, "Right Upper Leg Front-Back", 0.88f);
-                MuscleConst(c, "Left Lower Leg Stretch", -0.88f);
-                MuscleConst(c, "Right Lower Leg Stretch", -0.88f);
-                MuscleWave(c, "Spine Front-Back", l, -0.09f, -0.04f);
-                MuscleWave(c, "Chest Front-Back", l, -0.05f, 0.00f);
+                MuscleConst(c, "RootT.y", 0.56f);
+                MuscleConst(c, "Left Upper Leg Front-Back", 0.80f);
+                MuscleConst(c, "Right Upper Leg Front-Back", 0.80f);
+                MuscleConst(c, "Left Lower Leg Stretch", -0.80f);
+                MuscleConst(c, "Right Lower Leg Stretch", -0.80f);
+                MuscleWave(c, "Spine Front-Back", l, -0.07f, -0.03f);
+                MuscleWave(c, "Chest Front-Back", l, -0.04f, 0.00f);
                 MuscleConst(c, "Left Arm Down-Up", -0.68f);
                 MuscleConst(c, "Right Arm Down-Up", -0.68f);
                 MuscleConst(c, "Left Arm Front-Back", 0.26f);
@@ -280,12 +280,12 @@ namespace MUUKIA.BuildTools
             });
             var lookDown = ClipHum(AnimDir + "/CLIP_Mother_SeatedLookDown.anim", true, 3.0f, (c, l) =>
             {
-                MuscleConst(c, "RootT.y", 0.49f);
-                MuscleConst(c, "Left Upper Leg Front-Back", 0.88f);
-                MuscleConst(c, "Right Upper Leg Front-Back", 0.88f);
-                MuscleConst(c, "Left Lower Leg Stretch", -0.88f);
-                MuscleConst(c, "Right Lower Leg Stretch", -0.88f);
-                MuscleWave(c, "Spine Front-Back", l, -0.14f, -0.10f);
+                MuscleConst(c, "RootT.y", 0.56f);
+                MuscleConst(c, "Left Upper Leg Front-Back", 0.80f);
+                MuscleConst(c, "Right Upper Leg Front-Back", 0.80f);
+                MuscleConst(c, "Left Lower Leg Stretch", -0.80f);
+                MuscleConst(c, "Right Lower Leg Stretch", -0.80f);
+                MuscleWave(c, "Spine Front-Back", l, -0.12f, -0.08f);
                 MuscleConst(c, "Left Arm Down-Up", -0.68f);
                 MuscleConst(c, "Right Arm Down-Up", -0.68f);
                 MuscleConst(c, "Left Arm Front-Back", 0.24f);
@@ -293,6 +293,13 @@ namespace MUUKIA.BuildTools
                 MuscleConst(c, "Left Forearm Stretch", -0.66f);
                 MuscleConst(c, "Right Forearm Stretch", -0.66f);
                 MuscleConst(c, "Head Nod Down-Up", -0.45f);
+            });
+            var standing = ClipHum(AnimDir + "/CLIP_Mother_IdleStanding.anim", true, 3.0f, (c, l) =>
+            {
+                MuscleConst(c, "RootT.y", 0.84f);
+                MuscleConst(c, "Left Arm Down-Up", -0.72f);
+                MuscleConst(c, "Right Arm Down-Up", -0.72f);
+                MuscleWave(c, "Chest Front-Back", l, -0.02f, 0.02f);
             });
             var walk = ClipHum(AnimDir + "/CLIP_Mother_WalkSlow.anim", true, 1.35f, (c, l) =>
             {
@@ -306,14 +313,24 @@ namespace MUUKIA.BuildTools
             var sm = ctrl.layers[0].stateMachine;
             var sSeated = sm.AddState("Idle_Seated_Tired"); sSeated.motion = seated;
             var sLookDown = sm.AddState("Seated_LookDown"); sLookDown.motion = lookDown;
+            var sStanding = sm.AddState("Idle_Standing"); sStanding.motion = standing;
             var sWalk = sm.AddState("Walk_Slow"); sWalk.motion = walk;
             sm.defaultState = sSeated;
 
             BoolTrans(sSeated, sLookDown, "LookDown", true, 0.35f);
             BoolTrans(sLookDown, sSeated, "LookDown", false, 0.35f);
-            BoolTrans(sSeated, sWalk, "IsWalking", true, 0.25f);
-            BoolTrans(sLookDown, sWalk, "IsWalking", true, 0.25f);
-            BoolTrans(sWalk, sSeated, "IsWalking", false, 0.25f);
+            BoolTrans(sSeated, sStanding, "IsSeated", false, 0.28f);
+            BoolTrans(sLookDown, sStanding, "IsSeated", false, 0.28f);
+            BoolTrans(sStanding, sSeated, "IsSeated", true, 0.32f);
+            BoolTrans(sSeated, sWalk, "IsWalking", true, 0.22f);
+            BoolTrans(sLookDown, sWalk, "IsWalking", true, 0.22f);
+            BoolTrans(sStanding, sWalk, "IsWalking", true, 0.20f);
+            var walkToSeat = sWalk.AddTransition(sSeated); walkToSeat.hasExitTime = false; walkToSeat.duration = 0.25f;
+            walkToSeat.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsWalking");
+            walkToSeat.AddCondition(AnimatorConditionMode.If, 0f, "IsSeated");
+            var walkToStand = sWalk.AddTransition(sStanding); walkToStand.hasExitTime = false; walkToStand.duration = 0.22f;
+            walkToStand.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsWalking");
+            walkToStand.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsSeated");
             EditorUtility.SetDirty(ctrl);
             return ctrl;
         }
