@@ -94,8 +94,8 @@ namespace MUUKIA.BuildTools
             obs1.SetParent(wreck, false);
             obs1.localPosition = PrologueMetrics.LocalObstacle1;
             PrologueBlockoutUtil.CreateBox(obs1, "Overhead_Beam", new Vector3(0f, gapH + 0.16f, 0f), new Vector3(2.38f, 0.32f, 0.45f), pal.Accent);
-            PrologueBlockoutUtil.CreateBox(obs1, "SideDebris_L", new Vector3(-0.80f, gapH * 0.5f, 0f), new Vector3(0.75f, gapH, 0.45f), pal.BusSeat);
-            PrologueBlockoutUtil.CreateBox(obs1, "SideDebris_R", new Vector3(0.80f, gapH * 0.5f, 0f), new Vector3(0.75f, gapH, 0.45f), pal.BusSeat);
+            PrologueBlockoutUtil.CreateBox(obs1, "SideDebris_L", new Vector3(-0.92f, gapH * 0.5f, 0f), new Vector3(0.60f, gapH, 0.45f), pal.BusSeat);
+            PrologueBlockoutUtil.CreateBox(obs1, "SideDebris_R", new Vector3(0.92f, gapH * 0.5f, 0f), new Vector3(0.60f, gapH, 0.45f), pal.BusSeat);
             var crawlCol = obs1.gameObject.AddComponent<BoxCollider>();
             crawlCol.isTrigger = true;
             crawlCol.center = new Vector3(0f, 0.55f, 0f);

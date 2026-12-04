@@ -55,12 +55,12 @@ namespace MUUKIA.BuildTools
             if (blindsPrefab != null)
             {
                 PrologueArtPassUtil.SpawnVisualPrefab(blindsPrefab, det, "Visual_EastWindowBlinds",
-                    new Vector3(7.50f, 0.95f, 4.00f), new Vector3(0f, 90f, 0f), new Vector3(1.00f, 0.9293f, 0.82f), true);
+                    new Vector3(7.50f, 0.95f, 2.25f), new Vector3(0f, 90f, 0f), new Vector3(1.00f, 0.9293f, 0.82f), true);
             }
             else
             {
                 Mesh wf = PrologueArtPassUtil.LoadMesh("Assets/_Project/Art/Meshes/Architecture/MESH_WindowFrame.asset");
-                PrologueArtPassUtil.AddVisualMesh(det, "EastWindowFrame", wf, new Vector3(7.50f, 0.95f, 4.00f), new Vector3(0f, 90f, 0f), new Vector3(1f, 0.9293f, 0.82f), mats.WoodDarkWorn, true);
+                PrologueArtPassUtil.AddVisualMesh(det, "EastWindowFrame", wf, new Vector3(7.50f, 0.95f, 2.25f), new Vector3(0f, 90f, 0f), new Vector3(1f, 0.9293f, 0.82f), mats.WoodDarkWorn, true);
             }
 
             // Marcos de puertas estrictamente fuera de los vanos libres 0.90 x 2.10 m

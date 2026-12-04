@@ -146,7 +146,8 @@ namespace MUUKIA.BuildTools
 
             PrologueBlockoutUtil.CreateBox(house, "Wall_West", new Vector3(0f, 1.25f, 4.0f), new Vector3(0.20f, 2.50f, 8.0f), pal.Wall);
             PrologueBlockoutUtil.CreateBox(house, "Wall_North", new Vector3(3.75f, 1.25f, 8.0f), new Vector3(7.50f, 2.50f, 0.20f), pal.Wall);
-            PrologueBlockoutUtil.CreateWallWithOpening(house, "Wall_East_Window", new Vector3(7.50f, 0f, 4.0f), 90f, 8.0f, 0.20f, 2.50f, 1.40f, 0.95f, 1.15f, pal.Wall);
+            PrologueBlockoutUtil.CreateWallWithOpening(house, "Wall_East_Window", new Vector3(7.50f, 0f, 2.25f), 90f, 4.50f, 0.20f, 2.50f, 1.40f, 0.95f, 1.15f, pal.Wall);
+            PrologueBlockoutUtil.CreateBox(house, "Wall_East_North", new Vector3(7.50f, 1.25f, 6.25f), new Vector3(0.20f, 2.50f, 3.50f), pal.Wall);
             PrologueBlockoutUtil.CreateWallWithOpening(house, "Wall_South_FrontDoor", new Vector3(3.75f, 0f, 0f), 0f, 7.50f, 0.20f, 2.50f, 0.90f, 0f, 2.10f, pal.Wall);
 
             PrologueBlockoutUtil.CreateWallWithOpening(house, "Wall_Bedroom_South", new Vector3(2.25f, 0f, 4.50f), 0f, 4.50f, 0.15f, 2.50f, 0.90f, 0f, 2.10f, pal.Wall);

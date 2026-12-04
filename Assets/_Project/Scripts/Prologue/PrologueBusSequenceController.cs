@@ -25,7 +25,7 @@ namespace MUUKIA
         [SerializeField] private float statueLeanAngleZ = 12f;
         [SerializeField] private float statueFallTargetAngleZ = 92f;
         [SerializeField] private float impactTime = PrologueBusMotionMath.ImpactTime;
-        [SerializeField] private float fadeStartTime = 22.30f;
+        [SerializeField] private float fadeStartTime = 21.05f;
         [SerializeField] private float impactLateralTargetX = 1.20f;
         [SerializeField] private float impactYawTarget = -22.0f;
 
@@ -169,7 +169,7 @@ namespace MUUKIA
             if (!fadeTriggered && elapsed >= fadeStartTime)
             {
                 fadeTriggered = true;
-                effects?.FadeOverlay(1f, Mathf.Max(0.4f, totalDuration - fadeStartTime));
+                effects?.FadeOverlay(1f, 0.45f);
             }
 
             if (elapsed >= totalDuration)

@@ -21,9 +21,9 @@ namespace MUUKIA
         public const float GustavoSlopeLimit = 45f;
         public const float PrologueMotherHeight = 1.64f;
 
-        // Hueco de gateo en PR03_Restos (0.78 m local sobre piso inclinado => ~0.74 m vertical real en mundo >= 0.70 m)
-        public const float CrawlGapHeight = 0.78f;
-        public const float CrawlGapWidth = 0.85f;
+        // Hueco de gateo/agachado en PR03_Restos (0.96 m local => ~0.92 m vertical real para pasar agachado o gateando)
+        public const float CrawlGapHeight = 0.96f;
+        public const float CrawlGapWidth = 1.05f;
 
         // Autobús escolar/foráneo (ancho exterior 2.60 m = muros 2*0.10 + 2+2 asientos 0.42 + moldura 0.04 + pasillo 0.64)
         public const float BusLength = 10.60f;
@@ -45,9 +45,9 @@ namespace MUUKIA
         public static readonly Vector3 LocalObstacle2 = new Vector3(0.00f, BusFloorY, 2.80f);
         public static readonly Vector3 LocalPuntoB = new Vector3(0.15f, 0.97f, 6.25f);
 
-        // Posiciones exteriores compartidas de PR03_Restos
+        // Posiciones exteriores compartidas de PR03_Restos (Muukia cerca al bajar del camión)
         public static readonly Vector3 WorldTriggerCPos = new Vector3(0.80f, 0.90f, 314.00f);
-        public static readonly Vector3 WorldDancerPos = new Vector3(6.80f, 0.00f, 354.00f);
+        public static readonly Vector3 WorldDancerPos = new Vector3(3.20f, 0.00f, 327.50f);
 
         // Claves de inventario y banderas narrativas del Prólogo
         public const string FlagHasMirror = "HasMirror";
