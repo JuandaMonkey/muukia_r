@@ -17,6 +17,22 @@ MonoBehaviour:
   objInvestigateAbyss: {fileID: 11400000, guid: e5da479d6f27a2548b51ee8cb38a8d8c, type: 2}
   diaryMaderosOrigin: {fileID: 11400000, guid: a61b4507d20e59e4c8ca4d438c9b975d, type: 2}
   cues:
+  - cueId: sofi_door
+    speakerKey: speaker.crypts.sofi
+    textKey: dlg.ch01.s7.sofi_door
+    fallbackSpeaker: SOFI (V.O.)
+    fallbackText: "Gus\u2026 \xBFpor qu\xE9 tardaste tanto en venir por m\xED?"
+    clip: {fileID: 8300000, guid: 38cbdf931e6cef74fbe1a76419358b60, type: 3}
+    displaySeconds: 2.8
+    isThought: 0
+  - cueId: gus_door_thought
+    speakerKey: 
+    textKey: dlg.ch01.s7.gus_door_thought
+    fallbackSpeaker: 
+    fallbackText: "No\u2026 no puede ser ella."
+    clip: {fileID: 0}
+    displaySeconds: 2.4
+    isThought: 1
   - cueId: gus_thought_maderos
     speakerKey: 
     textKey: dlg.ch01.s7.gus_thought_maderos

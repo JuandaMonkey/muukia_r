@@ -39,6 +39,8 @@ namespace MUUKIA.BuildTools
                 ("obj.ch01.s7.abyss.desc", "Acércate a la abertura con la escalera descendente."),
                 ("speaker.crypts.gustavo", "GUSTAVO"),
                 ("speaker.crypts.sofi", "SOFI (V.O.)"),
+                ("dlg.ch01.s7.sofi_door", "Gus… ¿por qué tardaste tanto en venir por mí?"),
+                ("dlg.ch01.s7.gus_door_thought", "No… no puede ser ella."),
                 ("dlg.ch01.s7.gus_thought_maderos", "¿Qué hacía este lugar debajo de las criptas?"),
                 ("dlg.ch01.s7.gus_impossible", "No… esto no puede ser."),
                 ("dlg.ch01.s7.sofi_gus", "Gus…"),
@@ -78,6 +80,7 @@ namespace MUUKIA.BuildTools
                 (t, r) => ObregonDataAndAudioBuilder.SampleStep(t, r, 175f, 0.036f, 0.22f));
             AudioClip voSofiCall = ObregonDataAndAudioBuilder.EnsureClip(AudioDir + "/AUD_Crypts_VO_SofiGus.wav", 1.5f, false, 708, forceRegenAudio, (t, r) => SampleChildEchoVoice(t, r, 410f, 1.4f, false));
             AudioClip voSofiFound = ObregonDataAndAudioBuilder.EnsureClip(AudioDir + "/AUD_Crypts_VO_SofiFound.wav", 1.9f, false, 709, forceRegenAudio, (t, r) => SampleChildEchoVoice(t, r, 340f, 1.8f, true));
+            AudioClip voSofiDoor = ObregonDataAndAudioBuilder.EnsureClip(AudioDir + "/AUD_Crypts_VO_SofiDoor.wav", 2.1f, false, 710, forceRegenAudio, (t, r) => SampleChildEchoVoice(t, r, 385f, 2.0f, false));
 
             var data = BuildReflect.LoadOrCreateSO(DataDir + "/SO_Crypts_NarrativeData.asset", "MUUKIA.CryptsNarrativeDataSO") as CryptsNarrativeDataSO;
             data.name = "SO_Crypts_NarrativeData";
@@ -94,6 +97,8 @@ namespace MUUKIA.BuildTools
             data.concreteStep = clipStep;
             data.cues.Clear();
 
+            AddCue(data, "sofi_door", "speaker.crypts.sofi", "dlg.ch01.s7.sofi_door", "SOFI (V.O.)", "Gus… ¿por qué tardaste tanto en venir por mí?", voSofiDoor, 2.8f, false);
+            AddCue(data, "gus_door_thought", string.Empty, "dlg.ch01.s7.gus_door_thought", string.Empty, "No… no puede ser ella.", null, 2.4f, true);
             AddCue(data, "gus_thought_maderos", string.Empty, "dlg.ch01.s7.gus_thought_maderos", string.Empty, "¿Qué hacía este lugar debajo de las criptas?", null, 2.8f, true);
             AddCue(data, "gus_impossible", "speaker.crypts.gustavo", "dlg.ch01.s7.gus_impossible", "GUSTAVO", "No… esto no puede ser.", null, 2.3f, false);
             AddCue(data, "sofi_gus", "speaker.crypts.sofi", "dlg.ch01.s7.sofi_gus", "SOFI (V.O.)", "Gus…", voSofiCall, 2.0f, false);

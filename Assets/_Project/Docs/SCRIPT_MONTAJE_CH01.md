@@ -208,6 +208,12 @@ Objetivo: Explorar las criptas y descubrir el origen de los pasadizos subterrán
 
 Gustavo atraviesa la puerta y llega a una zona diferente del laberinto.
 
+Desde el otro lado de la puerta de acceso, se escucha la voz de Sofi:
+
+SOFI (V.O.): Gus… ¿por qué tardaste tanto en venir por mí?
+
+GUSTAVO (PENSAMIENTO): No… no puede ser ella.
+
 El lugar parece mucho más antiguo. Hay nichos, estructuras de piedra, restos de herramientas y paredes con marcas extrañas.
 
 El jugador recupera el control y puede explorar.

@@ -91,6 +91,19 @@ namespace MUUKIA
             }
 
             StartCoroutine(WaterDripRoutine());
+            StartCoroutine(PlayArrivalDoorBeat());
+        }
+
+        private IEnumerator PlayArrivalDoorBeat()
+        {
+            yield return new WaitForSeconds(0.55f);
+            if (CurrentState == CryptsState.ExploringCrypts)
+            {
+                PlayCue("sofi_door", sfxSource);
+                yield return new WaitForSeconds(3.0f);
+                if (CurrentState == CryptsState.ExploringCrypts)
+                    PlayCue("gus_door_thought", null);
+            }
         }
 
         private void Update()

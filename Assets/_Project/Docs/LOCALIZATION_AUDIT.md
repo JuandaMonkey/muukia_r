@@ -1,6 +1,6 @@
 # MUUKIA — Auditoría de Localización (`LOCALIZATION_AUDIT.md`)
 
-- **Tabla maestra:** `Assets/_Project/ScriptableObjects/Localization/SO_TextTable_Master.asset` (345 entradas)
+- **Tabla maestra:** `Assets/_Project/ScriptableObjects/Localization/SO_TextTable_Master.asset` (347 entradas)
 - **Bootstrap garantizado en Resources:** OK (`SO_LocalizationBootstrap.asset`)
 - **Claves faltantes en ES:** 0
 - **Diferencias de formato (normalizadas):** 0
