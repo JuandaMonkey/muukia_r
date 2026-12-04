@@ -53,37 +53,7 @@ namespace MUUKIA.BuildTools
             CharacterFactory.CharacterLibrary chars, PrefabFactory_Props.PropsPrefabLibrary props,
             ScriptableObjectFactory.SoLibrary so, InputActionAsset actions, Chapter1S3SoFactory.SoSet s3)
         {
-            BuildReflect.EnsureDir(ObregonDir);
-            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            var env = new GameObject("[CH01_04_Obregon] Blockout").transform;
-            SceneMigrationUtil.CreateMetricReferenceGauges(env, new Vector3(-17f, 0f, -10f), mats.ConcreteBlock);
-            Box(env, "Street_Surface", new Vector3(0f, -0.18f, 0f), new Vector3(48f, 0.35f, 48f), mats.ConcretePatio);
-            BuildStreetFacades(env, mats);
-            GameObject accessBarrier = BuildCrimePerimeter(env, mats);
-            BuildCastlePlaceholder(env, mats);
-            ApplyOutdoorLighting("Obregon_Afternoon_Lighting", new Color(1f, 0.67f, 0.43f));
-
-            GameObject player = CH01ClinicSceneBuilder.BuildPlayerForScene(audio, chars, so, actions, out Camera cam);
-            PlacePlayer(player, new Vector3(-13f, 0.05f, -14f), new Vector3(1f, 0f, 0.35f), "SpawnPoint_Obregon");
-            BuildGameplayUI(so.TextTableMaster as TextTableSO, s3.ObregonObjective);
-
-            GameObject neighbor = SpawnCharacter(null, env, "Vecino", new Vector3(-4f, 0f, 1f), new Vector3(1f, 0f, 0f));
-            NeighborNPC npc = neighbor.AddComponent<NeighborNPC>();
-            npc.Configure(s3.NeighborDialogue as DialogueSequenceSO, so.TextTableMaster as TextTableSO);
-            AddEvidence(env, "evidence_obregon_perimeter", new Vector3(-7f, 1.2f, 5f), mats.MetalRustCorrugated, s3.ObregonObjective, "ch01_s4_evidence_perimeter");
-            AddEvidence(env, "evidence_obregon_site_marker", new Vector3(7f, 1.2f, -2f), mats.PaperPrinted, s3.ObregonObjective, "ch01_s4_evidence_marker");
-            AddExit(env, new Vector3(19f, 0.9f, 17f), SceneTransitionManager.SCENE_CH01_CRASH,
-                "ch01_04_obregon_end", s3.ObregonObjective.ObjectiveId);
-
-            ObregonSceneConfigSO config = AssetDatabase.LoadAssetAtPath<ObregonSceneConfigSO>(Chapter1S3SoFactory.ObregonConfigPath);
-            var configHost = new GameObject("[CH01_04_Obregon] Config");
-            GameObject victimPlaceholder = Spawn(env, "Victim_PLACEHOLDER_NoBody", new Vector3(2f, 0.08f, 1.5f), new Vector3(1.2f, 0.14f, 0.7f), mats.MetalBrushed);
-            Collider victimCollider = victimPlaceholder.GetComponent<Collider>();
-            if (victimCollider != null) victimCollider.isTrigger = true;
-            configHost.AddComponent<ObregonSceneConfigHolder>().Configure(config, accessBarrier, victimPlaceholder);
-            CH01V2RoadAndS4ArtPass.ApplyObregon(env, mats, props);
-            BuildReflect.AssignSceneAudioMixerGroups();
-            EditorSceneManager.SaveScene(scene, ObregonPath);
+            ObregonSceneBuilder.BuildObregonScene(mats, audio, chars, so, actions);
         }
 
         private static void BuildStreetFacades(Transform root, MaterialFactory.MaterialLibrary mats)

@@ -64,6 +64,13 @@ namespace MUUKIA
             ApplyObjectiveVisuals(primary, playSound: primary != null);
         }
 
+        public void SetCustomProgressText(string header, string desc)
+        {
+            if (headerText != null && !string.IsNullOrEmpty(header)) headerText.text = header;
+            if (descriptionText != null) descriptionText.text = desc ?? string.Empty;
+            FadeTo(1f, holdAndFadeOut: autoFadeOut);
+        }
+
         private void ApplyObjectiveVisuals(ObjectiveState primary, bool playSound)
         {
             if (primary == null)
