@@ -22,7 +22,6 @@ namespace MUUKIA.BuildTools
         public const string CryptsPath = CryptsDir + "/CH01_07_Crypts.unity";
         public const string EndDir = "Assets/_Project/Scenes/Chapter1/CH01_End";
         public const string EndPath = EndDir + "/CH01_End.unity";
-        private const string PursuitNavPath = PursuitDir + "/CH01_06_Pursuit_NavMesh.asset";
 
         public static void BuildCrash(MaterialFactory.MaterialLibrary mats, CharacterFactory.CharacterLibrary chars,
             AudioFactory.AudioLibrary audio, ScriptableObjectFactory.SoLibrary so, InputActionAsset actions, Chapter1S4SoFactory.SoSet data)
@@ -61,38 +60,7 @@ namespace MUUKIA.BuildTools
         public static void BuildPursuit(MaterialFactory.MaterialLibrary mats, AudioFactory.AudioLibrary audio,
             CharacterFactory.CharacterLibrary chars, ScriptableObjectFactory.SoLibrary so, InputActionAsset actions, Chapter1S4SoFactory.SoSet data)
         {
-            BuildReflect.EnsureDir(PursuitDir);
-            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            Transform env = Root("[CH01_06_Pursuit] Ruta guiada", mats, new Vector3(-11f, 0f, -15f));
-            CH01OutdoorSceneBuilder.Box(env, "Pursuit_Path", new Vector3(0f, -0.18f, 11f), new Vector3(14f, 0.35f, 68f), mats.ConcreteBlock);
-            CH01OutdoorSceneBuilder.Box(env, "Pursuit_Wall_W", new Vector3(-8.2f, 2.1f, 11f), new Vector3(1.2f, 4.2f, 68f), mats.DesertRidge);
-            CH01OutdoorSceneBuilder.Box(env, "Pursuit_Wall_E", new Vector3(8.2f, 2.1f, 11f), new Vector3(1.2f, 4.2f, 68f), mats.DesertRidge);
-            AddDesertSilhouettes(env, mats);
-            CH01OutdoorSceneBuilder.ApplyOutdoorLighting("Pursuit_BlueHour", new Color(0.42f, 0.50f, 0.72f));
-            var surface = env.gameObject.AddComponent<NavMeshSurface>();
-            surface.collectObjects = CollectObjects.Children;
-            surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
-            surface.BuildNavMesh();
-            PersistNavMesh(surface);
-
-            GameObject player = CH01ClinicSceneBuilder.BuildPlayerForScene(audio, chars, so, actions, out _);
-            CH01OutdoorSceneBuilder.PlacePlayer(player, new Vector3(0f, 0.05f, -17f), Vector3.forward, "SpawnPoint_Pursuit");
-            CH01OutdoorSceneBuilder.BuildGameplayUI(so.TextTableMaster as TextTableSO, data.PursuitObjective);
-            Transform enemy = CreatePursuer(mats, new Vector3(0f, 0.05f, -8f));
-            Transform[] route = new Transform[5];
-            float[] routeZ = { -1f, 9f, 19f, 29f, 38f };
-            for (int i = 0; i < routeZ.Length; i++) route[i] = Waypoint(env, "Pursuit_WP_" + i, new Vector3(0f, 0.05f, routeZ[i]));
-            ChaseDirector director = enemy.GetComponent<ChaseDirector>();
-            director.Configure(data.ChaseProfile, route, data.PursuitObjective.ObjectiveId);
-            var start = CH01OutdoorSceneBuilder.Box(env, "Trigger_PursuitStart", new Vector3(0f, 1f, -13f), new Vector3(12f, 2.5f, 1.2f), null, true);
-            start.AddComponent<ChaseStartTrigger>().Configure(director);
-            AddKinematicTriggerBody(start);
-            var finish = CH01OutdoorSceneBuilder.Box(env, "Trigger_PursuitEscape", new Vector3(0f, 1f, 41f), new Vector3(12f, 2.5f, 2f), null, true);
-            finish.AddComponent<ChaseFinishTrigger>().Configure(director);
-            AddKinematicTriggerBody(finish);
-            CH01V2RoadAndS4ArtPass.ApplyPursuit(env, mats, null);
-            BuildReflect.AssignSceneAudioMixerGroups();
-            SaveScene(scene, PursuitPath);
+            PursuitSceneBuilder.BuildPursuitScene(mats, audio, chars, so, actions);
         }
 
         public static void BuildCrypts(MaterialFactory.MaterialLibrary mats, AudioFactory.AudioLibrary audio,
@@ -156,33 +124,6 @@ namespace MUUKIA.BuildTools
             return root;
         }
 
-        private static Transform Waypoint(Transform parent, string name, Vector3 pos)
-        {
-            var go = new GameObject(name); go.transform.SetParent(parent, false); go.transform.position = pos;
-            go.hideFlags = HideFlags.HideInHierarchy;
-            return go.transform;
-        }
-
-        private static Transform CreatePursuer(MaterialFactory.MaterialLibrary mats, Vector3 position)
-        {
-            GameObject enemy = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            enemy.name = "Shadow_Pursuer_Abstract_NoCulturalInsignia"; enemy.transform.position = position; enemy.transform.localScale = new Vector3(0.72f, 0.95f, 0.72f);
-            Renderer renderer = enemy.GetComponent<Renderer>(); if (renderer != null) renderer.sharedMaterial = mats.WoodDark;
-            NavMeshAgent agent = enemy.AddComponent<NavMeshAgent>(); agent.radius = 0.34f; agent.height = 1.8f; agent.speed = 2.65f; agent.acceleration = 7f;
-            enemy.AddComponent<ChaseDirector>();
-            return enemy.transform;
-        }
-
-        private static void AddDesertSilhouettes(Transform env, MaterialFactory.MaterialLibrary mats)
-        {
-            for (int i = 0; i < 10; i++)
-            {
-                float z = -11f + i * 5.2f;
-                CH01OutdoorSceneBuilder.Box(env, "Ridge_W_" + i, new Vector3(-12f - (i % 2) * 1.4f, 2f + (i % 3), z), new Vector3(6f, 5f + (i % 3), 8f), mats.DesertRidge);
-                CH01OutdoorSceneBuilder.Box(env, "Ridge_E_" + i, new Vector3(12f + (i % 2), 2f + (i % 2), z + 2f), new Vector3(6f, 5f, 8f), mats.DesertRidge);
-            }
-        }
-
         private static Light[] CreateRouteLights(Transform env, MaterialFactory.MaterialLibrary mats, int count)
         {
             var lights = new Light[count];
@@ -234,21 +175,6 @@ namespace MUUKIA.BuildTools
             TMP_Text text = go.GetComponent<TMP_Text>(); text.font = font; text.fontSize = size;
             text.color = new Color(0.92f, 0.88f, 0.81f); text.alignment = TextAlignmentOptions.Center; text.raycastTarget = false;
             return text;
-        }
-
-        private static void PersistNavMesh(NavMeshSurface surface)
-        {
-            NavMeshData generated = surface.navMeshData;
-            if (generated == null) throw new System.InvalidOperationException("CH01_06_Pursuit: NavMeshSurface no generó NavMeshData.");
-            NavMeshData existing = AssetDatabase.LoadAssetAtPath<NavMeshData>(PursuitNavPath);
-            if (existing == null) AssetDatabase.CreateAsset(generated, PursuitNavPath);
-            else
-            {
-                EditorUtility.CopySerialized(generated, existing);
-                surface.RemoveData(); surface.navMeshData = existing; surface.AddData();
-                Object.DestroyImmediate(generated);
-            }
-            EditorUtility.SetDirty(surface); AssetDatabase.SaveAssets();
         }
 
         private static void AddKinematicTriggerBody(GameObject trigger)

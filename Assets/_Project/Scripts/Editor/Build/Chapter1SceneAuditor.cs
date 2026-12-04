@@ -151,17 +151,10 @@ namespace MUUKIA.BuildTools
             EditorSceneManager.OpenScene(CH01S4SceneBuilder.PursuitPath, OpenSceneMode.Single); Physics.SyncTransforms();
             CheckBaseScene("CH01_06_Pursuit", findings, info);
             RequireSceneObject("CH01_06_Pursuit", "SpawnPoint_Pursuit", findings);
-            RequireSceneObject("CH01_06_Pursuit", "Trigger_PursuitStart", findings);
-            RequireSceneObject("CH01_06_Pursuit", "Trigger_PursuitEscape", findings);
-            ChaseDirector chase = UnityEngine.Object.FindAnyObjectByType<ChaseDirector>();
-            if (chase == null) findings.Add("CH01_06_Pursuit: falta ChaseDirector.");
-            NavMeshSurface surface = UnityEngine.Object.FindAnyObjectByType<NavMeshSurface>();
-            if (surface == null || surface.navMeshData == null) findings.Add("CH01_06_Pursuit: falta NavMeshSurface/NavMeshData bakeado.");
-            else AuditNavMeshRoute("CH01_06_Pursuit", new Vector3(0f, 0.05f, -17f), new Vector3(0f, 0.05f, 36f), findings, info);
-            AuditWaypointChain("CH01_06_Pursuit", new[]
-            {
-                new Vector3(0f, 0.05f, -17f), new Vector3(0f, 0.05f, -1f), new Vector3(0f, 0.05f, 9f), new Vector3(0f, 0.05f, 19f), new Vector3(0f, 0.05f, 29f), new Vector3(0f, 0.05f, 36f)
-            }, findings, info);
+            if (!PursuitReachabilityAuditor.RunAudit(out string auditMsg))
+                findings.Add("CH01_06_Pursuit: " + auditMsg);
+            else
+                info.Add(auditMsg);
         }
 
         private static void AuditCryptsIfExists(List<string> findings, List<string> info)

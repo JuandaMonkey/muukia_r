@@ -43,6 +43,7 @@ namespace MUUKIA.BuildTools
                 ValidateCH01Home(errors, warnings);
                 ValidateCH01Clinic(errors, warnings);
                 ValidateCH01Obregon(errors, warnings);
+                ValidateCH01Pursuit(errors, warnings);
                 ScriptCompletenessValidator.Run(failOnPending: false, out _);
             }
             finally
@@ -288,6 +289,17 @@ namespace MUUKIA.BuildTools
             RequireComp("CH01_04_Obregon", "MUUKIA.EvidenceTarget", errors);
             RequireComp("CH01_04_Obregon", "MUUKIA.NeighborNPC", errors);
             CheckFontsAndAudio("CH01_04_Obregon", errors, warnings);
+        }
+
+        private static void ValidateCH01Pursuit(List<string> errors, List<string> warnings)
+        {
+            string p = PursuitSceneBuilder.ScenePath;
+            if (!OpenScene(p, "CH01_06_Pursuit", errors)) return;
+            CheckMissingScriptsAndPinkMaterials("CH01_06_Pursuit", errors);
+            RequireComp("CH01_06_Pursuit", "PlayerMovement", errors);
+            RequireComp("CH01_06_Pursuit", "MUUKIA.PursuitSequenceDirector", errors);
+            RequireComp("CH01_06_Pursuit", "MUUKIA.PursuitExitDoorInteractable", errors);
+            CheckFontsAndAudio("CH01_06_Pursuit", errors, warnings);
         }
 
         private static bool OpenScene(string path, string label, List<string> errors)

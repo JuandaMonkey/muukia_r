@@ -103,8 +103,10 @@ namespace MUUKIA.BuildTools
         }
 
         public static GameObject SpawnBox(Transform parent, string goName, string meshName, Vector3 pos, Vector3 rot, Vector3 size, float bevel, float uvScale, Material mat, bool isStatic = true, bool withCollider = true, float aoDark = 0.78f)
+            => SpawnBoxInPath($"{MeshDir}/{meshName}.asset", parent, goName, meshName, pos, rot, size, bevel, uvScale, mat, isStatic, withCollider, aoDark);
+
+        public static GameObject SpawnBoxInPath(string meshAssetPath, Transform parent, string goName, string meshName, Vector3 pos, Vector3 rot, Vector3 size, float bevel, float uvScale, Material mat, bool isStatic = true, bool withCollider = true, float aoDark = 0.78f)
         {
-            string path = $"{MeshDir}/{meshName}.asset";
             var b = new MeshBuilderUtil();
             b.AddBevelBox(Vector3.zero, size, bevel, uvScale, 0f, 2);
             Mesh m = b.ToMesh(false);
@@ -122,7 +124,7 @@ namespace MUUKIA.BuildTools
                 m.colors = cols;
             }
             m.name = meshName;
-            m = MeshBuilderUtil.PersistMeshAsset(path, m);
+            m = MeshBuilderUtil.PersistMeshAsset(meshAssetPath, m);
 
             var go = new GameObject(goName);
             go.transform.SetParent(parent, false);
@@ -136,7 +138,7 @@ namespace MUUKIA.BuildTools
             return go;
         }
 
-        private static Material Decay(string path, Shader sh, Texture2D alb, Texture2D nrm, Texture2D dec, Color tint, float metal, float smooth, float dirt, float grunge)
+        public static Material Decay(string path, Shader sh, Texture2D alb, Texture2D nrm, Texture2D dec, Color tint, float metal, float smooth, float dirt, float grunge)
         {
             Material m = LoadMat(path, sh);
             m.SetColor("_BaseColor", tint); m.SetTexture("_BaseMap", alb); m.SetTexture("_BumpMap", nrm); m.SetTexture("_DecayMaskMap", dec);
@@ -163,7 +165,7 @@ namespace MUUKIA.BuildTools
             m.enableInstancing = true; EditorUtility.SetDirty(m); return m;
         }
 
-        private static Material LoadMat(string path, Shader sh)
+        public static Material LoadMat(string path, Shader sh)
         {
             Material m = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, path); } else if (m.shader != sh) m.shader = sh;
@@ -205,7 +207,7 @@ namespace MUUKIA.BuildTools
             t.SetPixels(px); t.Apply(); return SavePng(path, t, false);
         }
 
-        private static Texture2D MakeSoftNormal(string path)
+        public static Texture2D MakeSoftNormal(string path)
         {
             var t = new Texture2D(128, 128, TextureFormat.RGBA32, true, true); var px = new Color[128 * 128];
             for (int y = 0; y < 128; y++) for (int x = 0; x < 128; x++)
@@ -217,7 +219,7 @@ namespace MUUKIA.BuildTools
             t.SetPixels(px); t.Apply(); return SavePng(path, t, true);
         }
 
-        private static Texture2D MakeSoftDecay(string path)
+        public static Texture2D MakeSoftDecay(string path)
         {
             var t = new Texture2D(128, 128, TextureFormat.RGBA32, true, true); var px = new Color[128 * 128];
             for (int y = 0; y < 128; y++) for (int x = 0; x < 128; x++)
@@ -244,7 +246,7 @@ namespace MUUKIA.BuildTools
             t.SetPixels(px); t.Apply(); return SavePng(path, t, false);
         }
 
-        private static Texture2D SavePng(string path, Texture2D tex, bool isNormal, bool isLinear = false)
+        public static Texture2D SavePng(string path, Texture2D tex, bool isNormal, bool isLinear = false)
         {
             File.WriteAllBytes(path, tex.EncodeToPNG()); Object.DestroyImmediate(tex);
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
