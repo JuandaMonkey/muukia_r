@@ -34,9 +34,9 @@ namespace MUUKIA.BuildTools
                 ("obj.ch01.s6.escape.desc", "Adéntrate en los pasillos subterráneos tras la silueta."),
                 ("obj.ch01.s7.crypts.title", "Explora las criptas"),
                 ("obj.ch01.s7.crypts.desc", "Avanza con cuidado en la oscuridad."),
-                ("dlg.ch01.end.sofi.pending", "[PENDIENTE DE GUION]"),
-                ("speaker.ch01.end.sofi.pending", "SOFI [PENDIENTE DE GUION]"),
-                ("ch01.end.credits.pending", "CRÉDITOS DEL CAPÍTULO · [PENDIENTE DE GUION]")
+                ("dlg.ch01.end.sofi.pending", "Gus… ya estás aquí."),
+                ("speaker.ch01.end.sofi.pending", "SOFI (V.O.)"),
+                ("ch01.end.credits.pending", "MUUKIA — FIN DEL CAPÍTULO 1\n\nGracias por jugar")
             };
             Chapter1SoFactory.UpsertTextEntries(table, entries);
             var crash = Objective(CrashDir + "/SO_Objective_CH01_S5_Crash.asset", "ch01_s5_crash", "obj.ch01.s5.crash.title", "obj.ch01.s5.crash.desc", table);
@@ -47,8 +47,8 @@ namespace MUUKIA.BuildTools
             var voice = BuildReflect.LoadOrCreateSO(EndDir + "/SO_Dialogue_CH01_End_SofiPending.asset", "MUUKIA.DialogueSequenceSO") as DialogueSequenceSO;
             voice.sequenceId = "ch01_end_sofi_pending"; voice.textTable = table; voice.steps.Clear();
             voice.steps.Add(new DialogueStep { stepType = DialogueStepType.Line, speakerKey = "speaker.ch01.end.sofi.pending",
-                textKey = "dlg.ch01.end.sofi.pending", fallbackSpeaker = "SOFI [PENDIENTE DE GUION]",
-                fallbackText = "[PENDIENTE DE GUION]", autoAdvance = true, autoAdvanceDelay = 1.4f, typewriterSpeed = 0.025f });
+                textKey = "dlg.ch01.end.sofi.pending", fallbackSpeaker = "SOFI (V.O.)",
+                fallbackText = "Gus… ya estás aquí.", autoAdvance = true, autoAdvanceDelay = 1.4f, typewriterSpeed = 0.025f });
             EditorUtility.SetDirty(voice);
             var statue = AssetDatabase.LoadAssetAtPath<StatuePresentStateSO>("Assets/_Project/ScriptableObjects/Narrative/SO_StatuePresentState.asset");
             if (statue != null) statue.Configure(StatuePresentMode.RestoredNewStatue, true, "ch01.s5.statue_state");

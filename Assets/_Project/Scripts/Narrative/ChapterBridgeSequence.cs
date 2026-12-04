@@ -77,8 +77,9 @@ namespace MUUKIA
             }
             if (GustavoController.Instance != null)
             {
-                GustavoController.Instance.LockPlayerForCutscene(false, hideHUD: true);
+                GustavoController.Instance.LockPlayerForCutscene(false, hideHUD: false);
             }
+            SaveSystem.SaveCheckpoint(SceneTransitionManager.SCENE_CH01_HOME, "SpawnPoint_Casa");
 
             // Revelar suavemente CH01_01_Home y destruir el runner
             yield return FadeGroupRealtime(curtainGroup, 1f, 0f, 0.55f);

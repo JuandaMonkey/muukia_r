@@ -413,6 +413,18 @@ MonoBehaviour:
     es: "Notas de ruta Hermosillo\u2013Obreg\xF3n: entrevistar testigos en zona sur, llevar videoc\xE1mara cargada y grabadora de respaldo."
     en: 
     isProvisional: 0
+  - key: scene.pr01.casa
+    es: "Pr\xF3logo \xB7 Casa"
+    en: 
+    isProvisional: 0
+  - key: scene.pr02.autobus
+    es: "Pr\xF3logo \xB7 Autob\xFAs"
+    en: 
+    isProvisional: 0
+  - key: scene.pr03.restos
+    es: "Pr\xF3logo \xB7 Restos"
+    en: 
+    isProvisional: 0
   - key: scene.montage.01
     es: "Montaje \xB7 A\xF1os posteriores"
     en: 
@@ -449,6 +461,10 @@ MonoBehaviour:
     es: "CH01 \xB7 Cierre"
     en: 
     isProvisional: 0
+  - key: scene.ch01.default
+    es: "Cap\xEDtulo 1"
+    en: 
+    isProvisional: 0
   - key: ui.objective.header
     es: OBJETIVO
     en: 
@@ -474,7 +490,7 @@ MonoBehaviour:
     en: 
     isProvisional: 0
   - key: ui.prompt.talk_neighbor
-    es: 'Hablar con vecino [PENDIENTE DE GUION]'
+    es: '[E] Hablar con el vecino'
     en: 
     isProvisional: 0
   - key: montage.beat1.caption
@@ -610,7 +626,7 @@ MonoBehaviour:
     en: 
     isProvisional: 0
   - key: dlg.ch01.s4.neighbor.pending
-    es: "[PROVISIONAL \u2014 validar con el autor]"
+    es: "\xBFEse castillo? Lo mand\xF3 construir el doctor Miguel Maderos, el del Seguro\u2026 tambi\xE9n las criptas por all\xE1."
     en: 
     isProvisional: 0
   - key: speaker.ch01.s4.neighbor.pending
@@ -666,15 +682,15 @@ MonoBehaviour:
     en: 
     isProvisional: 0
   - key: dlg.ch01.s4.nb.1
-    es: "[PROVISIONAL \u2014 validar con el autor] Disculpe\u2026 \xBFsabe qui\xE9n construy\xF3 ese castillo?"
+    es: "Disculpe\u2026 \xBFsabe qui\xE9n construy\xF3 ese castillo?"
     en: 
     isProvisional: 0
   - key: dlg.ch01.s4.nb.2
-    es: "[PROVISIONAL \u2014 validar con el autor] Eso lo mand\xF3 hacer el doctor Miguel Maderos, el del Seguro."
+    es: "Eso lo mand\xF3 hacer el doctor Miguel Maderos, el del Seguro."
     en: 
     isProvisional: 0
   - key: dlg.ch01.s4.nb.3
-    es: "[PROVISIONAL \u2014 validar con el autor] Si mal no recuerdo, tambi\xE9n hizo las criptas de Obreg\xF3n, por las Granjas Micas."
+    es: "Si mal no recuerdo, tambi\xE9n hizo las criptas de Obreg\xF3n, por las Granjas Micas."
     en: 
     isProvisional: 0
   - key: diary.obregon.maderos.title
@@ -722,15 +738,15 @@ MonoBehaviour:
     en: 
     isProvisional: 0
   - key: dlg.ch01.end.sofi.pending
-    es: '[PENDIENTE DE GUION]'
+    es: "Gus\u2026 ya est\xE1s aqu\xED."
     en: 
     isProvisional: 0
   - key: speaker.ch01.end.sofi.pending
-    es: 'SOFI [PENDIENTE DE GUION]'
+    es: SOFI (V.O.)
     en: 
     isProvisional: 0
   - key: ch01.end.credits.pending
-    es: "CR\xC9DITOS DEL CAP\xCDTULO \xB7 [PENDIENTE DE GUION]"
+    es: "MUUKIA \u2014 FIN DEL CAP\xCDTULO 1\n\nGracias por jugar"
     en: 
     isProvisional: 0
   - key: obj.ch01.s6.follow_dancer.title

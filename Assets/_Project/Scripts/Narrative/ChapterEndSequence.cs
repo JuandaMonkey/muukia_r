@@ -50,7 +50,17 @@ namespace MUUKIA
         {
             if (blackGroup != null) blackGroup.alpha = 1f;
             if (creditsText != null)
-                creditsText.text = TextLookup.Resolve("ch01.end.credits.pending", textTable, "CRÉDITOS DEL CAPÍTULO · [PENDIENTE DE GUION]");
+                creditsText.text = TextLookup.Resolve("ch01.end.credits.pending", textTable, "MUUKIA — FIN DEL CAPÍTULO 1\n\nGracias por jugar");
+            StartCoroutine(ReturnToMainMenuRoutine());
+        }
+
+        private IEnumerator ReturnToMainMenuRoutine()
+        {
+            yield return new WaitForSeconds(4.5f);
+            if (SceneTransitionManager.Instance != null)
+                SceneTransitionManager.Instance.TransitionToScene(SceneTransitionManager.SCENE_MAIN_MENU, 0.8f);
+            else
+                UnityEngine.SceneManagement.SceneManager.LoadScene(SceneTransitionManager.SCENE_MAIN_MENU);
         }
     }
 }

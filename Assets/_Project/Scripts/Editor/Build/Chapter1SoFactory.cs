@@ -215,6 +215,9 @@ namespace MUUKIA.BuildTools
             var entries = new List<(string key, string es)>
             {
                 // Nombres de sección en SaveSystem
+                ("scene.pr01.casa", "Prólogo · Casa"),
+                ("scene.pr02.autobus", "Prólogo · Autobús"),
+                ("scene.pr03.restos", "Prólogo · Restos"),
                 ("scene.montage.01", "Montaje · Años posteriores"),
                 ("scene.ch01.home", "CH01 · Hermosillo"),
                 ("scene.ch01.clinic", "CH01 · Clínica"),
@@ -224,6 +227,7 @@ namespace MUUKIA.BuildTools
                 ("scene.ch01.pursuit", "CH01 · Persecución"),
                 ("scene.ch01.crypts", "CH01 · Las criptas"),
                 ("scene.ch01.end", "CH01 · Cierre"),
+                ("scene.ch01.default", "Capítulo 1"),
 
                 // Prompts nuevos
                 ("ui.objective.header", "OBJETIVO"),
@@ -232,7 +236,7 @@ namespace MUUKIA.BuildTools
                 ("ui.prompt.pickup_battery", "Tomar batería"),
                 ("ui.prompt.start_car", "Mantener [E] Encender automóvil"),
                 ("ui.prompt.clinic_wait_mom", "Acompaña a mamá a la entrada"),
-                ("ui.prompt.talk_neighbor", "Hablar con vecino [PENDIENTE DE GUION]"),
+                ("ui.prompt.talk_neighbor", "[E] Hablar con el vecino"),
 
                 // Montaje literal §3
                 ("montage.beat1.caption", "MONTAJE — AÑOS POSTERIORES AL ACCIDENTE"),

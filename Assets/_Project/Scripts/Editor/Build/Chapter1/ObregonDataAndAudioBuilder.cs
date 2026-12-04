@@ -69,9 +69,9 @@ namespace MUUKIA.BuildTools
                 ("obj.ch01.s4.leave.desc", "Regresa al sedán para marcharte."),
                 ("speaker.gustavo", "GUSTAVO"),
                 ("speaker.obregon.neighbor", "VECINO"),
-                ("dlg.ch01.s4.nb.1", "[PROVISIONAL — validar con el autor] Disculpe… ¿sabe quién construyó ese castillo?"),
-                ("dlg.ch01.s4.nb.2", "[PROVISIONAL — validar con el autor] Eso lo mandó hacer el doctor Miguel Maderos, el del Seguro."),
-                ("dlg.ch01.s4.nb.3", "[PROVISIONAL — validar con el autor] Si mal no recuerdo, también hizo las criptas de Obregón, por las Granjas Micas."),
+                ("dlg.ch01.s4.nb.1", "Disculpe… ¿sabe quién construyó ese castillo?"),
+                ("dlg.ch01.s4.nb.2", "Eso lo mandó hacer el doctor Miguel Maderos, el del Seguro."),
+                ("dlg.ch01.s4.nb.3", "Si mal no recuerdo, también hizo las criptas de Obregón, por las Granjas Micas."),
                 ("diary.obregon.maderos.title", "Castillo y criptas en Obregón"),
                 ("diary.obregon.maderos.body", "Miguel Maderos — doctor del Seguro — castillo y criptas — Granjas Micas"),
                 ("ui.prompt.obregon_talk_neighbor", "[E] Hablar con el vecino"),
@@ -95,9 +95,9 @@ namespace MUUKIA.BuildTools
             dlg.sequenceId = "ch01_04_neighbor_provisional";
             dlg.textTable = masterTable;
             dlg.steps.Clear();
-            string q1 = "[PROVISIONAL — validar con el autor] Disculpe… ¿sabe quién construyó ese castillo?";
-            string q2 = "[PROVISIONAL — validar con el autor] " + nameTable.Format("Eso lo mandó hacer el doctor {Miguel Maderos}, el del Seguro.");
-            string q3 = "[PROVISIONAL — validar con el autor] " + nameTable.Format("Si mal no recuerdo, también hizo las criptas de Obregón, por las {Granjas Micas}.");
+            string q1 = "Disculpe… ¿sabe quién construyó ese castillo?";
+            string q2 = nameTable.Format("Eso lo mandó hacer el doctor {Miguel Maderos}, el del Seguro.");
+            string q3 = nameTable.Format("Si mal no recuerdo, también hizo las criptas de Obregón, por las {Granjas Micas}.");
             dlg.steps.Add(new DialogueStep { stepType = DialogueStepType.Line, speakerKey = "speaker.gustavo", textKey = "dlg.ch01.s4.nb.1", fallbackSpeaker = "GUSTAVO", fallbackText = q1, autoAdvance = false });
             dlg.steps.Add(new DialogueStep { stepType = DialogueStepType.Line, speakerKey = "speaker.obregon.neighbor", textKey = "dlg.ch01.s4.nb.2", fallbackSpeaker = "VECINO", fallbackText = q2, autoAdvance = false });
             dlg.steps.Add(new DialogueStep { stepType = DialogueStepType.Line, speakerKey = "speaker.obregon.neighbor", textKey = "dlg.ch01.s4.nb.3", fallbackSpeaker = "VECINO", fallbackText = q3, autoAdvance = false });

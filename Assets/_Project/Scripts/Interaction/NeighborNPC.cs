@@ -14,7 +14,7 @@ namespace MUUKIA
         [SerializeField] private DialogueSequenceSO dialogueSequence;
         [SerializeField] private TextTableSO textTable;
         [SerializeField] private string promptKey = "ui.prompt.talk_neighbor";
-        [SerializeField] private string fallbackPrompt = "Hablar con vecino [PENDIENTE DE GUION]";
+        [SerializeField] private string fallbackPrompt = "[E] Hablar con el vecino";
 
         public bool HasCompletedDialogue { get; private set; }
 

@@ -33,7 +33,7 @@ namespace MUUKIA.BuildTools
                 ("obj.ch01.s4.obregon.desc", "Registra con la videocámara los elementos visibles del lugar."),
                 ("ch01.s4.location", "EXT. CIUDAD OBREGÓN — TARDE"),
                 ("ch01.s4.victim.pending", "Sin cuerpo en escena"),
-                ("dlg.ch01.s4.neighbor.pending", "[PROVISIONAL — validar con el autor]"),
+                ("dlg.ch01.s4.neighbor.pending", "¿Ese castillo? Lo mandó construir el doctor Miguel Maderos, el del Seguro… también las criptas por allá."),
                 ("speaker.ch01.s4.neighbor.pending", "VECINO"),
                 ("ui.prompt.continue_scene", "Continuar [E]")
             };
@@ -72,8 +72,8 @@ namespace MUUKIA.BuildTools
                 stepType = DialogueStepType.Line,
                 speakerKey = "speaker.ch01.s4.neighbor.pending",
                 textKey = "dlg.ch01.s4.neighbor.pending",
-                fallbackSpeaker = "VECINO [PENDIENTE DE GUION]",
-                fallbackText = "[PENDIENTE DE GUION]",
+                fallbackSpeaker = "VECINO",
+                fallbackText = "¿Ese castillo? Lo mandó construir el doctor Miguel Maderos, el del Seguro… también las criptas por allá.",
                 autoAdvance = false
             });
             EditorUtility.SetDirty(dlg);
